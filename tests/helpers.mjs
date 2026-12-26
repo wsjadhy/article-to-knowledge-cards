@@ -2,10 +2,52 @@ import { chromium } from 'playwright-core';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { startServer, APP_ROOT } from '../tools/serve.mjs';
 
-export const EDGE = 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
+/**
+ * 解析 Microsoft Edge 可执行文件路径。
+ * 优先使用环境变量 EDGE_PATH；未设置时自动探测常见安装位置和 PATH。
+ */
+export function resolveEdgePath() {
+  const configured = process.env.EDGE_PATH?.trim().replace(/^"|"$/g, '');
+  if (configured) {
+    const configuredPath = path.resolve(configured);
+    if (fs.existsSync(configuredPath) && fs.statSync(configuredPath).isFile()) return configuredPath;
+    throw new Error(`EDGE_PATH 指向的文件不存在：${configuredPath}。请将它设置为 Microsoft Edge 的可执行文件路径（msedge.exe）。`);
+  }
+
+  const candidates = [];
+  const env = process.env;
+  if (process.platform === 'win32') {
+    // 标准系统安装位置（32 位程序目录优先，Edge 通常安装在这里）。
+    for (const root of [env['ProgramFiles(x86)'], env.ProgramFiles, env.ProgramW6432]) {
+      if (root) candidates.push(path.join(root, 'Microsoft', 'Edge', 'Application', 'msedge.exe'));
+    }
+    if (env.LOCALAPPDATA) candidates.push(path.join(env.LOCALAPPDATA, 'Microsoft', 'Edge', 'Application', 'msedge.exe'));
+    // 允许通过 PATH 或自定义安装目录找到；where 可能返回多个结果。
+    try {
+      const output = execFileSync('where.exe', ['msedge.exe'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], windowsHide: true });
+      output.split(/\r?\n/).map((line) => line.trim()).filter(Boolean).forEach((found) => candidates.push(found));
+    } catch { /* where 没有找到 Edge，继续使用上面的候选路径 */ }
+  } else if (process.platform === 'darwin') {
+    candidates.push('/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge');
+  } else {
+    try {
+      const output = execFileSync('which', ['microsoft-edge', 'microsoft-edge-stable', 'microsoft-edge-beta'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+      output.split(/\r?\n/).map((line) => line.trim()).filter(Boolean).forEach((found) => candidates.push(found));
+    } catch { /* 使用默认 Linux 路径 */ }
+    candidates.push('/usr/bin/microsoft-edge', '/usr/bin/microsoft-edge-stable', '/usr/bin/microsoft-edge-beta');
+  }
+  const found = candidates.find((candidate) => {
+    try { return fs.statSync(candidate).isFile(); } catch { return false; }
+  });
+  if (found) return found;
+  throw new Error('未检测到 Microsoft Edge。请安装 Edge，或设置环境变量 EDGE_PATH 指向 Edge 的可执行文件（Windows 为 msedge.exe）。');
+}
+
+export const EDGE = resolveEdgePath();
 export const BASE_URL = 'http://127.0.0.1:18765/';
 export const TEST_ROOT = path.join(APP_ROOT, 'tests');
 

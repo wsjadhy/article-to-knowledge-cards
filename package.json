@@ -1,7 +1,8 @@
-﻿{
+{
     "name":  "gongzuotai-local",
     "version":  "1.0.0",
     "private":  true,
+    "license":  "MIT",
     "description":  "公司工作台 - 本地浏览器单机应用",
     "dependencies":  {
                          "docx-preview":  "0.3.2",
