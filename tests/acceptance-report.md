@@ -3,7 +3,7 @@
 - 验收时间：2026-12-26；最近一次回归：2026-12-27（Edge 路径自动探测改动后）
 - 测试环境：Windows、Microsoft Edge、Playwright 1.49.1（使用本机 Edge）、Node v24.22.3
 - 执行命令：`node tests/run-all.mjs`
-- 总体结果：**10 个阶段测试文件全部通过；40 项测试通过，0 项失败；退出码 0；用时约 80.7 秒**
+- 总体结果：**10 个阶段测试文件全部通过；40 项测试通过，0 项失败；退出码 0；用时约 79.0 秒**
 - 原始结果：[run-all-summary.json](./results/run-all-summary.json)
 - 需求基线：[PRD.md](../PRD.md)
 
@@ -11,16 +11,16 @@
 
 | 阶段 | 测试文件 | 通过 | 用时 | 结果 |
 |---|---|---:|---:|---|
-| 0 技术验证 | stage0.test.mjs | 2 | 4.5s | PASS |
-| 1 骨架与设置 | stage1.test.mjs | 4 | 3.6s | PASS |
-| 2 项目与客户 | stage2.test.mjs | 4 | 8.3s | PASS |
-| 3 员工与考勤 | stage3.test.mjs | 4 | 8.9s | PASS |
-| 4 现场照片与今日施工 | stage4.test.mjs | 4 | 7.0s | PASS |
-| 5 产品知识库 | stage5.test.mjs | 4 | 9.7s | PASS |
-| 6 施工汇报与固定模板 | stage6.test.mjs | 5 | 9.9s | PASS |
-| 7 自由设计模板与上传 | stage7.test.mjs | 4 | 11.4s | PASS |
-| 8 备份恢复与示例数据 | stage8.test.mjs | 5 | 5.4s | PASS |
-| 9 整体验收 | stage9.test.mjs | 4 | 11.8s | PASS |
+| 0 技术验证 | stage0.test.mjs | 2 | 4.4s | PASS |
+| 1 骨架与设置 | stage1.test.mjs | 4 | 3.7s | PASS |
+| 2 项目与客户 | stage2.test.mjs | 4 | 8.2s | PASS |
+| 3 员工与考勤 | stage3.test.mjs | 4 | 9.3s | PASS |
+| 4 现场照片与今日施工 | stage4.test.mjs | 4 | 6.6s | PASS |
+| 5 产品知识库 | stage5.test.mjs | 4 | 9.5s | PASS |
+| 6 施工汇报与固定模板 | stage6.test.mjs | 5 | 9.8s | PASS |
+| 7 自由设计模板与上传 | stage7.test.mjs | 4 | 11.8s | PASS |
+| 8 备份恢复与示例数据 | stage8.test.mjs | 5 | 5.3s | PASS |
+| 9 整体验收 | stage9.test.mjs | 4 | 10.3s | PASS |
 
 > 每项测试里的断言步骤很多（一个测试项覆盖多个检查）；失败即修复后重跑，最终以上为全部通过后的结果。
 
