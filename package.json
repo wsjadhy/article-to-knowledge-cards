@@ -1,0 +1,23 @@
+﻿{
+    "name":  "gongzuotai-local",
+    "version":  "1.0.0",
+    "private":  true,
+    "description":  "公司工作台 - 本地浏览器单机应用",
+    "dependencies":  {
+                         "docx-preview":  "0.3.2",
+                         "html2canvas":  "1.4.1",
+                         "jszip":  "3.10.1",
+                         "pdfjs-dist":  "3.11.174"
+                     },
+    "devDependencies":  {
+                            "lie":  "3.3.0",
+                            "pako":  "1.0.11",
+                            "playwright-core":  "1.49.1",
+                            "readable-stream":  "2.3.8",
+                            "setimmediate":  "^1.0.5"
+                        },
+    "scripts":  {
+                    "test":  "node tests/run-all.mjs",
+                    "serve":  "node tools/serve.mjs"
+                }
+}
