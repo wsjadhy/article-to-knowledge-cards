@@ -14,6 +14,7 @@ Page({
   },
   ...pull.methods,
   onShow() {
+    const tabBar = typeof this.getTabBar === 'function' ? this.getTabBar() : null; if (tabBar && tabBar.setSelected) tabBar.setSelected(2);
     try { store.flushSave(); } catch (e) {}
     this.refresh(); const shell = this.selectComponent('#shell'); if (shell) shell.refresh();
     if (!this.data.managing) this.playStagger();

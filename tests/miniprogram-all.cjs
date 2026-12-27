@@ -6,6 +6,7 @@ const tests = [
   'miniprogram-static.test.cjs', 'miniprogram-compile.test.cjs', 'miniprogram-m1-shell.test.cjs', 'miniprogram-m2-config.test.cjs',
   'miniprogram-m3-motion.test.cjs', 'miniprogram-m4-home.test.cjs', 'miniprogram-m5-my.test.cjs', 'miniprogram-m6-product.test.cjs',
   'miniprogram-m7-lists.test.cjs', 'miniprogram-m8-subpages.test.cjs', 'miniprogram-m9-integration.test.cjs',
+  'miniprogram-r1-navigation.test.cjs',
   'miniprogram-logic.test.cjs', 'miniprogram-pages.test.cjs', 'miniprogram-export.test.cjs', 'miniprogram-m10-final.test.cjs',
 ];
 let failed = 0;

@@ -1,0 +1,30 @@
+const NAV = [
+  { id: 'home', label: '首页', mark: '⌂', path: 'pages/home/home' },
+  { id: 'projects', label: '项目', mark: '▤', path: 'pages/projects/projects' },
+  { id: 'knowledge', label: '产品', mark: '▣', path: 'pages/knowledge/knowledge' },
+  { id: 'customers', label: '客户', mark: '◉', path: 'pages/customers/customers' },
+  { id: 'my', label: '我的', mark: '☺', path: 'pages/my/my' },
+];
+
+Component({
+  data: { nav: NAV, selected: 0 },
+  lifetimes: { attached() { this.syncSelected(); } },
+  pageLifetimes: { show() { this.syncSelected(); } },
+  methods: {
+    syncSelected() {
+      const pages = typeof getCurrentPages === 'function' ? getCurrentPages() : [];
+      const route = pages.length ? pages[pages.length - 1].route : '';
+      const index = NAV.findIndex((item) => item.path === route);
+      if (index >= 0) this.setSelected(index);
+    },
+    setSelected(index) {
+      if (index >= 0 && index !== this.data.selected) this.setData({ selected: index });
+    },
+    switchTab(e) {
+      const index = Number(e.currentTarget.dataset.index);
+      const item = NAV[index];
+      if (!item || index === this.data.selected) return;
+      wx.switchTab({ url: '/' + item.path });
+    },
+  },
+});

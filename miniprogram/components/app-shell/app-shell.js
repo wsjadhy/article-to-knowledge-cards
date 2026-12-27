@@ -28,10 +28,10 @@ Component({
       const id = e.currentTarget.dataset.id;
       if (id === this.data.active) return;
       const routes = { home: '/pages/home/home', projects: '/pages/projects/projects', knowledge: '/pages/knowledge/knowledge', customers: '/pages/customers/customers', my: '/pages/my/my' };
-      if (routes[id]) wx.reLaunch({ url: routes[id] });
+      if (routes[id]) wx.switchTab({ url: routes[id] });
     },
     brandTap() {
-      if (this.data.active !== 'home') wx.reLaunch({ url: '/pages/home/home' });
+      if (this.data.active !== 'home') wx.switchTab({ url: '/pages/home/home' });
     },
   },
 });

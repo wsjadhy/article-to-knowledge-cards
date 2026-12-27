@@ -34,6 +34,20 @@
     "enablePullDownRefresh": false
   },
   "resizable": true,
+  "tabBar": {
+    "custom": true,
+    "color": "#A49485",
+    "selectedColor": "#33261E",
+    "backgroundColor": "#FFFDF9",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/home/home", "text": "首页" },
+      { "pagePath": "pages/projects/projects", "text": "项目" },
+      { "pagePath": "pages/knowledge/knowledge", "text": "产品" },
+      { "pagePath": "pages/customers/customers", "text": "客户" },
+      { "pagePath": "pages/my/my", "text": "我的" }
+    ]
+  },
   "lazyCodeLoading": "requiredComponents",
   "sitemapLocation": "sitemap.json",
   "style": "v2"

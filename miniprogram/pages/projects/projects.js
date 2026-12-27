@@ -23,6 +23,7 @@ Page({
     });
   },
   onShow() {
+    const tabBar = typeof this.getTabBar === 'function' ? this.getTabBar() : null; if (tabBar && tabBar.setSelected) tabBar.setSelected(1);
     store.flushSave();
     const state = store.getState();
     const statusOptions = ['全部状态', ...state.settings.projectStatuses];

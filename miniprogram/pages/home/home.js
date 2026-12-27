@@ -20,6 +20,7 @@ Page({
     panelBrandName: '', panelBrandLogoPath: '', linkLabels: LINK_LABELS, iconLabels: ICON_LABELS,
   },
   onShow() {
+    const tabBar = typeof this.getTabBar === 'function' ? this.getTabBar() : null; if (tabBar && tabBar.setSelected) tabBar.setSelected(0);
     try { store.flushSave(); } catch (e) {}
     this.refresh();
     const shell = this.selectComponent('#shell'); if (shell) shell.refresh();

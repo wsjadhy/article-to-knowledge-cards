@@ -1,0 +1,7 @@
+.tabbar { position: fixed; left: 12px; right: 12px; bottom: 10px; z-index: 300; display: flex; align-items: center; justify-content: space-around; height: 62px; padding: 5px 4px; background: rgba(255,253,249,.97); border: 1px solid rgba(230,218,203,.9); border-radius: 26px; box-shadow: 0 14px 36px -16px rgba(51,38,30,.32); backdrop-filter: blur(14px); }
+.tab-item { flex: 1; min-width: 0; height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: #A49485; border-radius: 18px; transition: transform .24s cubic-bezier(.34,1.56,.64,1), background .2s; }
+.tab-item.active { color: #33261E; background: #F7EFE4; font-weight: 700; }
+.tab-icon { font-size: 20px; line-height: 1; }
+.tab-label { font-size: 10.5px; line-height: 1.2; }
+.tab-pressed { transform: scale(.94); }
+@media (min-width: 960px) { .tabbar { display: none; } }

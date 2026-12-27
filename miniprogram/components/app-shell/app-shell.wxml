@@ -18,10 +18,4 @@
 
   <view class="shell-main"><slot></slot></view>
 
-  <view class="tabbar">
-    <view wx:for="{{nav}}" wx:key="id" class="tab-item {{active === item.id ? 'active' : ''}}" data-id="{{item.id}}" bindtap="go" hover-class="tab-pressed">
-      <text class="tab-icon">{{item.mark}}</text>
-      <text class="tab-label">{{item.label}}</text>
-    </view>
-  </view>
 </view>

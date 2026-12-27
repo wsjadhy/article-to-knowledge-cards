@@ -24,9 +24,9 @@ function labelOf(value) { const o = optionOf(value); return o ? o.label : '‰∏çË∑
 function pathFor(value) { const o = optionOf(value); return o ? o.url : ''; }
 function openLink(value) {
   const o = optionOf(value); if (!o) return false;
-  if (o.main) wx.reLaunch({ url: o.url }); else wx.navigateTo({ url: o.url });
+  if (o.main) wx.switchTab({ url: o.url }); else wx.navigateTo({ url: o.url });
   return true;
 }
-function openMain(id) { const url = MAIN_ROUTES[id]; if (!url) return; wx.reLaunch({ url }); }
+function openMain(id) { const url = MAIN_ROUTES[id]; if (!url) return; wx.switchTab({ url }); }
 
 module.exports = { LINK_OPTIONS, MAIN_ROUTES, TOP_NAV, optionOf, labelOf, pathFor, openLink, openMain };

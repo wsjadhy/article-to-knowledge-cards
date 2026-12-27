@@ -7,7 +7,7 @@ const stagger = require('../../utils/stagger');
 Page({
   data: { wide: false, search: '', dealIndex: 0, dealOptions: ['全部', '已成交', '未成交'], customers: [], total: 0, dealCount: 0, staggerOn: false, ...pull.data },
   ...pull.methods,
-  onShow() { store.flushSave(); this.setData({ wide: ui.isWide() }); this.refresh(); const shell = this.selectComponent('#shell'); if (shell) shell.refresh(); this.playStagger(); },
+  onShow() { const tabBar = typeof this.getTabBar === 'function' ? this.getTabBar() : null; if (tabBar && tabBar.setSelected) tabBar.setSelected(3); store.flushSave(); this.setData({ wide: ui.isWide() }); this.refresh(); const shell = this.selectComponent('#shell'); if (shell) shell.refresh(); this.playStagger(); },
   playStagger() { stagger.playStagger(this); },
   onResize(res) { this.setData({ wide: ui.isWide(res.size.windowWidth) }); },
   refresh() {
