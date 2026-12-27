@@ -102,11 +102,12 @@ button.btn { width: auto; }
 
 /* 列表交错入场（页面用 stagger-item + stagger-on，animation-delay 由数据给出） */
 .stagger-item { opacity: 1; }
-.stagger-item.stagger-on { animation: staggerSpring .46s cubic-bezier(.22,.86,.3,1.08) both; }
+/* 仅对前 8 项做轻量合成动画；不缩放带大阴影的卡片，动画结束由 playStagger 回收 stagger-on/will-change */
+.stagger-item.stagger-on { animation: staggerSpring .36s cubic-bezier(.2,.8,.3,1) both; will-change: transform, opacity; }
+.stagger-item:nth-child(n+9).stagger-on { animation: none; will-change: auto; }
 @keyframes staggerSpring {
-  0% { opacity: 0; transform: translateY(22px) scale(.985); }
-  62% { opacity: 1; transform: translateY(-3px) scale(1.008); }
-  100% { opacity: 1; transform: translateY(0) scale(1); }
+  0% { opacity: 0; transform: translate3d(0, 16px, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
 /* 弹性下拉刷新 */
