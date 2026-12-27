@@ -6,7 +6,7 @@
 - 人工真机/电脑微信环境：微信开发者工具版本：________；手机/系统：________；电脑微信版本：________
 - 自动化验收执行者：DeepSeek Harness；日期：2026-12-27
 
-> **当前状态**：自动化测试 **15/15 个测试文件通过**；**微信开发者工具模拟器运行时抽检通过**（详见 1.1）。**真机触控/性能/慢放录制及完整 67 条 AC 人工签收尚未执行**。下方勾选项在人工验收前保持未勾选，不能把自动化结果等同于真机通过。
+> **当前状态**：自动化测试 **19/19 个测试文件通过**（含 R1–R4 反馈修复测试）；**微信开发者工具模拟器运行时抽检通过**（详见 1.1、1.2）。**真机触控/性能/慢放录制及完整 67 条 AC 人工签收尚未执行**。下方勾选项在人工验收前保持未勾选，不能把自动化结果等同于真机通过。
 
 > 每条 AC 由执行者填写“通过/失败/未测”，并记录证据（截图或录屏文件名）。未测不得当作通过。动效 AC 至少用屏幕录制/开发者工具慢放检查。
 
@@ -14,8 +14,8 @@
 
 | 测试 | 命令 | 结果 | 备注 |
 |---|---|---|---|
-| 静态检查 | `node tests/miniprogram-static.test.cjs` | 通过 | 24 页面 / 27 WXML / 130 文件；resizable=true；无阅读页面 |
-| 官方 WXML/WXSS 编译 | `node tests/miniprogram-compile.test.cjs` | 通过 | wcc 27 WXML；wcsc 逐个编译 28 WXSS（合计 102391 bytes） |
+| 静态检查 | `node tests/miniprogram-static.test.cjs` | 通过 | 24 页面 / 32 WXML / 155 文件；resizable=true；无阅读页面 |
+| 官方 WXML/WXSS 编译 | `node tests/miniprogram-compile.test.cjs` | 通过 | wcc 32 WXML；wcsc 逐个编译 33 WXSS（合计 113198 bytes） |
 | 逻辑/存储/备份 | `node tests/miniprogram-logic.test.cjs` | 通过 | 9 项逻辑/备份测试；新配置随备份恢复 |
 | 页面生命周期/写操作 | `node tests/miniprogram-pages.test.cjs` | 通过 | 38 个页面实例、24 个页面模块；首页/我的/产品写操作 |
 | Canvas/PDF 导出 | `node tests/miniprogram-export.test.cjs` | 通过 | 固定日志 4 页 / 自由设计 1 页；PDF 含图片页面 |
@@ -29,7 +29,11 @@
 | M8 业务子页 | `node tests/miniprogram-m8-subpages.test.cjs` | 通过 | 去旧壳、暖色、功能标记/关键函数保留 |
 | M9 全站动效/共享转场 | `node tests/miniprogram-m9-integration.test.cjs` | 通过 | 共享元素宿主/封面转场、按压/拖拽/下拉/交错覆盖 |
 | M10 最终静态验收 | `node tests/miniprogram-m10-final.test.cjs` | 通过 | 范围、文件、关键模块、旧总览清理、文档 |
-| 全量汇总 | `node tests/miniprogram-all.cjs` | **15/15 文件通过** | 退出码 0 |
+| R1 主入口白屏 | `node tests/miniprogram-r1-navigation.test.cjs` | 通过 | 自定义 tabBar + switchTab；选中态同步；主入口不再 reLaunch |
+| R2 流体缩放 | `node tests/miniprogram-r2-fluid-morph.test.cjs` | 通过 | scale/圆角同步缓动；起点椭圆圆角补偿；收回复用同一参数 |
+| R3 交错卡顿 | `node tests/miniprogram-r3-stagger-performance.test.cjs` | 通过 | 仅前 8 项 translate3d/opacity；播完回收 will-change |
+| R4 卡片缩放转场 | `node tests/miniprogram-r4-page-zoom.test.cjs` | 通过 | 项目/客户/汇报卡片原地缩放到整屏并反向收回；产品共享转场升级；浮层期间隐藏 tabBar |
+| 全量汇总 | `node tests/miniprogram-all.cjs` | **19/19 文件通过** | 退出码 0 |
 
 ### 1.1 开发者工具模拟器运行抽检（2026-12-27）
 
@@ -54,6 +58,13 @@
   - [删除后的产品空态](acceptance-evidence/product-after-delete.webp)
 
 **仍未完成的人工验收**：真机触摸拖动/取消手势、下拉刷新阈值与至少 400ms 停留的慢放确认、交错/按压/共享转场的录屏慢放、全部 67 条 AC 的逐项签收、电脑宽屏/最大化与电脑微信运行。以上项不得由模拟器抽检或自动化测试替代。
+
+### 1.2 用户反馈修复 R1–R4（2026-12-27）
+
+- **R1 页面跳转白屏**：主入口切换由 `wx.reLaunch` 改为真实 tab 页 + `custom-tab-bar` / `wx.switchTab`，保留页面实例；`onShow` 显式同步选中项。模拟器验证首页/项目/产品/客户/我的切换不再重建白屏；见证据 [项目 tab](acceptance-evidence/r1-projects-tab.webp)、[产品 tab](acceptance-evidence/r1-product-tab.webp)。
+- **R2 水滴流体缩放**：流体面板改用 `motion.morphMetrics`，非等比缩放时以椭圆圆角补偿保持视觉圆角，`scale` 与 `border-radius` 同步缓动；收回复用同一起点。见 [起点帧](acceptance-evidence/r2-fluid-morph-start.webp)、[完成帧](acceptance-evidence/r2-fluid-morph-settled.webp)。
+- **R3 交错入场卡顿**：移除卡片 `scale`/阴影动画与回弹关键帧；仅前 8 项做轻量 `translate3d + opacity`，动画结束后回收 `stagger-on` 与 `will-change` 合成层，并避免首次多余的 `setData(false)`。
+- **R4 卡片缩放转场**：项目/客户/施工汇报卡片不再原生右侧滑入；点击后在原页内从卡片矩形（带缩放/圆角补偿）展开到整屏，返回时反向缩回卡片。项目/客户/汇报表单配置拆为可复用 config，由 `page-surface` 和 `project-zoom` / `customer-zoom` / `report-zoom` 复用同一业务逻辑；产品详情共享转场也升级为相同 morph 曲线。全屏转场与流体面板期间隐藏 `custom-tab-bar`，关闭后恢复列表与标题。模拟器已验证项目卡片与汇报卡片：打开→返回均正常、无白屏、控制台 No errors；见 [项目缩放](acceptance-evidence/r4-project-zoom-open.webp)、[项目返回](acceptance-evidence/r4-project-zoom-back.webp)、[汇报缩放](acceptance-evidence/r4-report-zoom-open.webp)、[汇报返回](acceptance-evidence/r4-report-zoom-back.webp)。
 
 ## 2. 67 条验收项
 

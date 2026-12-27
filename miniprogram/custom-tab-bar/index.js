@@ -7,7 +7,7 @@ const NAV = [
 ];
 
 Component({
-  data: { nav: NAV, selected: 0 },
+  data: { nav: NAV, selected: 0, hidden: false },
   lifetimes: { attached() { this.syncSelected(); } },
   pageLifetimes: { show() { this.syncSelected(); } },
   methods: {
@@ -20,6 +20,7 @@ Component({
     setSelected(index) {
       if (index >= 0 && index !== this.data.selected) this.setData({ selected: index });
     },
+    setHidden(hidden) { if (!!hidden !== !!this.data.hidden) this.setData({ hidden: !!hidden }); },
     switchTab(e) {
       const index = Number(e.currentTarget.dataset.index);
       const item = NAV[index];

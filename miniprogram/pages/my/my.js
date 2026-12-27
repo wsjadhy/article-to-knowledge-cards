@@ -3,6 +3,7 @@ const core = require('../../utils/core');
 const ui = require('../../utils/ui');
 const motion = require('../../utils/motion');
 const stagger = require('../../utils/stagger');
+const tabbar = require('../../utils/tabbar');
 
 const MODULE_ROUTES = { settings: '/pages/settings/settings', reports: '/pages/reports/reports', today: '/pages/today/today', attendance: '/pages/attendance/attendance' };
 const ICON_LABELS = core.MY_ICON_OPTIONS.map((x) => x.label);
@@ -63,13 +64,13 @@ Page({
     if (this.data.panelOpen || this._opening) return; this._opening = true;
     const rect = await motion.queryRect(this, '#myProfile'); this._opening = false;
     const state = store.getState(); this.setData({ panelMode: 'profile', panelTitle: '编辑个人资料', profileDraftName: state.profile.userName || '管理员', profileDraftAvatar: state.profile.avatarFileId ? store.filePath(state.profile.avatarFileId) : '' });
-    const info = ui.windowInfo(); this.setData({ panelOpen: true, panelSource: rect ? { left: rect.left, top: rect.top, width: rect.width, height: rect.height, radius: 24 } : { left: info.windowWidth / 2 - 60, top: 120, width: 120, height: 60, radius: 24 } });
+    const info = ui.windowInfo(); tabbar.setHidden(this, true); this.setData({ panelOpen: true, panelSource: rect ? { left: rect.left, top: rect.top, width: rect.width, height: rect.height, radius: 24 } : { left: info.windowWidth / 2 - 60, top: 120, width: 120, height: 60, radius: 24 } });
   },
   async openCardEditor(key) {
     if (this.data.panelOpen || this._opening) return; const state = store.getState(); const c = state.myCards.find((x) => x.moduleKey === key); if (!c) return;
     this._opening = true; const rect = await motion.queryRect(this, '#myCard-' + key); this._opening = false;
     const iconIndex = Math.max(0, core.MY_ICON_OPTIONS.findIndex((x) => x.key === c.iconKey)); const colorIndex = Math.max(0, core.MY_COLOR_OPTIONS.findIndex((x) => x.key === c.colorKey));
-    this.setData({ panelMode: 'card', panelTitle: '编辑卡片', editCard: { ...c, iconMark: core.iconMark(c.iconKey), iconIndex, colorIndex, color: core.colorValue(c.colorKey) }, panelOpen: true, panelSource: rect ? { left: rect.left, top: rect.top, width: rect.width, height: rect.height, radius: 22 } : { left: 20, top: 160, width: 150, height: 110, radius: 22 } });
+    tabbar.setHidden(this, true); this.setData({ panelMode: 'card', panelTitle: '编辑卡片', editCard: { ...c, iconMark: core.iconMark(c.iconKey), iconIndex, colorIndex, color: core.colorValue(c.colorKey) }, panelOpen: true, panelSource: rect ? { left: rect.left, top: rect.top, width: rect.width, height: rect.height, radius: 22 } : { left: 20, top: 160, width: 150, height: 110, radius: 22 } });
   },
   rebuildPanel() {
     const state = store.getState();
@@ -84,7 +85,7 @@ Page({
   closePanel() { try { store.flushSave(); } catch (e) {} this.setData({ panelOpen: false }); },
   onPanelClosed() {
     const state = store.getState(); state.profile = core.normalizeProfile(state.profile); state.myCards = core.normalizeMyCards(state.myCards); store.flushSave();
-    this.setData({ panelOpen: false, panelMode: '', panelSource: null, editCard: null }); this.refresh();
+    tabbar.setHidden(this, false); this.setData({ panelOpen: false, panelMode: '', panelSource: null, editCard: null }); this.refresh();
   },
   onProfileNameInput(e) { const v = e.detail.value; store.getState().profile.userName = v; this.setData({ profileDraftName: v }); store.saveSoon(); },
   async pickAvatar() {

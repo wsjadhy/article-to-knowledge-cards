@@ -4,6 +4,7 @@ const ui = require('../../utils/ui');
 const motion = require('../../utils/motion');
 const pull = require('../../utils/pull-refresh');
 const stagger = require('../../utils/stagger');
+const tabbar = require('../../utils/tabbar');
 
 Page({
   data: {
@@ -57,23 +58,26 @@ Page({
     let rect = null; try { rect = await motion.queryRect(this, '#kbCover-' + id); } catch (err) { rect = null; }
     const info = ui.windowInfo(); const source = rect ? { left: rect.left, top: rect.top, width: rect.width, height: rect.height, radius: 22 } : { left: 20, top: 160, width: 150, height: 130, radius: 22 };
     const detail = this.buildDetail(k);
+    const m = motion.morphMetrics(source, { left: 0, top: 0, width: info.windowWidth, height: 280, radius: 0 });
+    this._sharedMorph = m; this._sharedWidth = info.windowWidth;
+    tabbar.setHidden(this, true);
     const token = (this._sharedToken = (this._sharedToken || 0) + 1); clearTimeout(this._sharedTimer);
-    this.setData({ detailId: id, detail, sharedSource: source, sharedImagePath: k.coverFileId ? store.filePath(k.coverFileId) : '', sharedRendered: true, sharedBackdrop: 0, sharedGhostVisible: true, sharedContentVisible: false, sharedGhostStyle: this._ghostSourceStyle(source) + ' opacity:1; transition:none;' });
+    this.setData({ detailId: id, detail, sharedSource: source, sharedImagePath: k.coverFileId ? store.filePath(k.coverFileId) : '', sharedRendered: true, sharedBackdrop: 0, sharedGhostVisible: true, sharedContentVisible: false, sharedGhostStyle: this._ghostStyle(m, info.windowWidth, 'transition:none;') });
     this._sharedTimer = setTimeout(() => {
       if (token !== this._sharedToken) return;
-      const info = ui.windowInfo(); const target = `left:0px; top:0px; width:${info.windowWidth}px; height:280px; border-radius:0px;`;
-      this.setData({ sharedGhostStyle: target + ' opacity:1; transition: left .36s cubic-bezier(.22,.9,.24,1), top .36s cubic-bezier(.22,.9,.24,1), width .36s cubic-bezier(.22,.9,.24,1), height .36s cubic-bezier(.22,.9,.24,1), border-radius .32s ease;', sharedBackdrop: 1 });
+      this.setData({ sharedGhostStyle: `left:0; top:0; width:${info.windowWidth}px; height:280px; opacity:1; transform:translate3d(0,0,0) scale(1,1); border-radius:0px; transform-origin:top left; transition: transform .42s cubic-bezier(.2,.86,.24,1), border-radius .42s cubic-bezier(.2,.86,.24,1);`, sharedBackdrop: 1 });
       this._sharedTimer = setTimeout(() => { if (token === this._sharedToken) this.setData({ sharedContentVisible: true, sharedGhostVisible: false }); }, 290);
     }, 28);
   },
-  _ghostSourceStyle(source) { const s = source || {}; const w = Math.max(20, Number(s.width) || 120); const h = Math.max(20, Number(s.height) || 100); return `left:${Number(s.left) || 0}px; top:${Number(s.top) || 0}px; width:${w}px; height:${h}px; border-radius:${s.radius == null ? 22 : Number(s.radius)}px;`; },
+  _ghostStyle(m, width, transition) { return `left:0; top:0; width:${width}px; height:280px; opacity:1; transform:${m.fromTransform}; border-radius:${m.fromRadius}; transform-origin:top left; ${transition}`; },
   closeDetail() {
     try { store.flushSave(); } catch (e) {}
     if (!this.data.sharedRendered) return; const token = (this._sharedToken = (this._sharedToken || 0) + 1); clearTimeout(this._sharedTimer);
-    this.setData({ sharedContentVisible: false, sharedGhostVisible: true, sharedBackdrop: 0, sharedGhostStyle: this._ghostSourceStyle(this.data.sharedSource) + ' opacity:1; transition: left .32s cubic-bezier(.4,0,.2,1), top .32s cubic-bezier(.4,0,.2,1), width .32s cubic-bezier(.4,0,.2,1), height .32s cubic-bezier(.4,0,.2,1), border-radius .3s ease;' });
-    this._sharedTimer = setTimeout(() => { if (token === this._sharedToken) this.onDetailClosed(); }, 330);
+    const width = this._sharedWidth || ui.windowInfo().windowWidth; const m = this._sharedMorph || motion.morphMetrics(this.data.sharedSource || {}, { left: 0, top: 0, width, height: 280, radius: 0 });
+    this.setData({ sharedContentVisible: false, sharedGhostVisible: true, sharedBackdrop: 0, sharedGhostStyle: this._ghostStyle(m, width, 'transition: transform .34s cubic-bezier(.4,0,.2,1), border-radius .34s cubic-bezier(.4,0,.2,1);') });
+    this._sharedTimer = setTimeout(() => { if (token === this._sharedToken) this.onDetailClosed(); }, 360);
   },
-  onDetailClosed() { this.setData({ sharedRendered: false, sharedBackdrop: 0, sharedGhostVisible: false, sharedGhostStyle: '', sharedContentVisible: false, detailId: '', detail: null, sharedSource: null, sharedImagePath: '' }); this.refresh(); },
+  onDetailClosed() { tabbar.setHidden(this, false); this.setData({ sharedRendered: false, sharedBackdrop: 0, sharedGhostVisible: false, sharedGhostStyle: '', sharedContentVisible: false, detailId: '', detail: null, sharedSource: null, sharedImagePath: '' }); this.refresh(); },
   detailFavorite() {
     const state = store.getState(); const k = core.getKnowledge(state, this.data.detailId); if (!k) return; k.favorite = !k.favorite; store.flushSave();
     this.setData({ detail: this.buildDetail(k) }); this.refresh(); ui.toast(k.favorite ? '已收藏' : '已取消收藏');

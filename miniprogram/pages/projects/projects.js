@@ -3,11 +3,13 @@ const core = require('../../utils/core');
 const ui = require('../../utils/ui');
 const pull = require('../../utils/pull-refresh');
 const stagger = require('../../utils/stagger');
+const motion = require('../../utils/motion');
+const tabbar = require('../../utils/tabbar');
 
 Page({
   data: {
     wide: false, search: '', statusIndex: 0, prodIndex: 0, statusOptions: ['全部状态'], prodOptions: ['全部排产状态'],
-    projects: [], total: 0, filteredCount: 0, status: '', production: '', staggerOn: false, ...pull.data,
+    projects: [], total: 0, filteredCount: 0, status: '', production: '', staggerOn: false, zoomVisible: false, zoomShow: false, zoomSource: null, zoomLoadOptions: {}, ...pull.data,
   },
   ...pull.methods,
   onLoad(options) {
@@ -59,7 +61,14 @@ Page({
   onProd(e) { const i = Number(e.detail.value) || 0; this.setData({ prodIndex: i, production: i ? this.data.prodOptions[i] : '' }); this.refresh(); },
   clearFilters() { this.setData({ search: '', statusIndex: 0, prodIndex: 0, status: '', production: '' }); this.refresh(); },
   newProject() { wx.navigateTo({ url: '/pages/project-form/project-form' }); },
-  editProject(e) { wx.navigateTo({ url: `/pages/project-form/project-form?id=${e.currentTarget.dataset.id}` }); },
+  async editProject(e) {
+    const id = e.currentTarget.dataset.id; if (!id) return;
+    let rect = null; try { rect = await motion.queryRect(this, '#projCard-' + id); } catch (err) { rect = null; }
+    const info = ui.windowInfo(); const source = rect ? { left: rect.left, top: rect.top, width: rect.width, height: rect.height, radius: 22 } : { left: info.windowWidth / 2 - 80, top: info.windowHeight / 2 - 60, width: 160, height: 120, radius: 22 };
+    tabbar.setHidden(this, true); this.setData({ zoomVisible: true, zoomSource: source, zoomLoadOptions: { id }, zoomShow: true });
+  },
+  closeZoom() { this.setData({ zoomShow: false }); },
+  onZoomClosed() { tabbar.setHidden(this, false); this.setData({ zoomVisible: false, zoomShow: false, zoomSource: null, zoomLoadOptions: {} }); try { wx.setNavigationBarTitle({ title: '项目' }); } catch (e) {} this.refresh(); },
   viewPhotos(e) { wx.navigateTo({ url: `/pages/project-photos/project-photos?id=${e.currentTarget.dataset.id}` }); },
   async deleteProject(e) {
     const id = e.currentTarget.dataset.id; const state = store.getState(); const p = core.getProject(state, id); if (!p) return;

@@ -34,7 +34,7 @@ for (const [f, list] of Object.entries({
   'pages/today/today.js': ['openCamera', 'downloadPhoto', 'deletePhoto'],
   'pages/camera/camera.js': ['watermarkOnPage', 'photos.saveCameraPhoto', 'photos.saveUploadedPhotos', 'saveShot'],
   'pages/settings/settings.js': ['saveBasic', 'saveOptions', 'exportBackup', 'importBackup', 'seedSample', 'clearAll'],
-})) { const s = fs.readFileSync(path.join(MP, f), 'utf8'); for (const k of list) assert.ok(s.includes(k), `${f} 缺少业务函数：${k}`); }
+})) { let s = fs.readFileSync(path.join(MP, f), 'utf8'); const cfg = path.join(MP, f.replace(/\.js$/, '.config.js')); if (fs.existsSync(cfg)) s += '\n' + fs.readFileSync(cfg, 'utf8'); for (const k of list) assert.ok(s.includes(k), `${f} 缺少业务函数：${k}`); }
 // 全站 wxss 不残留旧后台色
 for (const f of fs.readdirSync(path.join(MP, 'pages')).flatMap((d) => fs.existsSync(path.join(MP, 'pages', d, d + '.wxss')) ? [path.join(MP, 'pages', d, d + '.wxss')] : [])) {
   const s = fs.readFileSync(f, 'utf8').toLowerCase(); for (const old of ['#0d6b5c', '#15463d', '#0e332c', '#123e36']) assert.ok(!s.includes(old), path.basename(f) + ' 仍含旧后台色 ' + old);

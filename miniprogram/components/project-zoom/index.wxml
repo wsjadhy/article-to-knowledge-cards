@@ -1,0 +1,3 @@
+<page-surface show="{{show}}" source="{{source}}" bind:closerequest="onSurfaceCloseRequested" bind:closed="onSurfaceClosed">
+  <view class="zoom-page-content"><include src="../../pages/project-form/project-form.wxml" /></view>
+</page-surface>

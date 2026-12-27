@@ -21,7 +21,7 @@
         <button hover-class="press-down" wx:if="{{!total}}" class="btn btn-primary btn-sm" bindtap="newReport">＋ 新建施工汇报</button>
       </view>
       <view wx:else class="report-list">
-        <view wx:for="{{reports}}" wx:key="id" class="report-row stagger-item {{staggerOn ? 'stagger-on' : ''}}" style="animation-delay:{{item.delay}}ms;">
+        <view wx:for="{{reports}}" wx:key="id" id="reportRow-{{item.id}}" class="report-row stagger-item {{staggerOn ? 'stagger-on' : ''}}" style="animation-delay:{{item.delay}}ms;">
           <view class="rep-date"><text class="rep-day">{{item.day}}</text><text class="rep-md">{{item.monthDay}}</text></view>
           <view class="rep-main">
             <view class="rep-title-row"><button hover-class="press-down" class="link-btn rep-title" data-id="{{item.id}}" bindtap="openReport">{{item.title}}</button><text class="chip chip-{{item.statusTone}}">{{item.status}}</text></view>
@@ -32,3 +32,4 @@
       </view>
     </view>
   </view>
+  <report-zoom wx:if="{{zoomVisible}}" show="{{zoomShow}}" source="{{zoomSource}}" load-options="{{zoomLoadOptions}}" bind:closerequest="closeZoom" bind:closed="onZoomClosed"></report-zoom>

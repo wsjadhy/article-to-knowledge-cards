@@ -1,4 +1,4 @@
 {
   "navigationBarTitleText": "项目",
-  "usingComponents": { "app-shell": "/components/app-shell/app-shell" }
+  "usingComponents": { "app-shell": "/components/app-shell/app-shell", "project-zoom": "/components/project-zoom/index" }
 }

@@ -19,7 +19,7 @@
       </view>
 
       <view wx:else class="cust-grid">
-        <view wx:for="{{customers}}" wx:key="id" class="cust-card stagger-item {{staggerOn ? 'stagger-on' : ''}}" style="animation-delay:{{item.delay}}ms;" data-id="{{item.id}}" bindtap="editCustomer" hover-class="press-down">
+        <view wx:for="{{customers}}" wx:key="id" id="custCard-{{item.id}}" class="cust-card stagger-item {{staggerOn ? 'stagger-on' : ''}}" style="animation-delay:{{item.delay}}ms;" data-id="{{item.id}}" bindtap="editCustomer" hover-class="press-down">
           <view class="cust-head"><view class="cust-head-main"><text class="cust-name">{{item.name}}</text><text class="cust-meta">#{{item.seq}} · {{item.regDate || '—'}} · {{item.source || '来源未填'}}</text></view><text class="chip chip-{{item.dealTone}}">{{item.dealLabel}}</text></view>
           <view class="cust-grid-info">
             <view class="mini-kv"><text class="mini-k">联系方式</text><text>{{item.contact || '—'}}</text></view><view class="mini-kv"><text class="mini-k">咨询品类</text><text>{{item.category || '—'}}</text></view>
@@ -34,3 +34,4 @@
     </view>
   </view>
 </app-shell>
+<customer-zoom wx:if="{{zoomVisible}}" show="{{zoomShow}}" source="{{zoomSource}}" load-options="{{zoomLoadOptions}}" bind:closerequest="closeZoom" bind:closed="onZoomClosed"></customer-zoom>

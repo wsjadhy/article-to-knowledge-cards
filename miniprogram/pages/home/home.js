@@ -4,6 +4,7 @@ const ui = require('../../utils/ui');
 const nav = require('../../utils/nav');
 const motion = require('../../utils/motion');
 const stagger = require('../../utils/stagger');
+const tabbar = require('../../utils/tabbar');
 
 const LINK_VALUES = ['none', ...nav.LINK_OPTIONS.map((x) => x.value)];
 const LINK_LABELS = ['不跳转', ...nav.LINK_OPTIONS.map((x) => x.label)];
@@ -91,7 +92,7 @@ Page({
     let rect = null; try { rect = await motion.queryRect(this, selector || ('#hb-' + type)); } catch (e) { rect = null; }
     const info = ui.windowInfo(); const source = rect ? { left: rect.left, top: rect.top, width: rect.width, height: rect.height, radius: 20 } : { left: info.windowWidth / 2 - 40, top: info.windowHeight - 90, width: 80, height: 46, radius: 20 };
     this._openingPanel = false; if (!this.data.editing) { this.setData({ activePanel: '' }); return; }
-    this.setData({ panelOpen: true, panelSource: source });
+    tabbar.setHidden(this, true); this.setData({ panelOpen: true, panelSource: source });
   },
   rebuildPanel() {
     const type = this.data.activePanel; if (!type) return;
@@ -109,7 +110,7 @@ Page({
     }
   },
   closePanel() { try { store.flushSave(); } catch (e) {} this.setData({ panelOpen: false }); },
-  onPanelClosed() { this.setData({ panelOpen: false, activePanel: '', panelSource: null, panelBlock: null, panelHighlights: [], panelCards: [] }); this.refresh(); },
+  onPanelClosed() { tabbar.setHidden(this, false); this.setData({ panelOpen: false, activePanel: '', panelSource: null, panelBlock: null, panelHighlights: [], panelCards: [] }); this.refresh(); },
   onPanelInput(e) {
     const field = e.currentTarget.dataset.field; const value = e.detail.value; const state = store.getState(); const hc = state.homeConfig;
     if (this.data.activePanel === 'brand') { hc.brand.brandName = value; this.setData({ panelBrandName: value }); store.saveSoon(); return; }

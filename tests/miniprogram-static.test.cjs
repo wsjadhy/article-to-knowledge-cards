@@ -13,10 +13,11 @@ assert.strictEqual(app.resizable, true, 'app.json 需要启用 resizable 电脑�
 assert.ok(!app.pages.some((p) => /reading/i.test(p)), 'app.json 不应再包含阅读页面');
 assert.ok(app.pages.length >= 20, '页面清单应包含所有模块及子页面');
 for (const p of app.pages) for (const ext of ['.js', '.json', '.wxml', '.wxss']) if (!fs.existsSync(path.join(MP, p + ext))) err(`缺少页面文件：${p}${ext}`);
-const allowedTags = new Set(['view', 'text', 'button', 'input', 'textarea', 'picker', 'scroll-view', 'image', 'block', 'label', 'checkbox', 'checkbox-group', 'switch', 'canvas', 'video', 'slider', 'slot', 'app-shell', 'fluid-panel', 'shared-detail']);
+const allowedTags = new Set(['view', 'text', 'button', 'input', 'textarea', 'picker', 'scroll-view', 'image', 'block', 'label', 'checkbox', 'checkbox-group', 'switch', 'canvas', 'video', 'slider', 'slot', 'app-shell', 'fluid-panel', 'shared-detail', 'project-zoom', 'customer-zoom', 'report-zoom', 'page-surface', 'include']);
 for (const file of all.filter((f) => f.endsWith('.wxml'))) {
   const src = fs.readFileSync(file, 'utf8');
-  const js = file.replace(/\.wxml$/, '.js'); const jsrc = fs.existsSync(js) ? fs.readFileSync(js, 'utf8') : '';
+  const js = file.replace(/\.wxml$/, '.js'); const configJs = js.replace(/\.js$/, '.config.js');
+  const jsrc = (fs.existsSync(js) ? fs.readFileSync(js, 'utf8') : '') + (fs.existsSync(configJs) ? '\n' + fs.readFileSync(configJs, 'utf8') : '');
   // 检查标签合法、配对
   const clean = src.replace(/<!--[\s\S]*?-->/g, '');
   const re = /<(\/?)([a-zA-Z][\w-]*)((?:\s+[^<>]*?)?)(\/?)>/g; const stack = []; let m;

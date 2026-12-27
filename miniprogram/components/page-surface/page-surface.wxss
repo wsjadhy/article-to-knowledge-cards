@@ -1,0 +1,7 @@
+.pz-root { position: fixed; left: 0; right: 0; top: 0; bottom: 0; z-index: 760; }
+.pz-surface { position: absolute; left: 0; right: 0; top: 0; bottom: 0; overflow: hidden; background: var(--bg, #F5EFE5); transform-origin: top left; will-change: transform, border-radius; backface-visibility: hidden; }
+.pz-bar { position: absolute; left: 0; right: 0; top: 0; z-index: 4; height: 48px; display: flex; align-items: center; padding: 0 12px; background: var(--bg, #F5EFE5); }
+.pz-back { padding: 6px 12px; border-radius: 999px; background: #FFFBF5; border: 1px solid #DAC8B4; color: #7B5A3E; font-size: 12px; font-weight: 600; box-shadow: 0 6px 14px -10px rgba(51,38,30,.35); transition: transform .28s cubic-bezier(.34,1.56,.64,1); }
+.pz-scroll { width: 100%; height: 100%; box-sizing: border-box; padding-top: 48px; }
+.pz-content { min-height: 100%; background: var(--bg, #F5EFE5); }
+.pz-content .page { min-height: 70vh; }

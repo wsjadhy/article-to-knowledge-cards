@@ -4,11 +4,13 @@ const ui = require('../../utils/ui');
 const reportExport = require('../../utils/report-export');
 const pull = require('../../utils/pull-refresh');
 const stagger = require('../../utils/stagger');
+const motion = require('../../utils/motion');
+const tabbar = require('../../utils/tabbar');
 
 Page({
   data: {
     search: '', statusIndex: 0, statusLabels: ['全部状态', '草稿', '已导出'], statusValues: ['all', 'draft', 'exported'], status: 'all',
-    reports: [], count: 0, stats: { monthReports: 0, drafts: 0, exported: 0 }, total: 0, staggerOn: false, ...pull.data,
+    reports: [], count: 0, stats: { monthReports: 0, drafts: 0, exported: 0 }, total: 0, staggerOn: false, zoomVisible: false, zoomShow: false, zoomSource: null, zoomLoadOptions: {}, ...pull.data,
   },
   ...pull.methods,
   onLoad(options) {
@@ -40,7 +42,14 @@ Page({
   onStatus(e) { const i = Number(e.detail.value) || 0; this.setData({ statusIndex: i, status: this.data.statusValues[i] }); this.refresh(); },
   newReport() { wx.navigateTo({ url: '/pages/template-picker/template-picker' }); },
   openTemplates() { wx.navigateTo({ url: '/pages/templates/templates' }); },
-  openReport(e) { wx.navigateTo({ url: `/pages/report-edit/report-edit?id=${e.currentTarget.dataset.id}` }); },
+  async openReport(e) {
+    const id = e.currentTarget.dataset.id; if (!id) return;
+    let rect = null; try { rect = await motion.queryRect(this, '#reportRow-' + id); } catch (err) { rect = null; }
+    const info = ui.windowInfo(); const source = rect ? { left: rect.left, top: rect.top, width: rect.width, height: rect.height, radius: 20 } : { left: info.windowWidth / 2 - 80, top: info.windowHeight / 2 - 60, width: 160, height: 120, radius: 20 };
+    tabbar.setHidden(this, true); this.setData({ zoomVisible: true, zoomSource: source, zoomLoadOptions: { id }, zoomShow: true });
+  },
+  closeZoom() { this.setData({ zoomShow: false }); },
+  onZoomClosed() { tabbar.setHidden(this, false); this.setData({ zoomVisible: false, zoomShow: false, zoomSource: null, zoomLoadOptions: {} }); try { wx.setNavigationBarTitle({ title: '施工汇报' }); } catch (e) {} this.refresh(); },
   async deleteReport(e) {
     const id = e.currentTarget.dataset.id; const state = store.getState(); const r = core.getReport(state, id); if (!r) return;
     const ok = await ui.confirm(`确认删除「${core.reportDisplayTitle(r)}」这份施工汇报吗？\n\n汇报里的照片仍然保留在今日施工和项目照片里，不会删除照片文件。`, { title: '删除施工汇报', confirmText: '删除汇报', danger: true }); if (!ok) return;

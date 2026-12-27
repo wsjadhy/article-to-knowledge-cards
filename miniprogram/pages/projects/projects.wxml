@@ -20,7 +20,7 @@
       </view>
 
       <view wx:else class="proj-grid">
-        <view wx:for="{{projects}}" wx:key="id" class="proj-card stagger-item {{staggerOn ? 'stagger-on' : ''}}" style="animation-delay:{{item.delay}}ms;" data-id="{{item.id}}" bindtap="editProject" hover-class="press-down">
+        <view wx:for="{{projects}}" wx:key="id" id="projCard-{{item.id}}" class="proj-card stagger-item {{staggerOn ? 'stagger-on' : ''}}" style="animation-delay:{{item.delay}}ms;" data-id="{{item.id}}" bindtap="editProject" hover-class="press-down">
           <view class="proj-head"><text class="proj-name">{{item.name}}</text><text class="chip chip-{{item.statusTone}}">{{item.status || '未设状态'}}</text></view>
           <view class="proj-subline"><text>{{item.productType || '未填产品类型'}}</text><text class="dot">·</text><text>负责人 {{item.salesOwner || '—'}}</text><text class="dot">·</text><text>{{item.orderDate || '未填下单日'}}</text></view>
           <view class="proj-kv-grid">
@@ -37,3 +37,4 @@
     </view>
   </view>
 </app-shell>
+<project-zoom wx:if="{{zoomVisible}}" show="{{zoomShow}}" source="{{zoomSource}}" load-options="{{zoomLoadOptions}}" bind:closerequest="closeZoom" bind:closed="onZoomClosed"></project-zoom>
