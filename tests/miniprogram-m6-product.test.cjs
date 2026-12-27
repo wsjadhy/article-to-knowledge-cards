@@ -1,0 +1,23 @@
+/* M6：产品 · 企业知识库结构、卡片管理入口与下拉/交错动效接入 */
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const assert = require('assert');
+const ROOT = path.resolve(__dirname, '..'); const MP = path.join(ROOT, 'miniprogram');
+const wxml = fs.readFileSync(path.join(MP, 'pages/knowledge/knowledge.wxml'), 'utf8'); const js = fs.readFileSync(path.join(MP, 'pages/knowledge/knowledge.js'), 'utf8'); const css = fs.readFileSync(path.join(MP, 'pages/knowledge/knowledge.wxss'), 'utf8');
+assert.ok(wxml.includes('<app-shell id="shell" active="knowledge">'));
+assert.ok(wxml.includes('kb-hero-title">企业知识库<'), '顶部必须有“企业知识库”背景标题');
+const heroAt = wxml.indexOf('kb-hero-title'); const searchAt = wxml.indexOf('kb-search-wrap'); assert.ok(heroAt > 0 && searchAt > heroAt, '搜索框必须位于标题下面');
+assert.ok(wxml.includes('kb-notice') && wxml.includes('kb-cats'), '公告、分类筛选应保留');
+assert.ok(wxml.includes('toggleManage') && wxml.includes('newKnowledge') && wxml.includes('editCard') && wxml.includes('deleteCard'), '卡片添加/编辑/删除入口必须存在');
+assert.ok(wxml.includes('管理状态：点卡片编辑，点“删除”移除卡片'), '管理态提示缺失');
+assert.ok(wxml.includes('class="kb-grid"') && wxml.includes('kb-card') && css.includes('width: calc(50% - 5.5px)') && css.includes('width: calc(33.333% - 10px)') && css.includes('width: calc(25% - 11.25px)'), '手机两列/宽屏多列卡片网格样式缺失');
+assert.ok(css.includes('linear-gradient(130deg, #3F2D21') || css.includes('#3F2D21'), '顶部标题背景应为暖色体系');
+for (const fn of ['toggleManage()', 'onCardTap(e)', 'editCard(e)', 'deleteCard(e)', 'openDetail(e)', 'toggleFav(e)', 'resetFilters()']) assert.ok(js.includes(fn), '知识库逻辑缺少：' + fn);
+for (const s of ['state.knowledge = state.knowledge.filter', 'store.deleteFile(fid)', 'stagger.playStagger(this)', '...pull.methods']) assert.ok(js.includes(s), '知识库逻辑缺少：' + s);
+for (const s of ['onPullStart', 'stagger-item', 'animation-delay:{{item.delay}}ms', 'pull-refresh']) assert.ok(wxml.includes(s), '知识库模板缺少：' + s);
+assert.ok(wxml.includes('pull-refresh') && wxml.includes('bindtouchstart="onPullStart"') && wxml.includes('pullDistance'), '产品列表应接入下拉刷新');
+assert.ok(!wxml.includes('kb-board-title') && !wxml.includes('kb-list'), '旧知识库列表结构仍有残留');
+for (const old of ['#0d6b5c', '#15463d']) assert.ok(!css.toLowerCase().includes(old));
+assert.ok(!/<br\b/.test(wxml));
+console.log('M6 静态测试通过：企业知识库标题/搜索/双列卡片网格、添加编辑删除管理入口、下拉刷新与交错入场已接入。');

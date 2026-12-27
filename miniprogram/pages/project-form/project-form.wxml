@@ -1,0 +1,63 @@
+<view class="page narrow-page">
+  <view class="page-head">
+    <view>
+      <view class="page-kicker">PROJECT</view>
+      <view class="page-title">{{editingId ? '编辑项目' : '新建项目'}}</view>
+      <view class="page-sub">{{editingId ? '修改后会立即保存在本机。' : '带 * 的为必填项；未确定的内容可以稍后再补。'}}</view>
+    </view>
+  </view>
+  <view class="card card-pad">
+    <view class="form-grid cols-2">
+      <view class="field span-all">
+        <text class="label">项目名称 *</text>
+        <input class="input" placeholder="例如：锦江上院 15-3-102" placeholder-class="input-placeholder" value="{{form.name}}" data-field="name" bindinput="onInput" maxlength="120" />
+      </view>
+      <view class="field"><text class="label">业主姓名</text><input class="input" placeholder="业主怎么称呼" placeholder-class="input-placeholder" value="{{form.ownerName}}" data-field="ownerName" bindinput="onInput" maxlength="60" /></view>
+      <view class="field"><text class="label">业主电话</text><input class="input" placeholder="手机号或座机" placeholder-class="input-placeholder" value="{{form.ownerPhone}}" data-field="ownerPhone" bindinput="onInput" maxlength="60" /></view>
+      <view class="field">
+        <text class="label">产品类型</text>
+        <input class="input" placeholder="选择或输入" placeholder-class="input-placeholder" value="{{form.productType}}" data-field="productType" bindinput="onInput" />
+        <view class="quick-picks"><text wx:for="{{suggestions.productType}}" wx:key="*this" class="quick-pick" data-field="productType" data-value="{{item}}" bindtap="pickSuggestion">{{item}}</text></view>
+      </view>
+      <view class="field">
+        <text class="label">排产状态</text>
+        <input class="input" placeholder="选择或输入" placeholder-class="input-placeholder" value="{{form.productionStatus}}" data-field="productionStatus" bindinput="onInput" />
+        <view class="quick-picks"><text wx:for="{{suggestions.productionStatus}}" wx:key="*this" class="quick-pick" data-field="productionStatus" data-value="{{item}}" bindtap="pickSuggestion">{{item}}</text></view>
+      </view>
+      <view class="field">
+        <text class="label">下单日期</text>
+        <picker mode="date" value="{{form.orderDate}}" data-field="orderDate" bindchange="onDate"><view class="input picker-value"><text class="{{form.orderDate ? '' : 'muted'}}">{{form.orderDate || '请选择日期'}}</text><text class="picker-arrow">▾</text></view></picker>
+      </view>
+      <view class="field">
+        <text class="label">工厂交货日期</text>
+        <picker mode="date" value="{{form.factoryDeliveryDate}}" data-field="factoryDeliveryDate" bindchange="onDate"><view class="input picker-value"><text class="{{form.factoryDeliveryDate ? '' : 'muted'}}">{{form.factoryDeliveryDate || '请选择日期'}}</text><text class="picker-arrow">▾</text></view></picker>
+      </view>
+      <view class="field">
+        <text class="label">状态</text>
+        <input class="input" placeholder="选择或输入" placeholder-class="input-placeholder" value="{{form.status}}" data-field="status" bindinput="onInput" />
+        <view class="quick-picks"><text wx:for="{{suggestions.status}}" wx:key="*this" class="quick-pick" data-field="status" data-value="{{item}}" bindtap="pickSuggestion">{{item}}</text></view>
+      </view>
+      <view class="field">
+        <text class="label">销售负责人</text>
+        <input class="input" placeholder="输入或从员工中选择" placeholder-class="input-placeholder" value="{{form.salesOwner}}" data-field="salesOwner" bindinput="onInput" />
+        <view class="quick-picks"><text wx:for="{{suggestions.salesOwner}}" wx:key="*this" class="quick-pick" data-field="salesOwner" data-value="{{item}}" bindtap="pickSuggestion">{{item}}</text></view>
+      </view>
+      <view class="field span-all">
+        <view class="flex"><text class="label">施工安装进度</text><text class="hint" style="margin-left:8px">0 – 100%</text><text class="spacer"></text><text class="summary-strong">{{progress}}%</text></view>
+        <view class="progress-edit">
+          <input class="input progress-input" type="number" value="{{form.progress}}" data-field="progress" bindinput="onInput" maxlength="3" />
+          <slider class="progress-slider" min="0" max="100" step="1" value="{{progress}}" activeColor="#9A6A3F" backgroundColor="#EFE5D8" block-size="18" bindchange="onSlider" />
+        </view>
+      </view>
+      <view class="field span-all"><text class="label">备注</text><textarea class="input" placeholder="现场情况、特殊要求等" placeholder-class="input-placeholder" value="{{form.note}}" data-field="note" bindinput="onInput" maxlength="1000" auto-height></textarea></view>
+      <view class="hint-banner span-all"><text class="hint-mark">i</text><text>“现场照片”不用在这里填：在「今日施工」拍照并选择这个项目，它会自动出现在项目表里。</text></view>
+      <text wx:if="{{error}}" class="form-error span-all">{{error}}</text>
+    </view>
+    <view class="form-actions">
+      <button hover-class="press-down" wx:if="{{editingId}}" class="btn btn-outline-danger btn-sm" bindtap="remove">删除项目</button>
+      <text class="spacer"></text>
+      <button hover-class="press-down" class="btn btn-secondary" bindtap="cancel">取消</button>
+      <button hover-class="press-down" class="btn btn-primary" bindtap="save">保存项目</button>
+    </view>
+  </view>
+</view>

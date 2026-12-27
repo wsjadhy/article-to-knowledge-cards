@@ -1,0 +1,50 @@
+<app-shell id="shell" active="my">
+  <view class="my-page">
+    <view id="myProfile" class="profile-card" bindtap="openProfileEditor" hover-class="press-down">
+      <view class="profile-avatar"><image wx:if="{{avatarPath}}" class="profile-avatar-img" src="{{avatarPath}}" mode="aspectFill"></image><view wx:else class="profile-avatar-placeholder">{{profileInitial}}</view></view>
+      <view class="profile-copy"><text class="profile-name">{{profileName}}</text><text class="profile-company">{{companyLine}}</text><text class="profile-edit-hint">点击编辑头像和用户名 →</text></view>
+      <text class="profile-deco">MY</text>
+    </view>
+
+    <view class="my-heading">
+      <view class="my-heading-copy"><text class="my-section-title">我的工具</text><text class="my-section-sub">{{editing ? '拖动卡片左上角手柄排序，点卡片改名称、图标、颜色和显隐' : '施工汇报、今日施工、考勤与设置都在这里'}}</text></view>
+      <view wx:if="{{!editing}}" class="my-edit-btn" bindtap="enterEdit" hover-class="press-down">编辑卡片</view>
+      <view wx:else class="my-edit-btn active" bindtap="leaveEdit" hover-class="press-down">完成</view>
+    </view>
+
+    <view class="my-grid">
+      <view wx:for="{{cards}}" wx:key="moduleKey" id="myCard-{{item.moduleKey}}" class="my-card {{editing ? 'is-editing' : ''}} {{dragKey === item.moduleKey ? 'is-dragging' : ''}} stagger-item {{staggerOn ? 'stagger-on' : ''}}" style="animation-delay:{{item.delay}}ms;" data-key="{{item.moduleKey}}" bindtap="openModule" hover-class="press-down">
+        <view wx:if="{{editing}}" class="my-drag-handle" data-key="{{item.moduleKey}}" catchtouchstart="onDragStart" catchtouchmove="onDragMove" catchtouchend="onDragEnd" catchtouchcancel="onDragEnd">⋮⋮ 拖动</view>
+        <view class="my-card-top"><view class="my-card-icon" style="background:{{item.color}};">{{item.iconMark}}</view><text class="my-card-arrow">→</text></view>
+        <text class="my-card-title">{{item.title}}</text>
+        <text class="my-card-summary">{{item.summary}}</text>
+      </view>
+    </view>
+
+    <view wx:if="{{editing && hiddenCards.length}}" class="my-hidden-block">
+      <view class="my-hidden-title">已隐藏的卡片</view>
+      <view wx:for="{{hiddenCards}}" wx:key="moduleKey" class="my-hidden-row"><text class="my-hidden-name">{{item.iconMark}} {{item.title}}</text><button hover-class="press-down" class="btn btn-secondary btn-sm" data-key="{{item.moduleKey}}" bindtap="restoreCard">恢复显示</button></view>
+    </view>
+
+    <view wx:if="{{editing}}" class="my-edit-footer"><text class="hint">卡片修改只保存在本机；隐藏不会删除模块数据。</text><view class="my-reset" bindtap="resetCards" hover-class="press-down">恢复默认卡片</view></view>
+  </view>
+
+  <fluid-panel id="myPanel" show="{{panelOpen}}" source="{{panelSource}}" bind:closerequest="closePanel" bind:closed="onPanelClosed">
+    <view wx:if="{{panelMode}}" class="mp">
+      <view class="mp-head"><text class="mp-title">{{panelTitle}}</text><view class="mp-done" bindtap="closePanel" hover-class="press-down">完成</view></view>
+      <block wx:if="{{panelMode === 'profile'}}">
+        <view class="mp-profile-row"><view class="mp-avatar"><image wx:if="{{profileDraftAvatar}}" class="mp-avatar-img" src="{{profileDraftAvatar}}" mode="aspectFill"></image><view wx:else class="mp-avatar-placeholder">{{profileInitial}}</view></view><view class="mp-avatar-actions"><button hover-class="press-down" class="btn btn-soft btn-sm" bindtap="pickAvatar">{{profileDraftAvatar ? '更换头像' : '选择头像'}}</button><button hover-class="press-down" wx:if="{{profileDraftAvatar}}" class="btn btn-secondary btn-sm" bindtap="removeAvatar">恢复默认头像</button></view></view>
+        <view class="field"><text class="label">用户名 <text class="hint">1–20 字</text></text><input class="input" value="{{profileDraftName}}" maxlength="20" bindinput="onProfileNameInput" placeholder="怎么称呼你" placeholder-class="input-placeholder" /></view>
+        <view class="hint">用户名留空时会恢复为“管理员”。头像和用户名只保存在本机，不是登录账号。</view>
+      </block>
+
+      <block wx:elif="{{panelMode === 'card'}}">
+        <view class="mp-card-preview"><view class="my-card-icon" style="background:{{editCard.color}};">{{editCard.iconMark}}</view><view class="mp-card-preview-copy"><text class="mp-card-preview-title">{{editCard.title}}</text><text class="hint">卡片预览</text></view></view>
+        <view class="field"><text class="label">卡片名称 <text class="hint">1–10 字</text></text><input class="input" value="{{editCard.title}}" maxlength="10" bindinput="onCardTitleInput" placeholder="卡片名称" placeholder-class="input-placeholder" /></view>
+        <view class="field"><text class="label">图标</text><picker mode="selector" range="{{iconLabels}}" value="{{editCard.iconIndex}}" bindchange="onCardIconChange"><view class="input picker-value"><text>{{editCard.iconMark}}　{{iconLabels[editCard.iconIndex]}}</text><text class="picker-arrow">▾</text></view></picker></view>
+        <view class="field"><text class="label">主题颜色</text><view class="color-swatches"><view wx:for="{{colorOptions}}" wx:key="key" class="color-swatch {{editCard.colorIndex === index ? 'active' : ''}}" style="background:{{item.value}};" data-index="{{index}}" bindtap="onCardColorPick"></view></view></view>
+        <view class="mp-switch-row"><view><text class="label">在我的页面显示</text><text class="hint">隐藏只影响快捷入口，不删除模块数据</text></view><switch checked="{{editCard.visible}}" color="#9A6A3F" bindchange="onCardVisibleChange" /></view>
+      </block>
+    </view>
+  </fluid-panel>
+</app-shell>

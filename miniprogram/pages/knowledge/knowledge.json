@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "产品",
+  "usingComponents": {
+    "app-shell": "/components/app-shell/app-shell"
+  }
+}

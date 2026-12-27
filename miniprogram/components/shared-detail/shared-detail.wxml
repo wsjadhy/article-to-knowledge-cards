@@ -1,0 +1,6 @@
+<view wx:if="{{rendered}}" class="sd-root">
+  <view class="sd-backdrop" style="opacity:{{backdropOpacity}};" catchtap="onTap"></view>
+  <view class="sd-surface" style="opacity:{{backdropOpacity}};"></view>
+  <image wx:if="{{ghostVisible && imagePath}}" class="sd-ghost" src="{{imagePath}}" style="{{ghostStyle}};" mode="aspectFill"></image>
+  <view class="sd-content" style="opacity:{{contentVisible ? 1 : 0}};"><slot></slot></view>
+</view>

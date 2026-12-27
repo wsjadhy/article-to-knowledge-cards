@@ -1,0 +1,36 @@
+<app-shell id="shell" active="customers">
+  <view class="pull-refresh {{refreshing ? 'refreshing' : ''}}" style="opacity:{{pullDistance > 0 || refreshing ? 1 : 0}};"><text class="pull-icon" style="transform: rotate({{pullRotate}}deg);">↻</text><text class="pull-label">{{refreshing ? '正在刷新…' : (pullRotate >= 180 ? '松开刷新' : '下拉刷新')}}</text></view>
+  <view class="page customers-page {{pullSpring ? 'pull-spring' : ''}}" style="transform: translateY({{pullDistance}}px);" bindtouchstart="onPullStart" bindtouchmove="onPullMove" bindtouchend="onPullEnd" bindtouchcancel="onPullEnd">
+    <view class="page-head">
+      <view><view class="page-kicker">CUSTOMERS</view><view class="page-title">客户</view><view class="page-sub">登记、跟进和成交情况集中留存。共 {{total}} 位客户，已成交 {{dealCount}} 位。</view></view>
+      <view class="page-actions"><button hover-class="press-down" class="btn btn-primary" bindtap="newCustomer">＋ 新建客户</button></view>
+    </view>
+
+    <view class="card card-pad list-panel">
+      <view class="toolbar">
+        <view class="search-wrap"><text class="search-icon">⌕</text><input class="input search-input" placeholder="搜索客户名称、联系方式、来源、对接人…" placeholder-class="input-placeholder" value="{{search}}" bindinput="onSearch" confirm-type="search" /></view>
+        <picker class="filter-picker" mode="selector" range="{{dealOptions}}" value="{{dealIndex}}" bindchange="onDeal"><view class="input picker-value filter-pill"><text>成交：{{dealOptions[dealIndex]}}</text><text class="picker-arrow">▾</text></view></picker>
+        <text class="table-summary">当前 <text class="summary-strong">{{customers.length}}</text> 位</text>
+      </view>
+
+      <view wx:if="{{!customers.length}}" class="empty">
+        <text class="empty-mark">◉</text><text class="empty-title">{{total ? '没有符合条件的客户' : '还没有客户'}}</text><text class="empty-desc">{{total ? '换一个关键词，或者清空搜索和筛选条件再试。' : '把登记的客户来源、联系方式和跟进情况集中记下来。'}}</text>
+        <button hover-class="press-down" wx:if="{{total}}" class="btn btn-soft btn-sm" bindtap="clearFilters">清除筛选</button><button hover-class="press-down" wx:else class="btn btn-primary btn-sm" bindtap="newCustomer">＋ 新建客户</button>
+      </view>
+
+      <view wx:else class="cust-grid">
+        <view wx:for="{{customers}}" wx:key="id" class="cust-card stagger-item {{staggerOn ? 'stagger-on' : ''}}" style="animation-delay:{{item.delay}}ms;" data-id="{{item.id}}" bindtap="editCustomer" hover-class="press-down">
+          <view class="cust-head"><view class="cust-head-main"><text class="cust-name">{{item.name}}</text><text class="cust-meta">#{{item.seq}} · {{item.regDate || '—'}} · {{item.source || '来源未填'}}</text></view><text class="chip chip-{{item.dealTone}}">{{item.dealLabel}}</text></view>
+          <view class="cust-grid-info">
+            <view class="mini-kv"><text class="mini-k">联系方式</text><text>{{item.contact || '—'}}</text></view><view class="mini-kv"><text class="mini-k">咨询品类</text><text>{{item.category || '—'}}</text></view>
+            <view class="mini-kv"><text class="mini-k">客户地址</text><text>{{item.address || '—'}}</text></view><view class="mini-kv"><text class="mini-k">对接人1</text><text>{{item.contactPerson1 || '—'}}</text></view>
+            <view class="mini-kv"><text class="mini-k">对接人2</text><text>{{item.contactPerson2 || '—'}}</text></view><view class="mini-kv"><text class="mini-k">对接人3</text><text>{{item.contactPerson3 || '—'}}</text></view>
+          </view>
+          <view class="cust-text"><text class="mini-k">跟进情况</text><text class="pre-wrap">{{item.followUp || '—'}}</text></view>
+          <view wx:if="{{item.note}}" class="cust-text"><text class="mini-k">备注</text><text class="pre-wrap">{{item.note}}</text></view>
+          <view class="cust-actions"><button hover-class="press-down" class="btn btn-secondary btn-sm" data-id="{{item.id}}" catchtap="editCustomer">编辑</button><button hover-class="press-down" class="btn btn-ghost btn-sm danger" data-id="{{item.id}}" catchtap="deleteCustomer">删除</button></view>
+        </view>
+      </view>
+    </view>
+  </view>
+</app-shell>

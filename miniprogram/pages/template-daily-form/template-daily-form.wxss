@@ -1,0 +1,9 @@
+.tpl-form-page { max-width: 1120px; }
+.step-edit-list { display: flex; flex-direction: column; gap: 10px; }
+.step-edit-card { padding: 11px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface-2); display: flex; flex-direction: column; gap: 8px; }
+.step-edit-head { display: flex; align-items: center; gap: 7px; }
+.step-edit-num { width: 24px; height: 24px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; background: var(--primary-soft); color: var(--primary); font-weight: 700; font-size: 11px; }
+.step-two { display: flex; flex-direction: column; gap: 8px; }
+.danger { color: var(--danger); }
+.form-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 17px; padding-top: 14px; border-top: 1px solid var(--line); }
+@media (min-width: 760px) { .step-two { flex-direction: row; gap: 12px; } .step-two .field { width: 50%; } .step-edit-card { padding: 14px; } }

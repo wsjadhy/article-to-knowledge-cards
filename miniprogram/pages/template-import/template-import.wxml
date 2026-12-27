@@ -1,0 +1,19 @@
+<view class="page import-page">
+  <view class="page-head"><view><view class="page-kicker">IMPORT TEMPLATE</view><view class="page-title">上传 Word / PDF 当模板</view><view class="page-sub">读取文件并尽量保持原版式作为底图，然后拖入填写项、照片位、签名位。</view></view></view>
+
+  <view class="card card-pad">
+    <view class="hint-banner"><text class="hint-mark">i</text><text>PDF 每页按原样作为背景页，可在上方叠加内容，不能直接改 PDF 原文字。Word 由转换服务生成页面底图；复杂版式以渲染结果为准，偏差较大时请先在 Word / WPS 中改好或另存为 PDF 再上传。</text></view>
+    <view class="section-title">1. 配置转换服务</view>
+    <view wx:if="{{serviceUrl}}" class="service-ok"><text class="chip chip-green">已配置</text><text class="muted small">{{serviceUrl}}</text></view>
+    <view wx:else class="service-missing"><text class="chip chip-amber">未配置</text><text class="muted small">小程序不能在本机解析 PDF / Word 版式，需要先把工程里的模板转换服务部署到 HTTPS 地址（开发工具中可用 http://127.0.0.1:端口）。</text><button hover-class="press-down" class="btn btn-soft btn-sm" bindtap="goSettings">去数据与设置填写</button></view>
+
+    <view class="section-title">2. 选择文件</view>
+    <view class="import-pick"><button hover-class="press-down" class="btn btn-secondary" bindtap="chooseFile">选择 Word（.docx）或 PDF 文件</button><text wx:if="{{file}}" class="file-name">{{file.name}} · {{file.sizeText}}</text></view>
+    <view class="hint" style="margin-top:7px">单个文件不超过 80 MB；转换后最多 30 页。文件会上传到你所配置的转换服务，不经过本小程序的运营方。</view>
+
+    <text wx:if="{{error}}" class="form-error">{{error}}</text>
+    <view class="import-actions"><text class="spacer"></text><button hover-class="press-down" class="btn btn-primary" bindtap="convert" loading="{{busy}}" disabled="{{busy || !file}}">读取文件并生成模板</button></view>
+  </view>
+
+  <view class="card card-pad" style="margin-top:13px"><view class="card-title">部署提示</view><view class="muted small side-tip">工程根目录的 tools/template-service 提供了配套转换服务：Node.js 启动，使用本机 Edge/Chromium 渲染 PDF 与 Word 页面。部署后把 HTTPS 地址填入「数据与设置 → 模板导入服务」，并在微信公众平台把该域名加入 uploadFile 合法域名。详细步骤见根目录《小程序迁移说明.md》。</view></view>
+</view>

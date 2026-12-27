@@ -1,0 +1,12 @@
+<view class="page narrow-page">
+  <view class="page-head"><view><view class="page-kicker">EMPLOYEE</view><view class="page-title">{{editingId ? '编辑员工' : '添加员工'}}</view><view class="page-sub">员工资料只保存在本机。</view></view></view>
+  <view class="card card-pad">
+    <view class="form-grid">
+      <view class="field"><text class="label">姓名 *</text><input class="input" placeholder="员工姓名" placeholder-class="input-placeholder" value="{{form.name}}" data-field="name" bindinput="onInput" maxlength="30" /></view>
+      <view class="field"><text class="label">岗位 / 班组</text><input class="input" placeholder="例如：安装一组、销售、客服" placeholder-class="input-placeholder" value="{{form.role}}" data-field="role" bindinput="onInput" maxlength="40" /></view>
+      <view class="switch-row"><view><view class="label">在职状态</view><view class="hint">{{form.active ? '在职，会出现在每日打卡表中' : '停用，保留历史考勤记录'}}</view></view><switch checked="{{form.active}}" color="#9A6A3F" bindchange="onActive" /></view>
+      <text wx:if="{{error}}" class="form-error">{{error}}</text>
+    </view>
+    <view class="form-actions"><text class="spacer"></text><button hover-class="press-down" class="btn btn-secondary" bindtap="cancel">取消</button><button hover-class="press-down" class="btn btn-primary" bindtap="save">保存员工</button></view>
+  </view>
+</view>

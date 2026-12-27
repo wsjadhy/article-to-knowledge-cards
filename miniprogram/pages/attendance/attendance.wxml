@@ -1,0 +1,99 @@
+  <view class="page">
+    <view class="page-head">
+      <view><view class="page-kicker">ATTENDANCE</view><view class="page-title">考勤打卡</view><view class="page-sub">一页录入所有员工的上下班，月底自动汇总。标准时间：{{workStart}} – {{workEnd}}（可在数据与设置修改）。</view></view>
+    </view>
+    <view class="att-top">
+      <view class="tabs">
+        <view class="tab {{tab === 'daily' ? 'active' : ''}}" data-tab="daily" bindtap="onTab">每日打卡</view>
+        <view class="tab {{tab === 'monthly' ? 'active' : ''}}" data-tab="monthly" bindtap="onTab">月度汇总</view>
+        <view class="tab {{tab === 'employees' ? 'active' : ''}}" data-tab="employees" bindtap="onTab">员工名单</view>
+      </view>
+      <text class="text-link" bindtap="goSettings">修改标准时间 →</text>
+    </view>
+
+    <view wx:if="{{tab === 'daily'}}" class="card card-pad">
+      <view class="att-datebar">
+        <button hover-class="press-down" class="icon-btn" bindtap="prevDay">‹</button>
+        <picker mode="date" value="{{date}}" bindchange="onDate"><view class="input date-picker picker-value"><text>{{date}}</text><text class="picker-arrow">▾</text></view></picker>
+        <button hover-class="press-down" class="icon-btn" bindtap="nextDay">›</button>
+        <button hover-class="press-down" class="btn btn-soft btn-sm" bindtap="today">今天</button>
+        <text class="chip chip-plain">{{weekday}}</text>
+        <text class="spacer"></text>
+        <button hover-class="press-down" class="btn btn-secondary btn-sm" data-tab="employees" bindtap="onTab">员工名单</button>
+      </view>
+      <view class="stat-grid att-stats">
+        <view class="stat-card"><view class="stat-top"><text class="stat-ico">◉</text>在职员工</view><view class="stat-value">{{stats.employees}}</view></view>
+        <view class="stat-card"><view class="stat-top"><text class="stat-ico">✓</text>已到岗</view><view class="stat-value">{{stats.present}}</view></view>
+        <view class="stat-card"><view class="stat-top"><text class="stat-ico amber">◷</text>未打卡</view><view class="stat-value">{{stats.notClocked}}</view></view>
+        <view class="stat-card"><view class="stat-top"><text class="stat-ico purple">▦</text>请假 / 休息 / 缺勤</view><view class="stat-value">{{stats.onLeave}}</view></view>
+      </view>
+
+      <view wx:if="{{!rows.length}}" class="empty">
+        <text class="empty-mark">◉</text><text class="empty-title">还没有员工</text><text class="empty-desc">先在员工名单里添加员工，每日打卡表就会自动出现每个人的一行。</text><button hover-class="press-down" class="btn btn-primary btn-sm" bindtap="newEmployee">＋ 添加员工</button>
+      </view>
+
+      <scroll-view wx:elif="{{wide}}" scroll-x class="table-scroll">
+        <view class="dtable att-table">
+          <view class="dtable-head"><view class="dcell acol-name">员工</view><view class="dcell acol-in">上班时间</view><view class="dcell acol-out">下班时间</view><view class="dcell acol-status">状态</view><view class="dcell acol-leave">标记</view><view class="dcell acol-note">备注</view><view class="dcell acol-quick">快捷打卡</view></view>
+          <view wx:for="{{rows}}" wx:key="empId" class="dtable-row">
+            <view class="dcell acol-name"><view class="att-who"><text class="avatar">{{item.initial}}</text><view><view class="att-name">{{item.name}}</view><view wx:if="{{item.role}}" class="att-role">{{item.role}}</view></view></view></view>
+            <view class="dcell acol-in"><view class="att-inline"><picker mode="time" value="{{item.in}}" data-emp-id="{{item.empId}}" data-field="in" bindchange="onTime"><view class="input input-mini time-mini picker-value"><text class="{{item.in ? '' : 'muted'}}">{{item.in || '选择时间'}}</text><text class="picker-arrow">▾</text></view></picker><button hover-class="press-down" class="btn btn-soft btn-sm" data-emp-id="{{item.empId}}" data-kind="in" bindtap="clock">上班</button></view></view>
+            <view class="dcell acol-out"><view class="att-inline"><picker mode="time" value="{{item.out}}" data-emp-id="{{item.empId}}" data-field="out" bindchange="onTime"><view class="input input-mini time-mini picker-value"><text class="{{item.out ? '' : 'muted'}}">{{item.out || '选择时间'}}</text><text class="picker-arrow">▾</text></view></picker><button hover-class="press-down" class="btn btn-soft btn-sm" data-emp-id="{{item.empId}}" data-kind="out" bindtap="clock">下班</button></view></view>
+            <view class="dcell acol-status"><text class="chip chip-{{item.statusTone}}">{{item.statusLabel}}</text></view>
+            <view class="dcell acol-leave"><picker mode="selector" range="{{leaveChoices}}" value="{{item.leaveIndex}}" data-emp-id="{{item.empId}}" bindchange="onLeave"><view class="input input-mini picker-value"><text>{{leaveChoices[item.leaveIndex]}}</text><text class="picker-arrow">▾</text></view></picker></view>
+            <view class="dcell acol-note"><input class="input input-mini" placeholder="备注（可选）" placeholder-class="input-placeholder" value="{{item.note}}" data-emp-id="{{item.empId}}" bindinput="onNote" bindblur="onNoteBlur" maxlength="120" /></view>
+            <view class="dcell acol-quick"><view class="att-inline"><button hover-class="press-down" class="btn btn-primary btn-sm" data-emp-id="{{item.empId}}" data-kind="in" bindtap="clock">上班打卡</button><button hover-class="press-down" class="btn btn-secondary btn-sm" data-emp-id="{{item.empId}}" data-kind="out" bindtap="clock">下班打卡</button></view></view>
+          </view>
+        </view>
+      </scroll-view>
+
+      <view wx:else class="att-cards">
+        <view wx:for="{{rows}}" wx:key="empId" class="att-card">
+          <view class="att-card-head"><view class="att-who"><text class="avatar">{{item.initial}}</text><view><view class="att-name">{{item.name}}</view><view wx:if="{{item.role}}" class="att-role">{{item.role}}</view></view></view><text class="chip chip-{{item.statusTone}}">{{item.statusLabel}}</text></view>
+          <view class="att-card-grid">
+            <view class="att-field"><text class="mini-k">上班时间</text><view class="att-inline"><picker mode="time" value="{{item.in}}" data-emp-id="{{item.empId}}" data-field="in" bindchange="onTime"><view class="input input-mini time-mini picker-value"><text class="{{item.in ? '' : 'muted'}}">{{item.in || '选择时间'}}</text><text class="picker-arrow">▾</text></view></picker><button hover-class="press-down" class="btn btn-soft btn-sm" data-emp-id="{{item.empId}}" data-kind="in" bindtap="clock">上班</button></view></view>
+            <view class="att-field"><text class="mini-k">下班时间</text><view class="att-inline"><picker mode="time" value="{{item.out}}" data-emp-id="{{item.empId}}" data-field="out" bindchange="onTime"><view class="input input-mini time-mini picker-value"><text class="{{item.out ? '' : 'muted'}}">{{item.out || '选择时间'}}</text><text class="picker-arrow">▾</text></view></picker><button hover-class="press-down" class="btn btn-soft btn-sm" data-emp-id="{{item.empId}}" data-kind="out" bindtap="clock">下班</button></view></view>
+            <view class="att-field"><text class="mini-k">考勤标记</text><picker mode="selector" range="{{leaveChoices}}" value="{{item.leaveIndex}}" data-emp-id="{{item.empId}}" bindchange="onLeave"><view class="input input-mini picker-value"><text>{{leaveChoices[item.leaveIndex]}}</text><text class="picker-arrow">▾</text></view></picker></view>
+            <view class="att-field"><text class="mini-k">备注</text><input class="input input-mini" placeholder="备注（可选）" placeholder-class="input-placeholder" value="{{item.note}}" data-emp-id="{{item.empId}}" bindinput="onNote" bindblur="onNoteBlur" maxlength="120" /></view>
+          </view>
+          <view class="att-card-actions"><button hover-class="press-down" class="btn btn-primary btn-sm" data-emp-id="{{item.empId}}" data-kind="in" bindtap="clock">上班打卡</button><button hover-class="press-down" class="btn btn-secondary btn-sm" data-emp-id="{{item.empId}}" data-kind="out" bindtap="clock">下班打卡</button></view>
+        </view>
+      </view>
+      <view class="hint-banner att-hint"><text class="hint-mark">i</text><text>时间可以直接选择，也可以点“上班打卡 / 下班打卡”填入当前时间。状态按标准时间自动判断：迟到、早退、正常、请假、休息、缺勤等；所有修改立即保存。</text></view>
+    </view>
+
+    <view wx:elif="{{tab === 'monthly'}}" class="card card-pad">
+      <view class="att-datebar">
+        <picker mode="date" fields="month" value="{{month}}" bindchange="onMonth"><view class="input date-picker picker-value"><text>{{month}}</text><text class="picker-arrow">▾</text></view></picker>
+        <text class="chip chip-plain">{{month}}</text><text class="spacer"></text><text class="table-summary">出勤天数：有上班时间且未标记请假 / 休息 / 缺勤</text>
+      </view>
+      <view wx:if="{{!monthlyRows.length}}" class="empty"><text class="empty-mark">◉</text><text class="empty-title">还没有可汇总的员工</text><text class="empty-desc">先添加员工并录入考勤记录，再回来查看月度汇总。</text><button hover-class="press-down" class="btn btn-primary btn-sm" bindtap="newEmployee">＋ 添加员工</button></view>
+      <scroll-view wx:elif="{{wide}}" scroll-x class="table-scroll">
+        <view class="dtable monthly-table">
+          <view class="dtable-head"><view class="dcell mcol-name">员工</view><view class="dcell mcol-num">出勤天数</view><view class="dcell mcol-num">迟到次数</view><view class="dcell mcol-num">早退次数</view><view class="dcell mcol-num">请假</view><view class="dcell mcol-num">休息</view><view class="dcell mcol-num">缺勤</view><view class="dcell mcol-num">总工时（小时）</view></view>
+          <view wx:for="{{monthlyRows}}" wx:key="empId" class="dtable-row"><view class="dcell mcol-name"><view class="att-who"><text class="avatar">{{item.initial}}</text><view><view class="att-name">{{item.name}}</view><view wx:if="{{!item.active}}" class="att-role">已停用</view></view></view></view><view class="dcell mcol-num mono">{{item.attendance}}</view><view class="dcell mcol-num mono">{{item.late}}</view><view class="dcell mcol-num mono">{{item.early}}</view><view class="dcell mcol-num mono">{{item.leave}}</view><view class="dcell mcol-num mono">{{item.rest}}</view><view class="dcell mcol-num mono">{{item.absent}}</view><view class="dcell mcol-num mono">{{item.hours}}</view></view>
+        </view>
+      </scroll-view>
+      <view wx:else class="att-cards">
+        <view wx:for="{{monthlyRows}}" wx:key="empId" class="att-card">
+          <view class="att-card-head"><view class="att-who"><text class="avatar">{{item.initial}}</text><view><view class="att-name">{{item.name}}</view><view wx:if="{{!item.active}}" class="att-role">已停用</view></view></view><text class="stat-value" style="font-size:20px;margin:0">{{item.hours}}<text class="stat-unit">小时</text></text></view>
+          <view class="month-grid"><view class="month-cell"><text class="n">{{item.attendance}}</text><text class="l">出勤天数</text></view><view class="month-cell"><text class="n">{{item.late}}</text><text class="l">迟到</text></view><view class="month-cell"><text class="n">{{item.early}}</text><text class="l">早退</text></view><view class="month-cell"><text class="n">{{item.leave}}</text><text class="l">请假</text></view><view class="month-cell"><text class="n">{{item.rest}}</text><text class="l">休息</text></view><view class="month-cell"><text class="n">{{item.absent}}</text><text class="l">缺勤</text></view></view>
+        </view>
+      </view>
+      <view class="hint-banner att-hint"><text class="hint-mark">i</text><text>总工时 = 有上班和下班时间的记录合计（下班晚于上班才计入）。当前标准上下班时间：{{workStart}} – {{workEnd}}。</text></view>
+    </view>
+
+    <view wx:else class="card card-pad">
+      <view class="card-head"><view><view class="card-title">员工名单</view><view class="card-sub">在职 {{employeesActive}} 人 · 共 {{employeeCount}} 人。停用后保留历史考勤记录。</view></view><button hover-class="press-down" class="btn btn-primary btn-sm" bindtap="newEmployee">＋ 添加员工</button></view>
+      <view wx:if="{{employees.length}}">
+        <view wx:for="{{employees}}" wx:key="id" class="emp-row">
+          <text class="avatar">{{item.initial}}</text>
+          <view class="list-main"><view class="emp-name">{{item.name}} <text class="chip chip-{{item.statusTone}}">{{item.statusLabel}}</text></view><view class="att-role">{{item.role || '未填写岗位 / 班组'}}</view></view>
+          <button hover-class="press-down" class="btn btn-secondary btn-sm" data-id="{{item.id}}" bindtap="editEmployee">编辑</button>
+          <button hover-class="press-down" class="btn btn-soft btn-sm" wx:if="{{!item.active}}" data-id="{{item.id}}" bindtap="toggleEmployee">恢复在职</button>
+          <button hover-class="press-down" class="btn btn-ghost btn-sm" wx:else data-id="{{item.id}}" bindtap="toggleEmployee">停用</button>
+        </view>
+      </view>
+      <view wx:else class="empty"><text class="empty-mark">◉</text><text class="empty-title">还没有员工</text><text class="empty-desc">添加公司员工名单后，就能在每日打卡里一页记录所有人的上下班。</text><button hover-class="press-down" class="btn btn-primary btn-sm" bindtap="newEmployee">＋ 添加第一个员工</button></view>
+    </view>
+  </view>

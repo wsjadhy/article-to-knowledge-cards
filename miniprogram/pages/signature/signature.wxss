@@ -1,0 +1,4 @@
+.sig-page { max-width: 860px; }
+.sig-canvas-wrap { background: #ffffff; border: 1px solid var(--line-strong); border-radius: 12px; overflow: hidden; }
+.sig-canvas { display: block; width: 100%; height: 260px; touch-action: none; }
+.sig-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 13px; }

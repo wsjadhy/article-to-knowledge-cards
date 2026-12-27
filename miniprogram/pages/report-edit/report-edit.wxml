@@ -1,0 +1,160 @@
+<view class="page report-page">
+  <view class="report-topbar">
+    <button hover-class="press-down" class="btn btn-ghost btn-sm" bindtap="goBack">← 返回</button>
+    <text class="rep-title-mini">{{basic.projectName || '未命名施工汇报'}}<text class="rep-template"> · {{templateName}}</text></text>
+    <text wx:if="{{!notFound}}" class="chip chip-{{basic.statusTone}}">{{basic.statusLabel}}</text>
+    <text class="spacer"></text>
+    <button hover-class="press-down" wx:if="{{!notFound}}" class="btn btn-secondary btn-sm" bindtap="save">保存</button>
+    <button hover-class="press-down" wx:if="{{!notFound}}" class="btn btn-primary btn-sm" bindtap="exportPdf">导出 PDF</button>
+  </view>
+
+  <view wx:if="{{notFound}}" class="card card-pad"><view class="empty"><text class="empty-mark">▦</text><text class="empty-title">施工汇报不存在</text><text class="empty-desc">它可能已经被删除。</text><button hover-class="press-down" class="btn btn-primary btn-sm" bindtap="goBack">返回施工汇报</button></view></view>
+
+  <block wx:elif="{{type === 'daily'}}">
+    <view class="report-grid">
+      <view class="report-main">
+        <view class="editor-card">
+          <view class="editor-title"><text class="ec-num">1</text>项目信息</view>
+          <view class="form-grid cols-3">
+            <view class="field span-2"><text class="label">{{labels.projectName || '项目名称'}} *</text><input class="input" placeholder="可以在下面选择已有项目，也可以直接填写" placeholder-class="input-placeholder" value="{{basic.projectName}}" data-field="projectName" bindinput="onBasicInput" maxlength="120" /></view>
+            <view class="field"><text class="label">关联项目</text><picker mode="selector" range="{{projectNames}}" value="{{projectIndex}}" bindchange="onProjectChange"><view class="input picker-value"><text>{{projectNames[projectIndex]}}</text><text class="picker-arrow">▾</text></view></picker></view>
+            <view class="field"><text class="label">{{labels.room || '房号/楼号'}}</text><input class="input" value="{{basic.room}}" data-field="room" bindinput="onBasicInput" /></view>
+            <view class="field"><text class="label">{{labels.model || '安装机型'}}</text><input class="input" value="{{basic.model}}" data-field="model" bindinput="onBasicInput" /></view>
+            <view class="field"><text class="label">{{labels.team || '安装班组'}}</text><input class="input" value="{{basic.team}}" data-field="team" bindinput="onBasicInput" /><view class="quick-picks"><text wx:for="{{employeeNames}}" wx:key="*this" class="quick-pick" data-field="team" data-value="{{item}}" bindtap="pickBasic">{{item}}</text></view></view>
+            <view class="field"><text class="label">{{labels.recorder || '记录人'}}</text><input class="input" value="{{basic.recorder}}" data-field="recorder" bindinput="onBasicInput" /><view class="quick-picks"><text wx:for="{{employeeNames}}" wx:key="*this" class="quick-pick" data-field="recorder" data-value="{{item}}" bindtap="pickBasic">{{item}}</text></view></view>
+            <view class="field"><text class="label">{{labels.date || '施工日期'}}</text><picker mode="date" value="{{basic.date}}" data-field="date" bindchange="onBasicDate"><view class="input picker-value"><text>{{basic.date || '请选择日期'}}</text><text class="picker-arrow">▾</text></view></picker></view>
+            <view class="field"><text class="label">汇报编号</text><input class="input" value="{{basic.reportNo}}" data-field="reportNo" bindinput="onBasicInput" /></view>
+            <view class="field"><text class="label">版本说明</text><input class="input" value="{{basic.versionLabel}}" data-field="versionLabel" bindinput="onBasicInput" /></view>
+          </view>
+        </view>
+
+        <view class="editor-card">
+          <view class="editor-title"><text class="ec-num">2</text>今日施工工序</view>
+          <view class="muted small" style="margin-bottom:9px">勾选今天做的工序。作业内容和注意事项默认带出模板文字，可以针对当天修改。</view>
+          <checkbox-group class="step-picks" bindchange="onStepsChange">
+            <label wx:for="{{stepOptions}}" wx:key="id" class="step-pick"><checkbox value="{{item.id}}" checked="{{item.checked}}" color="#9A6A3F" /><text class="sp-num">{{item.num}}</text><text>{{item.name}}</text></label>
+          </checkbox-group>
+          <view wx:if="{{stepViews.length}}" class="step-details">
+            <view wx:for="{{stepViews}}" wx:for-item="step" wx:key="id" class="step-detail">
+              <view class="step-detail-head"><text class="step-badge">{{step.num}}</text><text class="step-detail-name">{{step.name}}</text><text class="chip chip-plain">{{step.photos.length}} 张照片</text></view>
+              <view class="step-text-grid">
+                <view class="field"><text class="label">作业内容</text><textarea class="input" placeholder="今天这道工序做了什么" placeholder-class="input-placeholder" value="{{step.work}}" data-step-id="{{step.id}}" data-field="work" bindinput="onStepInput" maxlength="4000" auto-height></textarea></view>
+                <view class="field"><text class="label">注意事项</text><textarea class="input" placeholder="需要注意的地方" placeholder-class="input-placeholder" value="{{step.notes}}" data-step-id="{{step.id}}" data-field="notes" bindinput="onStepInput" maxlength="4000" auto-height></textarea></view>
+              </view>
+              <view class="step-photos">
+                <view wx:for="{{step.photos}}" wx:for-item="ph" wx:key="id" class="step-thumb"><image class="step-thumb-img" src="{{ph.path}}" mode="aspectFill" data-photo-id="{{ph.id}}" bindtap="previewStepPhoto"></image><button hover-class="press-down" class="thumb-del" data-photo-id="{{ph.id}}" catchtap="removeStepPhoto">×</button></view>
+                <button hover-class="press-down" class="btn btn-soft btn-sm" data-step-id="{{step.id}}" bindtap="uploadStepPhotos">上传照片</button>
+                <button hover-class="press-down" class="btn btn-secondary btn-sm" data-step-id="{{step.id}}" bindtap="openStepCamera">相机拍摄</button>
+              </view>
+            </view>
+          </view>
+          <view wx:else class="muted small step-empty">还没有勾选工序。选择今天施工的工序后，会在这里出现作业内容、注意事项和照片区。</view>
+        </view>
+
+        <view class="editor-card">
+          <view class="editor-title"><text class="ec-num">3</text>其它工作</view>
+          <view wx:if="{{otherWorks.length}}">
+            <view wx:for="{{otherWorks}}" class="row-item"><text class="row-num">{{index + 1}}</text><input class="input" placeholder="今天还做了哪些其它工作 / 现场情况" placeholder-class="input-placeholder" value="{{item}}" data-index="{{index}}" bindinput="onOtherInput" /><button hover-class="press-down" class="icon-btn danger" data-index="{{index}}" bindtap="removeOther">×</button></view>
+          </view>
+          <view wx:else class="muted small">今天没有其它工作可以留空，或点下面添加一条。</view>
+          <button hover-class="press-down" class="btn btn-soft btn-sm" style="margin-top:9px" bindtap="addOther">＋ 添加其它工作</button>
+        </view>
+
+        <view class="editor-card">
+          <view class="editor-title"><text class="ec-num">4</text>明日计划</view>
+          <view wx:if="{{plans.length}}">
+            <view wx:for="{{plans}}" class="row-item"><text class="row-num">{{index + 1}}</text><input class="input" placeholder="明天的计划安排" placeholder-class="input-placeholder" value="{{item}}" data-index="{{index}}" bindinput="onPlanInput" /><button hover-class="press-down" class="icon-btn danger" data-index="{{index}}" bindtap="removePlan">×</button></view>
+          </view>
+          <view wx:else class="muted small">明天准备做什么？点下面添加一条计划。</view>
+          <button hover-class="press-down" class="btn btn-soft btn-sm" style="margin-top:9px" bindtap="addPlan">＋ 添加计划</button>
+        </view>
+
+        <view class="editor-card">
+          <view class="editor-title"><text class="ec-num">5</text>签字确认</view>
+          <view class="sig-grid">
+            <view wx:for="{{signatures}}" wx:for-item="sig" wx:for-index="sidx" class="sig-card">
+              <view class="sig-label">{{sig.label}}</view>
+              <view class="sig-preview"><image wx:if="{{sig.hasImage}}" class="sig-image" src="{{sig.path}}" mode="aspectFit"></image><text wx:else class="muted small">尚未签名</text></view>
+              <view class="sig-actions">
+                <button hover-class="press-down" class="btn btn-soft btn-sm" data-index="{{sidx}}" bindtap="openSigPad">{{sig.hasImage ? '重新手写' : '手写签名'}}</button>
+                <button hover-class="press-down" class="btn btn-secondary btn-sm" data-index="{{sidx}}" bindtap="uploadSig">上传签名图片</button>
+                <button hover-class="press-down" wx:if="{{sig.hasImage}}" class="btn btn-ghost btn-sm danger" data-index="{{sidx}}" bindtap="removeSig">移除</button>
+              </view>
+              <view class="sig-meta"><view class="field"><text class="label">签字人</text><input class="input input-mini" placeholder="姓名" placeholder-class="input-placeholder" value="{{sig.signer}}" data-index="{{sidx}}" bindinput="onSignerInput" /></view><view class="field"><text class="label">日期</text><picker mode="date" value="{{sig.date}}" data-index="{{sidx}}" bindchange="onSigDate"><view class="input input-mini picker-value"><text>{{sig.date || '请选择'}}</text><text class="picker-arrow">▾</text></view></picker></view></view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="report-side">
+        <view class="side-card"><view class="side-title">当前模板</view><view class="muted small side-lines">{{templateName}}</view><view class="muted small">{{stepCount}} 道工序 · 固定施工日志版式</view></view>
+        <view class="side-card"><view class="side-title">工序完成概览</view><view class="flow-mini"><view wx:for="{{flow}}" wx:key="id" class="fm fm-{{item.state}}"><text class="fm-dot"></text><text>{{item.num}} {{item.name}}</text></view></view></view>
+        <view class="side-card"><view class="side-title">小提示</view><view class="muted small side-tip">· 所有内容自动保存为草稿。</view><view class="muted small side-tip">· 工序照片会同时出现在今日施工和项目现场照片。</view><view class="muted small side-tip">· 照片多时 PDF 自动分页，每页 4 张。</view><view class="muted small side-tip">· 点“导出 PDF”后可在微信内预览、保存或转发。</view></view>
+      </view>
+    </view>
+  </block>
+
+  <block wx:else>
+    <view class="report-grid design">
+      <view class="report-main">
+        <view class="editor-card">
+          <view class="editor-title"><text class="ec-num">1</text>基本信息</view>
+          <view class="form-grid cols-3">
+            <view class="field span-2"><text class="label">汇报显示名称</text><input class="input" placeholder="用于列表显示，例如：锦江上院 15-3-102" placeholder-class="input-placeholder" value="{{basic.projectName}}" data-field="projectName" bindinput="onBasicInput" /></view>
+            <view class="field"><text class="label">施工日期</text><picker mode="date" value="{{basic.date}}" data-field="date" bindchange="onBasicDate"><view class="input picker-value"><text>{{basic.date || '请选择日期'}}</text><text class="picker-arrow">▾</text></view></picker></view>
+            <view class="field"><text class="label">关联项目</text><picker mode="selector" range="{{projectNames}}" value="{{projectIndex}}" bindchange="onProjectChange"><view class="input picker-value"><text>{{projectNames[projectIndex]}}</text><text class="picker-arrow">▾</text></view></picker></view>
+            <view class="field"><text class="label">汇报编号</text><input class="input" value="{{basic.reportNo}}" data-field="reportNo" bindinput="onBasicInput" /></view>
+            <view class="field"><text class="label">版本说明</text><input class="input" value="{{basic.versionLabel}}" data-field="versionLabel" bindinput="onBasicInput" /></view>
+          </view>
+        </view>
+        <view class="editor-card">
+          <view class="editor-title"><text class="ec-num">2</text>填写内容</view>
+          <view wx:if="{{!designBlocks.length}}" class="muted small step-empty">这个模板还没有填写项。可以回到模板编辑器，添加文本、填写项、照片位或签名位。</view>
+          <view wx:for="{{designBlocks}}" wx:for-item="block" wx:key="id">
+            <view class="section-title">第 {{block.pageNo}} 页</view>
+            <view class="form-grid cols-2">
+              <block wx:for="{{block.items}}" wx:for-item="f" wx:key="id">
+                <view wx:if="{{f.type === 'field'}}" class="field {{f.controlType === 'textarea' ? 'span-all' : ''}}">
+                  <text class="label">{{f.label}}</text>
+                  <textarea wx:if="{{f.controlType === 'textarea'}}" class="input" placeholder="{{f.placeholder}}" placeholder-class="input-placeholder" value="{{f.value}}" data-el-id="{{f.id}}" bindinput="onDesignFieldInput" auto-height></textarea>
+                  <picker wx:elif="{{f.controlType === 'date'}}" mode="date" value="{{f.value}}" data-el-id="{{f.id}}" bindchange="onDesignDateField"><view class="input picker-value"><text class="{{f.value ? '' : 'muted'}}">{{f.value || '请选择日期'}}</text><text class="picker-arrow">▾</text></view></picker>
+                  <input wx:else class="input" type="{{f.keyboardType}}" placeholder="{{f.placeholder}}" placeholder-class="input-placeholder" value="{{f.value}}" data-el-id="{{f.id}}" bindinput="onDesignFieldInput" />
+                </view>
+                <view wx:elif="{{f.type === 'photo'}}" class="field span-all">
+                  <text class="label">{{f.label}}</text>
+                  <view wx:if="{{f.hasPhoto}}" class="design-photo-row"><image class="design-photo-preview" src="{{f.path}}" mode="aspectFill"></image><button hover-class="press-down" class="btn btn-ghost btn-sm danger" data-el-id="{{f.id}}" bindtap="designRemovePhoto">移除照片</button></view>
+                  <view wx:else class="muted small">还没有照片</view>
+                  <view><button hover-class="press-down" class="btn btn-soft btn-sm" data-el-id="{{f.id}}" bindtap="designUploadPhoto">{{f.hasPhoto ? '更换照片' : '上传照片'}}</button></view>
+                </view>
+                <view wx:elif="{{f.type === 'signature'}}" class="field span-all">
+                  <text class="label">{{f.label}}</text>
+                  <image wx:if="{{f.hasSig}}" class="design-sign-preview" src="{{f.path}}" mode="aspectFit"></image>
+                  <view wx:else class="muted small">还没有签名</view>
+                  <view class="design-sign-actions"><button hover-class="press-down" class="btn btn-soft btn-sm" data-el-id="{{f.id}}" bindtap="designSignPad">{{f.hasSig ? '重新手写' : '手写签名'}}</button><button hover-class="press-down" class="btn btn-secondary btn-sm" data-el-id="{{f.id}}" bindtap="designSignUpload">上传签名图片</button><button hover-class="press-down" wx:if="{{f.hasSig}}" class="btn btn-ghost btn-sm danger" data-el-id="{{f.id}}" bindtap="designSignRemove">移除</button></view>
+                </view>
+              </block>
+            </view>
+          </view>
+        </view>
+      </view>
+      <view class="report-side">
+        <view class="side-card preview-side">
+          <view class="side-title">版面预览</view>
+          <view wx:if="{{!previewPages.length}}" class="muted small">模板没有页面。</view>
+          <view wx:for="{{previewPages}}" wx:for-item="page" wx:key="id" class="live-a4-wrap">
+            <view class="live-a4">
+              <image wx:if="{{page.bgPath}}" class="pv-bg" src="{{page.bgPath}}" mode="scaleToFill"></image>
+              <view wx:for="{{page.elements}}" wx:for-item="el" wx:key="id" class="pv-el" style="{{el.style}}">
+                <text wx:if="{{el.kind === 'text' || el.kind === 'field'}}" class="pv-text {{el.empty ? 'pv-empty' : ''}}" style="{{el.textStyle}}">{{el.content}}</text>
+                <image wx:elif="{{el.kind === 'image'}}" class="pv-image" src="{{el.imagePath}}" mode="{{el.imageMode}}"></image>
+                <view wx:elif="{{el.kind === 'placeholder'}}" class="pv-placeholder">{{el.content}}</view>
+                <view wx:elif="{{el.kind === 'line'}}" class="pv-line" style="{{el.lineStyle}}"></view>
+              </view>
+            </view>
+            <view class="preview-page-no">第 {{page.pageNo}} 页</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </block>
+</view>

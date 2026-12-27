@@ -1,0 +1,18 @@
+<view class="page detail-page">
+  <view class="page-head"><view><view class="page-kicker">SITE PHOTO</view><view class="page-title">现场照片</view><view class="page-sub">{{projectName}} · {{date}}</view></view></view>
+  <view class="card card-pad">
+    <image wx:if="{{path}}" class="viewer-image" src="{{path}}" mode="widthFix" bindtap="preview"></image>
+    <view wx:else class="empty"><text class="empty-title">照片文件缺失</text></view>
+    <view class="viewer-meta">
+      <view class="kv"><text class="kv-key">项目</text><text class="kv-val">{{projectName}}</text></view>
+      <view class="kv"><text class="kv-key">来源</text><text class="kv-val">{{sourceLabel}}</text></view>
+      <view class="kv"><text class="kv-key">拍摄时间</text><text class="kv-val">{{when}}</text></view>
+      <view class="kv"><text class="kv-key">团队</text><text class="kv-val">{{team}}</text></view>
+      <view class="kv"><text class="kv-key">地址</text><text class="kv-val">{{address}}</text></view>
+      <view class="kv"><text class="kv-key">工序</text><text class="kv-val">{{stepName}}</text></view>
+      <view class="kv"><text class="kv-key">文件</text><text class="kv-val">{{fileName}}</text></view>
+      <view class="kv"><text class="kv-key">施工日期</text><text class="kv-val">{{date}}</text></view>
+    </view>
+    <view class="viewer-actions"><button hover-class="press-down" class="btn btn-outline-danger btn-sm" bindtap="remove">删除</button><text class="spacer"></text><button hover-class="press-down" class="btn btn-secondary" bindtap="preview">查看大图</button><button hover-class="press-down" class="btn btn-primary" bindtap="download">下载原图</button></view>
+  </view>
+</view>

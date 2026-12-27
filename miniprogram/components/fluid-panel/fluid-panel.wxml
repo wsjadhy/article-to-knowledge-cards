@@ -1,0 +1,9 @@
+<view wx:if="{{rendered}}" class="fp-root">
+  <view class="fp-mask" style="opacity:{{backdropOpacity}};" catchtap="onMaskTap" catchtouchmove="noop"></view>
+  <view id="fpSheet" class="fp-sheet" style="{{cardStyle}};">
+    <view class="fp-handle-wrap" catchtouchstart="onDragStart" catchtouchmove="onDragMove" catchtouchend="onDragEnd" catchtouchcancel="onDragEnd"><view class="fp-handle"></view></view>
+    <scroll-view class="fp-scroll" scroll-y enhanced show-scrollbar="{{false}}">
+      <view class="fp-content" style="opacity:{{contentVisible ? 1 : 0}};"><slot></slot></view>
+    </scroll-view>
+  </view>
+</view>

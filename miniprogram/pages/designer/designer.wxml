@@ -1,0 +1,79 @@
+<view class="page designer-page">
+  <view class="designer-top">
+    <button hover-class="press-down" class="btn btn-ghost btn-sm" bindtap="finish">← 模板库</button>
+    <input class="input designer-name" value="{{templateName}}" placeholder="模板名称" placeholder-class="input-placeholder" bindinput="onName" />
+    <text class="chip chip-plain">{{kindLabel}} · {{pageCount}} 页</text>
+    <text class="spacer"></text>
+    <button hover-class="press-down" class="btn btn-primary btn-sm" bindtap="finish">完成</button>
+  </view>
+
+  <view class="designer-layout">
+    <view class="designer-panel tools-panel">
+      <view class="panel-title">添加元素</view>
+      <view class="tool-grid">
+        <view class="tool-btn" data-type="text" bindtap="addElement">文本</view>
+        <view class="tool-btn" data-type="field" bindtap="addElement">填写项</view>
+        <view class="tool-btn" data-type="photo" bindtap="addElement">照片位</view>
+        <view class="tool-btn" data-type="signature" bindtap="addElement">签名位</view>
+        <view class="tool-btn" data-type="image" bindtap="addElement">图片</view>
+        <view class="tool-btn" data-type="line" bindtap="addElement">分隔线</view>
+      </view>
+      <view class="hint tool-note">拖元素主体可移动，拖右下角小方块可缩放。每次修改自动保存。电脑端也可以用右侧属性面板精确调整位置和大小。</view>
+      <view class="panel-title">页面</view>
+      <view wx:for="{{pagesView}}" wx:key="id" class="page-tab {{item.active ? 'active' : ''}}" data-index="{{item.index}}" bindtap="onPageTab">{{item.label}}</view>
+      <view class="tool-btn plain" bindtap="addPage">＋ 添加页面</view>
+      <view wx:if="{{canDeletePage}}" class="tool-btn danger" bindtap="deletePage">删除当前页</view>
+    </view>
+
+    <view class="designer-center">
+      <view id="stageWrap" class="stage-wrap">
+        <view id="designerStage" class="designer-stage" style="width:{{stageW}}px;height:{{stageH}}px;">
+          <image wx:if="{{bgPath}}" class="designer-bg" src="{{bgPath}}" mode="scaleToFill"></image>
+          <view wx:for="{{elements}}" wx:key="id" class="de de-{{item.type}} {{selectedId === item.id ? 'selected' : ''}}" style="{{item.style}}" data-id="{{item.id}}" catchtouchstart="onElStart" catchtouchmove="onElMove" catchtouchend="onElEnd" catchtouchcancel="onElEnd">
+            <text wx:if="{{item.type === 'text'}}" class="de-text" style="{{item.textStyle}}">{{item.text || '（空文本）'}}</text>
+            <view wx:elif="{{item.type === 'field'}}" class="de-placeholder de-field-placeholder" style="{{item.textStyle}}">{{item.label || '填写项'}}</view>
+            <view wx:elif="{{item.type === 'photo'}}" class="de-placeholder">照片位 · {{item.label || '现场照片'}}</view>
+            <view wx:elif="{{item.type === 'signature'}}" class="de-placeholder">签名位 · {{item.label || '签名'}}</view>
+            <block wx:elif="{{item.type === 'image'}}"><image wx:if="{{item.imagePath}}" class="de-image-el" src="{{item.imagePath}}" mode="aspectFit"></image><view wx:else class="de-placeholder">选择图片</view></block>
+            <view wx:elif="{{item.type === 'line'}}" class="de-line" style="{{item.lineStyle}}"></view>
+            <block wx:if="{{selectedId === item.id}}"><text class="de-tag">{{item.typeName}}</text><view class="de-handle" data-id="{{item.id}}" data-handle="1" catchtouchstart="onElStart" catchtouchmove="onElMove" catchtouchend="onElEnd" catchtouchcancel="onElEnd"></view></block>
+          </view>
+        </view>
+      </view>
+      <view class="hint stage-hint">A4 画布 · {{stageW}} × {{stageH}} · 页面元素以百分比定位，导出 PDF 时自动映射到 A4 尺寸。</view>
+    </view>
+
+    <view class="designer-panel props-panel">
+      <view class="panel-title">元素属性</view>
+      <view wx:if="{{!selected}}" class="designer-empty">点一下页面里的元素，可以在这里改文字、样式和位置。拖动会直接改变元素的位置和大小。</view>
+      <block wx:else>
+        <view class="prop-grid">
+          <view class="prop-cell"><text class="prop-label">X %</text><input class="input input-mini" type="digit" value="{{selected.x}}" data-prop="x" bindinput="onNumberProp" /></view>
+          <view class="prop-cell"><text class="prop-label">Y %</text><input class="input input-mini" type="digit" value="{{selected.y}}" data-prop="y" bindinput="onNumberProp" /></view>
+          <view class="prop-cell"><text class="prop-label">宽 %</text><input class="input input-mini" type="digit" value="{{selected.w}}" data-prop="w" bindinput="onNumberProp" /></view>
+          <view class="prop-cell"><text class="prop-label">高 %</text><input class="input input-mini" type="digit" value="{{selected.h}}" data-prop="h" bindinput="onNumberProp" /></view>
+        </view>
+
+        <block wx:if="{{selected.type === 'text'}}">
+          <text class="label">文本内容</text><textarea class="input input-mini prop-textarea" value="{{selected.text}}" data-prop="text" bindinput="onTextProp" auto-height></textarea>
+          <view class="prop-grid"><view class="prop-cell"><text class="prop-label">字号（px）</text><input class="input input-mini" type="number" value="{{selected.fontSize}}" data-prop="fontSize" bindinput="onNumberProp" /></view><view class="prop-cell"><text class="prop-label">对齐</text><picker mode="selector" range="{{alignLabels}}" value="{{selected.alignIndex}}" bindchange="onAlign"><view class="input input-mini picker-value"><text>{{alignLabels[selected.alignIndex]}}</text><text class="picker-arrow">▾</text></view></picker></view></view>
+          <view class="switch-row"><text class="label">加粗</text><switch checked="{{selected.bold}}" color="#9A6A3F" bindchange="onBold" /></view>
+          <text class="label">颜色（#RRGGBB）</text><input class="input input-mini" value="{{selected.color}}" data-prop="color" bindinput="onTextProp" />
+        </block>
+        <block wx:elif="{{selected.type === 'field'}}">
+          <text class="label">填写项名称（显示在表单）</text><input class="input input-mini" value="{{selected.label}}" data-prop="label" bindinput="onTextProp" />
+          <view class="prop-grid"><view class="prop-cell"><text class="prop-label">填写类型</text><picker mode="selector" range="{{inputTypeLabels}}" value="{{selected.inputTypeIndex}}" bindchange="onInputType"><view class="input input-mini picker-value"><text>{{inputTypeLabels[selected.inputTypeIndex]}}</text><text class="picker-arrow">▾</text></view></picker></view><view class="prop-cell"><text class="prop-label">字号（px）</text><input class="input input-mini" type="number" value="{{selected.fontSize}}" data-prop="fontSize" bindinput="onNumberProp" /></view></view>
+          <text class="label">提示文字</text><input class="input input-mini" value="{{selected.placeholder}}" data-prop="placeholder" bindinput="onTextProp" />
+          <view class="prop-grid"><view class="prop-cell"><text class="prop-label">对齐</text><picker mode="selector" range="{{alignLabels}}" value="{{selected.alignIndex}}" bindchange="onAlign"><view class="input input-mini picker-value"><text>{{alignLabels[selected.alignIndex]}}</text><text class="picker-arrow">▾</text></view></picker></view><view class="prop-cell"><text class="prop-label">颜色</text><input class="input input-mini" value="{{selected.color}}" data-prop="color" bindinput="onTextProp" /></view></view>
+          <view class="switch-row"><text class="label">加粗</text><switch checked="{{selected.bold}}" color="#9A6A3F" bindchange="onBold" /></view>
+        </block>
+        <block wx:elif="{{selected.type === 'photo'}}"><text class="label">照片位名称</text><input class="input input-mini" value="{{selected.label}}" data-prop="label" bindinput="onTextProp" /></block>
+        <block wx:elif="{{selected.type === 'signature'}}"><text class="label">签名位名称</text><input class="input input-mini" value="{{selected.label}}" data-prop="label" bindinput="onTextProp" /></block>
+        <block wx:elif="{{selected.type === 'line'}}"><view class="prop-grid"><view class="prop-cell"><text class="prop-label">线条粗细（px）</text><input class="input input-mini" type="number" value="{{selected.lineWidth}}" data-prop="lineWidth" bindinput="onNumberProp" /></view><view class="prop-cell"><text class="prop-label">颜色</text><input class="input input-mini" value="{{selected.color}}" data-prop="color" bindinput="onTextProp" /></view></view></block>
+        <block wx:elif="{{selected.type === 'image'}}"><button hover-class="press-down" class="btn btn-soft btn-sm btn-block" bindtap="replaceImage">更换图片</button></block>
+
+        <button hover-class="press-down" class="btn btn-outline-danger btn-sm btn-block prop-delete" bindtap="deleteElement">删除这个元素</button>
+      </block>
+    </view>
+  </view>
+</view>

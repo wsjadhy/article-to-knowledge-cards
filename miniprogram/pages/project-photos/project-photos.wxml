@@ -1,0 +1,23 @@
+<view class="page">
+  <view class="page-head">
+    <view><view class="page-kicker">PROJECT PHOTOS</view><view class="page-title">{{projectName || '项目现场照片'}}</view><view class="page-sub">共 {{photos.length}} 张，点击照片可看大图。</view></view>
+    <view class="page-actions"><button hover-class="press-down" class="btn btn-primary" bindtap="goCamera">去拍照</button></view>
+  </view>
+  <view class="card card-pad">
+    <view wx:if="{{photos.length}}" class="photo-grid">
+      <view wx:for="{{photos}}" wx:key="id" class="photo-card">
+        <image class="photo-thumb" src="{{item.path}}" mode="aspectFill" data-index="{{index}}" bindtap="preview"></image>
+        <view class="photo-body">
+          <view class="photo-meta">日期：{{item.date || '—'}}</view>
+          <view wx:if="{{item.address}}" class="photo-meta">地址：{{item.address}}</view>
+          <view wx:if="{{item.stepName}}" class="photo-meta">工序：{{item.stepName}}</view>
+        </view>
+      </view>
+    </view>
+    <view wx:else class="empty">
+      <text class="empty-mark">◉</text><text class="empty-title">还没有现场照片</text>
+      <text class="empty-desc">到「今日施工」或点下方按钮拍一张照片并选择这个项目，这里就会出现记录。</text>
+      <button hover-class="press-down" class="btn btn-primary btn-sm" bindtap="goCamera">去拍照</button>
+    </view>
+  </view>
+</view>

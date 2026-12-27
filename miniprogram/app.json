@@ -1,0 +1,40 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/projects/projects",
+    "pages/reports/reports",
+    "pages/customers/customers",
+    "pages/knowledge/knowledge",
+    "pages/my/my",
+    "pages/attendance/attendance",
+    "pages/today/today",
+    "pages/settings/settings",
+    "pages/project-form/project-form",
+    "pages/project-photos/project-photos",
+    "pages/customer-form/customer-form",
+    "pages/employee-form/employee-form",
+    "pages/knowledge-form/knowledge-form",
+    "pages/knowledge-detail/knowledge-detail",
+    "pages/photo-detail/photo-detail",
+    "pages/camera/camera",
+    "pages/signature/signature",
+    "pages/report-edit/report-edit",
+    "pages/template-picker/template-picker",
+    "pages/templates/templates",
+    "pages/template-daily-form/template-daily-form",
+    "pages/template-import/template-import",
+    "pages/designer/designer"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#F5EFE5",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "公司工作台",
+    "backgroundColor": "#F5EFE5",
+    "backgroundTextStyle": "dark",
+    "enablePullDownRefresh": false
+  },
+  "resizable": true,
+  "lazyCodeLoading": "requiredComponents",
+  "sitemapLocation": "sitemap.json",
+  "style": "v2"
+}

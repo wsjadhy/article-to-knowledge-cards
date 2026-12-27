@@ -1,0 +1,29 @@
+<view class="page narrow-page">
+  <view class="page-head"><view><view class="page-kicker">KNOWLEDGE</view><view class="page-title">{{editingId ? '编辑资料' : '上传资料'}}</view><view class="page-sub">图文可以直接写在下面，也可以只上传附件。附件保存在本机。</view></view></view>
+  <view class="card card-pad">
+    <view class="form-grid cols-2">
+      <view class="field span-all"><text class="label">标题 *</text><input class="input" placeholder="例如：窗户简易遥控器使用说明" placeholder-class="input-placeholder" value="{{form.title}}" data-field="title" bindinput="onInput" maxlength="160" /></view>
+      <view class="field"><text class="label">分类 *</text><picker mode="selector" range="{{categories}}" value="{{categoryIndex}}" bindchange="onCategory"><view class="input picker-value"><text>{{categories[categoryIndex]}}</text><text class="picker-arrow">▾</text></view></picker></view>
+      <view class="field"><text class="label">适用产品</text><input class="input" placeholder="例如：天幕系列窗户" placeholder-class="input-placeholder" value="{{form.applicable}}" data-field="applicable" bindinput="onInput" maxlength="120" /></view>
+      <view class="field span-all"><text class="label">标签 <text class="hint">用逗号或顿号分隔，如：施工安装说明、产品指导手册</text></text><input class="input" placeholder="施工安装说明、产品指导手册" placeholder-class="input-placeholder" value="{{form.tagsText}}" data-field="tagsText" bindinput="onInput" /></view>
+      <view class="switch-row span-all"><view><view class="label">置顶</view><view class="hint">排在资料列表最前面</view></view><switch checked="{{form.pinned}}" color="#9A6A3F" bindchange="onPinned" /></view>
+      <view class="field span-all"><text class="label">正文 / 资料说明</text><textarea class="input" placeholder="直接写资料内容、使用说明或摘要。" placeholder-class="input-placeholder" value="{{form.body}}" data-field="body" bindinput="onInput" maxlength="12000" auto-height></textarea></view>
+
+      <view class="field span-all">
+        <text class="label">封面图 <text class="hint">可选；不选则显示文字占位图</text></text>
+        <view wx:if="{{coverDraft}}" class="cover-preview"><image class="cover-image" src="{{coverDraft.path}}" mode="aspectFill"></image><view class="list-main"><view class="list-title">{{coverDraft.name}}</view><view class="hint">{{coverDraft.isNew ? '新选择的封面，保存后生效' : '已有封面，重新选择会替换'}}</view></view><button hover-class="press-down" wx:if="{{coverDraft.isNew}}" class="btn btn-ghost btn-sm" bindtap="removeCover">移除</button></view>
+        <view><button hover-class="press-down" class="btn btn-soft btn-sm" bindtap="pickCover">{{coverDraft ? '重新选择封面' : '选择封面图片'}}</button></view>
+      </view>
+
+      <view class="field span-all">
+        <text class="label">附件 <text class="hint">PDF、Word、Excel、图片、视频等，可多选</text></text>
+        <view wx:if="{{existingAttachments.length}}" class="attach-list"><view class="hint">已有 {{existingAttachments.length}} 个附件（删除附件请在资料详情里操作）：</view><view wx:for="{{existingAttachments}}" wx:key="id" class="attach-mini"><text class="attach-kind">{{item.kindName}}</text><text class="ellipsis attach-name">{{item.name}}</text><text class="hint">{{item.sizeText}}</text></view></view>
+        <view wx:if="{{newAttachments.length}}" class="attach-list"><view wx:for="{{newAttachments}}" wx:key="key" class="attach-mini new"><text class="attach-kind">{{item.kindName}}</text><text class="ellipsis attach-name">{{item.name}}</text><text class="hint">{{item.sizeText}}</text><button hover-class="press-down" class="icon-btn danger" data-key="{{item.key}}" bindtap="removeNewAttachment">移除</button></view></view>
+        <view><button hover-class="press-down" class="btn btn-soft btn-sm" bindtap="addAttachments">选择附件文件</button></view>
+      </view>
+      <view class="hint-banner span-all"><text class="hint-mark">i</text><text>图片可以直接查看，视频可以直接播放，PDF 可调用微信内置阅读器预览；Word、Excel 等可调用系统能力打开或保存。</text></view>
+      <text wx:if="{{error}}" class="form-error span-all">{{error}}</text>
+    </view>
+    <view class="form-actions"><text class="spacer"></text><button hover-class="press-down" class="btn btn-secondary" bindtap="cancel">取消</button><button hover-class="press-down" class="btn btn-primary" bindtap="save">保存资料</button></view>
+  </view>
+</view>

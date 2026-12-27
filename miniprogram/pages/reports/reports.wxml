@@ -1,0 +1,34 @@
+  <view class="pull-refresh {{refreshing ? 'refreshing' : ''}}" style="opacity:{{pullDistance > 0 || refreshing ? 1 : 0}};"><text class="pull-icon" style="transform: rotate({{pullRotate}}deg);">↻</text><text class="pull-label">{{refreshing ? '正在刷新…' : (pullRotate >= 180 ? '松开刷新' : '下拉刷新')}}</text></view>
+  <view class="page reports-page {{pullSpring ? 'pull-spring' : ''}}" style="transform: translateY({{pullDistance}}px);" bindtouchstart="onPullStart" bindtouchmove="onPullMove" bindtouchend="onPullEnd" bindtouchcancel="onPullEnd">
+    <view class="page-head">
+      <view><view class="page-kicker">REPORTS</view><view class="page-title">施工汇报</view><view class="page-sub">用模板把每天的施工内容、工序照片和签字整理成规范的施工日志，导出 PDF 后在微信发送。</view></view>
+      <view class="page-actions"><button hover-class="press-down" class="btn btn-secondary" bindtap="openTemplates">模板库</button><button hover-class="press-down" class="btn btn-primary" bindtap="newReport">＋ 新建施工汇报</button></view>
+    </view>
+    <view class="stat-grid">
+      <view class="stat-card"><view class="stat-top"><text class="stat-ico">▦</text>本月汇报</view><view class="stat-value">{{stats.monthReports}}</view></view>
+      <view class="stat-card"><view class="stat-top"><text class="stat-ico amber">✎</text>草稿</view><view class="stat-value">{{stats.drafts}}</view></view>
+      <view class="stat-card"><view class="stat-top"><text class="stat-ico blue">▣</text>已导出</view><view class="stat-value">{{stats.exported}}</view></view>
+    </view>
+    <view class="card card-pad">
+      <view class="toolbar">
+        <view class="search-wrap"><text class="search-icon">⌕</text><input class="input search-input" placeholder="搜索项目、模板、编号、记录人…" placeholder-class="input-placeholder" value="{{search}}" bindinput="onSearch" confirm-type="search" /></view>
+        <picker class="filter-picker" mode="selector" range="{{statusLabels}}" value="{{statusIndex}}" bindchange="onStatus"><view class="input picker-value"><text>{{statusLabels[statusIndex]}}</text><text class="picker-arrow">▾</text></view></picker>
+        <text class="spacer"></text><text class="table-summary">共 <text class="summary-strong">{{count}}</text> 份</text>
+      </view>
+      <view wx:if="{{!reports.length}}" class="empty">
+        <text class="empty-mark">▦</text><text class="empty-title">{{total ? '没有符合条件的汇报' : '还没有施工汇报'}}</text>
+        <text class="empty-desc">{{total ? '换一个关键词或筛选条件。' : '选一份模板，把今天的施工内容、照片和签字整理成一份施工日志。'}}</text>
+        <button hover-class="press-down" wx:if="{{!total}}" class="btn btn-primary btn-sm" bindtap="newReport">＋ 新建施工汇报</button>
+      </view>
+      <view wx:else class="report-list">
+        <view wx:for="{{reports}}" wx:key="id" class="report-row stagger-item {{staggerOn ? 'stagger-on' : ''}}" style="animation-delay:{{item.delay}}ms;">
+          <view class="rep-date"><text class="rep-day">{{item.day}}</text><text class="rep-md">{{item.monthDay}}</text></view>
+          <view class="rep-main">
+            <view class="rep-title-row"><button hover-class="press-down" class="link-btn rep-title" data-id="{{item.id}}" bindtap="openReport">{{item.title}}</button><text class="chip chip-{{item.statusTone}}">{{item.status}}</text></view>
+            <view class="meta-row"><text>{{item.templateName}}</text><text class="dot">·</text><text>{{item.date}}</text><text wx:if="{{item.reportNo}}" class="dot">·</text><text wx:if="{{item.reportNo}}">{{item.reportNo}}</text><text wx:if="{{item.recorder}}" class="dot">·</text><text wx:if="{{item.recorder}}">记录人：{{item.recorder}}</text><text class="dot">·</text><text>更新于 {{item.updatedText}}</text></view>
+            <view class="rep-actions"><button hover-class="press-down" class="btn btn-soft btn-sm" data-id="{{item.id}}" bindtap="openReport">继续编辑</button><button hover-class="press-down" class="btn btn-secondary btn-sm" data-id="{{item.id}}" bindtap="exportPdf">导出 PDF</button><button hover-class="press-down" class="btn btn-ghost btn-sm danger" data-id="{{item.id}}" bindtap="deleteReport">删除</button></view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>

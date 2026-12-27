@@ -1,0 +1,48 @@
+.designer-page { max-width: none; padding: 12px 10px 50px; }
+.designer-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.designer-name { width: 180px; min-height: 34px; padding: 5px 9px; font-size: 13px; font-weight: 600; }
+.designer-layout { display: flex; flex-direction: column; gap: 11px; }
+.designer-panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px; box-shadow: 0 1px 2px rgba(16,38,32,.04); }
+.panel-title { font-size: 12px; font-weight: 700; color: var(--primary); letter-spacing: .5px; margin-bottom: 8px; }
+.tools-panel { order: 2; }
+.designer-center { order: 1; min-width: 0; }
+.props-panel { order: 3; }
+.tool-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+.tool-btn { width: calc(33.333% - 4px); padding: 9px 3px; border-radius: 9px; background: var(--surface-2); border: 1px solid var(--line); text-align: center; font-size: 12px; font-weight: 600; color: var(--ink-2); cursor: pointer; }
+.tool-btn.plain { width: 100%; margin-top: 7px; }
+.tool-btn.danger { width: 100%; margin-top: 6px; color: var(--danger); background: var(--danger-soft); border-color: #f0d5d1; }
+.tool-note { margin: 8px 0 12px; }
+.page-tab { padding: 8px 9px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--line); font-size: 12px; margin-bottom: 6px; cursor: pointer; }
+.page-tab.active { background: var(--primary-soft); border-color: #a8d4c9; color: var(--primary); font-weight: 600; }
+.stage-wrap { width: 100%; display: flex; justify-content: center; overflow: auto; padding: 4px 0 2px; }
+.designer-stage { position: relative; flex-shrink: 0; background-color: #ffffff; background-image: linear-gradient(#F3EDE4 1px, transparent 1px), linear-gradient(90deg, #F3EDE4 1px, transparent 1px); background-size: 20px 20px; box-shadow: 0 12px 34px -18px rgba(7,28,22,.4); border: 1px solid var(--line-strong); overflow: hidden; }
+.designer-bg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; pointer-events: none; z-index: 0; }
+.de { position: absolute; z-index: 1; box-sizing: border-box; cursor: move; touch-action: none; }
+.de-text { display: block; width: 100%; white-space: pre-wrap; word-break: break-word; line-height: 1.35; pointer-events: none; }
+.de-placeholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; text-align: center; background: rgba(238,247,244,.9); border: 1px dashed #C5A57F; color: var(--primary); border-radius: 3px; font-size: 12px; padding: 2px 4px; overflow: hidden; pointer-events: none; }
+.de-field-placeholder { background: rgba(238,247,244,.95); border: 1px dashed #C5A57F; line-height: 1.35; justify-content: center; }
+.de-image-el { width: 100%; height: 100%; display: block; pointer-events: none; }
+.de-line { width: 100%; height: 100%; pointer-events: none; }
+.de.selected { outline: 1.5px solid var(--primary); outline-offset: 0; z-index: 5; box-shadow: 0 0 0 3px rgba(13,107,92,.13); background: rgba(13,107,92,.025); }
+.de-tag { position: absolute; left: 0; top: -21px; padding: 2px 6px; border-radius: 4px 4px 4px 0; background: var(--primary); color: #fff; font-size: 10px; line-height: 1.35; white-space: nowrap; z-index: 8; pointer-events: none; }
+.de-handle { position: absolute; right: -7px; bottom: -7px; width: 15px; height: 15px; border-radius: 3px; background: #fff; border: 2px solid var(--primary); z-index: 9; cursor: nwse-resize; touch-action: none; }
+.stage-hint { text-align: center; margin-top: 7px; }
+.designer-empty { padding: 15px 5px; color: var(--muted); font-size: 12px; line-height: 1.75; }
+.prop-grid { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 8px; }
+.prop-cell { width: calc(50% - 4px); min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.prop-label { font-size: 10.5px; color: var(--muted); }
+.prop-textarea { min-height: 58px; margin-bottom: 8px; }
+.props-panel .label { display: block; margin: 7px 0 4px; }
+.props-panel .switch-row { margin: 7px 0 5px; }
+.prop-delete { margin-top: 13px; }
+@media (min-width: 1000px) {
+  .designer-page { padding: 16px 20px 50px; }
+  .designer-layout { display: flex; flex-direction: row; align-items: flex-start; gap: 13px; }
+  .designer-panel { flex-shrink: 0; }
+  .tools-panel { order: 1; width: 142px; }
+  .designer-center { order: 2; flex: 1; min-width: 0; }
+  .props-panel { order: 3; width: 248px; max-height: calc(100vh - 130px); overflow-y: auto; }
+  .designer-name { width: 230px; }
+  .tool-btn { width: calc(50% - 3px); }
+  .stage-wrap { padding-top: 8px; }
+}

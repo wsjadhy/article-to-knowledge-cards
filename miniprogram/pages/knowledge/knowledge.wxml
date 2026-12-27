@@ -1,0 +1,74 @@
+<app-shell id="shell" active="knowledge">
+  <view class="pull-refresh {{refreshing ? 'refreshing' : ''}}" style="opacity:{{pullDistance > 0 || refreshing ? 1 : 0}};">
+    <text class="pull-icon" style="transform: rotate({{pullRotate}}deg);">↻</text>
+    <text class="pull-label">{{refreshing ? '正在刷新…' : (pullRotate >= 180 ? '松开刷新' : '下拉刷新')}}</text>
+  </view>
+  <view class="page kb-page {{pullSpring ? 'pull-spring' : ''}}" style="transform: translateY({{pullDistance}}px);" bindtouchstart="onPullStart" bindtouchmove="onPullMove" bindtouchend="onPullEnd" bindtouchcancel="onPullEnd">
+    <view class="kb-hero">
+      <text class="kb-hero-eyebrow">KNOWLEDGE BASE</text>
+      <text class="kb-hero-title">企业知识库</text>
+      <text class="kb-hero-sub">产品资料 · 施工做法 · 检测报告</text>
+      <view class="kb-hero-deco">知</view>
+    </view>
+
+    <view class="kb-search-wrap"><view class="kb-search"><text class="kb-search-icon">⌕</text><input class="input kb-search-input" placeholder="搜索资料标题、标签、正文、附件…" placeholder-class="input-placeholder" value="{{search}}" bindinput="onSearch" confirm-type="search" /></view></view>
+
+    <view class="kb-notice"><text class="kb-notice-mark">i</text><text class="kb-notice-text">{{announcement || '暂无公告'}}</text><button hover-class="press-down" class="btn btn-ghost btn-sm" bindtap="openAnnouncement">编辑公告</button></view>
+
+    <view class="kb-toolbar">
+      <scroll-view scroll-x class="kb-cats" enable-flex><view wx:for="{{categories}}" wx:key="*this" class="kb-cat {{activeCategory === item ? 'active' : ''}}" data-value="{{item}}" bindtap="setCategory">{{item}}</view><view class="kb-cat kb-cat-fav {{favOnly ? 'active' : ''}}" bindtap="toggleFavFilter">★ 只看收藏</view></scroll-view>
+      <view class="kb-buttons"><button hover-class="press-down" class="btn btn-primary btn-sm" bindtap="newKnowledge">＋ 添加资料</button><button hover-class="press-down" class="btn btn-secondary btn-sm" bindtap="toggleManage">{{managing ? '完成' : '管理'}}</button></view>
+    </view>
+    <view class="kb-summary"><text>共 <text class="kb-summary-strong">{{count}}</text> 条资料</text><text class="muted small">{{managing ? '管理状态：点卡片编辑，点“删除”移除卡片' : (search ? '搜索“' + search + '”' : '') + (activeCategory !== '全部' ? ' · ' + activeCategory : '')}}</text></view>
+
+    <view wx:if="{{cards.length}}" class="kb-grid">
+      <view wx:for="{{cards}}" wx:key="id" class="kb-card stagger-item {{staggerOn ? 'stagger-on' : ''}}" style="animation-delay:{{item.delay}}ms;" data-id="{{item.id}}" bindtap="onCardTap" hover-class="{{managing ? '' : 'press-down'}}">
+        <view class="kb-cover" id="kbCover-{{item.id}}"><image wx:if="{{item.coverPath}}" class="kb-cover-img" src="{{item.coverPath}}" mode="aspectFill"></image><view wx:else class="kb-cover-placeholder"><text class="kb-cover-mark">{{item.initial}}</text><text class="kb-cover-caption">企业知识库</text></view><text wx:if="{{item.pinned}}" class="kb-pin">置顶</text><button hover-class="press-down" wx:if="{{!managing}}" class="kb-fav {{item.favorite ? 'active' : ''}}" data-id="{{item.id}}" catchtap="toggleFav">{{item.favorite ? '★' : '☆'}}</button></view>
+        <view class="kb-card-body"><text class="kb-title">{{item.title}}</text><view class="kb-tags"><text wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this" class="kb-tag">{{tag}}</text></view><text wx:if="{{item.applicable}}" class="kb-applicable">适用：{{item.applicable}}</text><view class="kb-card-meta"><text class="kb-meta-main">{{item.category}}</text><text wx:if="{{item.attCount}}">{{item.attCount}} 个附件</text><text wx:if="{{item.kindsText}}">{{item.kindsText}}</text></view><text class="kb-updated">{{item.updatedText}}</text></view>
+        <view wx:if="{{managing}}" class="kb-manage-actions"><button hover-class="press-down" class="btn btn-soft btn-sm" data-id="{{item.id}}" catchtap="editCard">编辑</button><button hover-class="press-down" class="btn btn-outline-danger btn-sm" data-id="{{item.id}}" catchtap="deleteCard">删除</button></view>
+      </view>
+    </view>
+
+    <view wx:elif="{{!total}}" class="card"><view class="empty"><text class="empty-mark">▣</text><text class="empty-title">企业知识库还是空的</text><text class="empty-desc">上传第一份产品介绍、施工安装说明或检测报告，之后就能随时搜索查看。</text><button hover-class="press-down" class="btn btn-primary btn-sm" bindtap="newKnowledge">＋ 添加第一份资料</button></view></view>
+    <view wx:else class="card"><view class="empty"><text class="empty-mark">⌕</text><text class="empty-title">没有找到匹配的资料</text><text class="empty-desc">换一个关键词，或者切换分类和收藏筛选看看。</text><button hover-class="press-down" class="btn btn-soft btn-sm" bindtap="resetFilters">清除筛选</button></view></view>
+  </view>
+
+  <view wx:if="{{announcementEditing}}" class="kb-dialog-mask" bindtap="closeAnnouncement">
+    <view class="kb-dialog" catchtap="noop">
+      <view class="kb-dialog-head"><text class="kb-dialog-title">编辑资料库公告</text><button hover-class="press-down" class="btn btn-ghost btn-sm" bindtap="closeAnnouncement">关闭</button></view>
+      <textarea class="input" placeholder="例如：2026年工程产品指导手册已上传，欢迎查阅" placeholder-class="input-placeholder" value="{{announcementDraft}}" bindinput="onAnnouncementInput" maxlength="200" auto-height></textarea>
+      <view class="kb-dialog-actions"><button hover-class="press-down" class="btn btn-secondary" bindtap="closeAnnouncement">取消</button><button hover-class="press-down" class="btn btn-primary" bindtap="saveAnnouncement">保存公告</button></view>
+    </view>
+  </view>
+
+  <view wx:if="{{sharedRendered}}" class="sd-root">
+    <view class="sd-backdrop" style="opacity:{{sharedBackdrop}};" catchtap="closeDetail"></view>
+    <view class="sd-surface" style="opacity:{{sharedBackdrop}};"></view>
+    <image wx:if="{{sharedGhostVisible && sharedImagePath}}" class="sd-ghost" src="{{sharedImagePath}}" style="{{sharedGhostStyle}};" mode="aspectFill"></image>
+    <view class="sd-content" style="opacity:{{sharedContentVisible ? 1 : 0}};">
+    <scroll-view wx:if="{{detail}}" scroll-y class="kd-scroll">
+      <view class="kd-page">
+        <view class="kd-cover-wrap"><image wx:if="{{detail.coverPath}}" class="kd-cover" src="{{detail.coverPath}}" mode="aspectFill"></image><view wx:else class="kd-cover kd-cover-empty"><text class="kd-cover-mark">{{detail.initial}}</text><text class="kd-cover-caption">企业知识库</text></view></view>
+        <view class="kd-body-card">
+          <view class="kd-top-actions"><view class="kd-back" bindtap="closeDetail" hover-class="press-down">← 返回企业知识库</view><view class="kd-actions"><button hover-class="press-down" class="btn btn-secondary btn-sm" bindtap="detailFavorite">{{detail.favorite ? '★ 已收藏' : '☆ 收藏'}}</button><button hover-class="press-down" class="btn btn-primary btn-sm" bindtap="detailEdit">编辑资料</button></view></view>
+          <view class="kb-tags"><text wx:if="{{detail.pinned}}" class="kb-tag kd-tag-pin">置顶</text><text wx:for="{{detail.tags}}" wx:key="*this" class="kb-tag">{{item}}</text></view>
+          <text class="kd-title">{{detail.title}}</text>
+          <text class="kd-meta">{{detail.category}} · 更新于 {{detail.updatedText}}</text>
+          <view wx:if="{{detail.applicable}}" class="kd-applicable">适用产品：{{detail.applicable}}</view>
+          <text wx:if="{{detail.body}}" class="kd-text pre-wrap">{{detail.body}}</text>
+          <view wx:for="{{detail.media}}" wx:key="id" class="kd-media">
+            <image wx:if="{{item.kind === 'image'}}" class="kd-media-image" src="{{item.path}}" mode="widthFix" data-path="{{item.path}}" bindtap="detailPreviewImage"></image>
+            <video wx:elif="{{item.kind === 'video'}}" class="kd-video" src="{{item.path}}" controls object-fit="contain"></video>
+            <view wx:elif="{{item.kind === 'pdf'}}" class="kd-pdf"><view class="kd-pdf-copy"><text class="kd-pdf-title">{{item.name}}</text><text class="hint">PDF 文档 · {{item.sizeText}}</text></view><button hover-class="press-down" class="btn btn-soft btn-sm" data-id="{{item.id}}" bindtap="detailOpenAttachment">预览 PDF</button></view>
+          </view>
+          <view wx:if="{{detail.attachments.length}}" class="kd-attachments">
+            <view class="section-title">附件（{{detail.attachments.length}}）</view>
+            <view wx:for="{{detail.attachments}}" wx:key="id" class="kd-attachment-row"><text class="kd-kind">{{item.kindName}}</text><view class="list-main"><text class="kd-attach-name">{{item.name}}</text><text class="hint kd-attach-size">{{item.sizeText}}</text></view><button hover-class="press-down" class="btn btn-soft btn-sm" data-id="{{item.id}}" bindtap="detailOpenAttachment">打开</button><button hover-class="press-down" class="btn btn-secondary btn-sm" data-id="{{item.id}}" bindtap="detailSaveAttachment">保存</button><button hover-class="press-down" class="btn btn-ghost btn-sm kd-danger" data-id="{{item.id}}" bindtap="detailRemoveAttachment">删除</button></view>
+          </view>
+          <view wx:if="{{!detail.body && !detail.attachments.length}}" class="muted small">这条资料还没有正文或附件，可以点“编辑资料”补充。</view>
+        </view>
+      </view>
+    </scroll-view>
+    </view>
+  </view>
+</app-shell>

@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "首页",
+  "usingComponents": {
+    "app-shell": "/components/app-shell/app-shell",
+    "fluid-panel": "/components/fluid-panel/fluid-panel"
+  }
+}

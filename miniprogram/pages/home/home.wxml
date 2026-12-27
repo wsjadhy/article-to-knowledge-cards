@@ -1,0 +1,108 @@
+<app-shell id="shell" active="home">
+  <view class="home-page">
+    <view class="home-topbar">
+      <view id="homeBrand" class="home-brand" bindtap="onBrandTap">
+        <image wx:if="{{logoPath}}" class="home-brand-logo" src="{{logoPath}}" mode="aspectFill"></image>
+        <view wx:else class="home-brand-mark">{{brandMark}}</view>
+        <view class="home-brand-copy"><text class="home-brand-name">{{brandName}}</text><text class="home-brand-sub">公司文化 · 团队日常</text></view>
+      </view>
+      <view wx:if="{{!editing}}" class="home-edit-entry" bindtap="enterEdit" hover-class="press-down">编辑首页</view>
+      <view wx:else class="home-edit-entry active" bindtap="leaveEdit" hover-class="press-down">完成</view>
+    </view>
+
+    <view wx:if="{{editing}}" class="edit-banner"><text class="hint-mark">i</text><text>编辑模式：点区块改文字或换图片；拖动“⋮⋮ 区块名”手柄，或点 ↑ ↓ 调整顺序。</text></view>
+
+    <view class="home-blocks">
+      <block wx:for="{{blocks}}" wx:for-item="block" wx:key="type">
+        <view wx:if="{{editing || block.visible}}" id="hb-{{block.type}}" class="hb-wrap {{editing ? 'is-editing' : ''}} {{!block.visible ? 'is-hidden' : ''}} {{dragType === block.type ? 'is-dragging' : ''}} stagger-item {{staggerOn ? 'stagger-on' : ''}}" style="animation-delay:{{block.delay}}ms;">
+          <view wx:if="{{editing}}" class="hb-tools">
+            <view class="hb-handle" data-type="{{block.type}}" catchtouchstart="onBlockDragStart" catchtouchmove="onBlockDragMove" catchtouchend="onBlockDragEnd" catchtouchcancel="onBlockDragEnd">⋮⋮ {{block.name}}</view>
+            <text class="hb-order">第 {{block.order + 1}} 位</text>
+            <view class="hb-updown"><view class="hb-mini" data-type="{{block.type}}" data-dir="-1" catchtap="moveBlockTap">↑</view><view class="hb-mini" data-type="{{block.type}}" data-dir="1" catchtap="moveBlockTap">↓</view></view>
+            <view class="hb-visibility" data-type="{{block.type}}" catchtap="toggleBlock">{{block.visible ? '隐藏' : '显示'}}</view>
+          </view>
+
+          <view wx:if="{{block.type === 'hero'}}" class="hero-block" bindtap="onBlockTap" data-type="hero" data-link="{{block.link}}">
+            <view class="hero-copy">
+              <text class="hero-eyebrow">OUR CULTURE</text>
+              <text class="hero-title">{{block.title}}</text>
+              <text class="hero-sub">{{block.subtitle}}</text>
+              <view wx:if="{{block.buttonText}}" class="home-cta" id="heroCta" data-type="hero" data-link="{{block.link}}" catchtap="onCtaTap" hover-class="press-down">{{block.buttonText}}<text class="cta-arrow">→</text></view>
+            </view>
+            <view class="hero-visual">
+              <image wx:if="{{block.imagePath}}" class="hero-image" src="{{block.imagePath}}" mode="aspectFill"></image>
+              <view wx:else class="hero-placeholder"><text class="hero-placeholder-mark">文</text><text class="hero-placeholder-title">公司文化主视觉</text><text class="hero-placeholder-sub">点“编辑首页”换成自己的照片</text></view>
+            </view>
+          </view>
+
+          <view wx:elif="{{block.type === 'highlights'}}" class="highlights-block" bindtap="onBlockTap" data-type="highlights">
+            <view wx:for="{{block.items}}" wx:for-item="it" wx:key="key" class="highlight-item"><view class="highlight-mark">{{it.mark}}</view><text class="highlight-label">{{it.label}}</text></view>
+          </view>
+
+          <view wx:elif="{{block.type === 'feature'}}" class="feature-block" bindtap="onBlockTap" data-type="feature" data-link="{{block.link}}">
+            <view class="feature-copy">
+              <text class="feature-title">{{block.title}}</text>
+              <text class="feature-sub">{{block.subtitle}}</text>
+              <view wx:if="{{block.buttonText}}" class="home-cta dark" data-type="feature" data-link="{{block.link}}" catchtap="onCtaTap" hover-class="press-down">{{block.buttonText}}<text class="cta-arrow">→</text></view>
+            </view>
+            <view class="feature-visual">
+              <image wx:if="{{block.imagePath}}" class="feature-image" src="{{block.imagePath}}" mode="aspectFill"></image>
+              <view wx:else class="feature-placeholder"><text class="feature-placeholder-mark">01</text><text class="feature-placeholder-title">主推文化卡</text><text class="feature-placeholder-sub">可替换为团队合影或项目照片</text></view>
+            </view>
+          </view>
+
+          <view wx:elif="{{block.type === 'smallCards'}}" class="smallcards-row">
+            <view wx:for="{{block.cards}}" wx:for-item="card" wx:key="key" class="small-card" data-type="smallCards" data-link="{{card.link}}" catchtap="onBlockTap" hover-class="press-down">
+              <view class="smallcard-visual"><image wx:if="{{card.imagePath}}" class="smallcard-image" src="{{card.imagePath}}" mode="aspectFill"></image><view wx:else class="smallcard-placeholder"><text class="smallcard-placeholder-mark">0{{index + 1}}</text><text class="smallcard-placeholder-text">{{card.title}}</text></view></view>
+              <view class="smallcard-body"><text class="smallcard-title">{{card.title}}</text><text class="smallcard-sub">{{card.subtitle}}</text><view wx:if="{{card.buttonText}}" class="smallcard-cta">{{card.buttonText}} <text>→</text></view></view>
+            </view>
+          </view>
+        </view>
+      </block>
+    </view>
+
+    <view wx:if="{{editing}}" class="home-edit-footer">
+      <text class="hint">修改只保存在本机，不影响项目、产品等业务数据。</text>
+      <view class="home-reset" bindtap="resetHome" hover-class="press-down">恢复默认首页内容</view>
+    </view>
+  </view>
+
+  <fluid-panel id="homePanel" show="{{panelOpen}}" source="{{panelSource}}" bind:closerequest="closePanel" bind:closed="onPanelClosed">
+    <view wx:if="{{activePanel}}" class="hp">
+      <view class="hp-head"><text class="hp-title">{{panelTitle}}</text><view class="hp-done" bindtap="closePanel" hover-class="press-down">完成</view></view>
+
+      <block wx:if="{{activePanel === 'brand'}}">
+        <view class="field"><text class="label">品牌名称 <text class="hint">1–24 字</text></text><input class="input" value="{{panelBrandName}}" data-field="brandName" bindinput="onPanelInput" maxlength="24" placeholder="公司或品牌名称" placeholder-class="input-placeholder" /></view>
+        <view class="field hp-img-field"><text class="label">品牌 Logo（可选）</text><view class="hp-img-row"><image wx:if="{{panelBrandLogoPath}}" class="hp-thumb round" src="{{panelBrandLogoPath}}" mode="aspectFill"></image><view wx:else class="hp-thumb hp-thumb-empty">{{brandMark}}</view><view class="hp-img-actions"><button hover-class="press-down" class="btn btn-soft btn-sm" data-target="brand" bindtap="pickPanelImage">选择图片</button><button hover-class="press-down" wx:if="{{panelBrandLogoPath}}" class="btn btn-secondary btn-sm" data-target="brand" bindtap="clearPanelImage">清除图片</button></view></view></view>
+      </block>
+
+      <block wx:elif="{{activePanel === 'hero' || activePanel === 'feature'}}">
+        <view class="field"><text class="label">主标题 <text class="hint">1–40 字</text></text><textarea class="input hp-textarea" value="{{panelBlock.title}}" data-field="title" bindinput="onPanelInput" maxlength="40" auto-height placeholder="例如：把每一处现场，做成作品" placeholder-class="input-placeholder"></textarea></view>
+        <view class="field"><text class="label">副标题 / 说明 <text class="hint">0–120 字</text></text><textarea class="input hp-textarea" value="{{panelBlock.subtitle}}" data-field="subtitle" bindinput="onPanelInput" maxlength="120" auto-height placeholder="一句温暖、克制的说明" placeholder-class="input-placeholder"></textarea></view>
+        <view class="field"><text class="label">按钮文字 <text class="hint">1–12 字</text></text><input class="input" value="{{panelBlock.buttonText}}" data-field="buttonText" bindinput="onPanelInput" maxlength="12" placeholder="例如：了解我们的文化" placeholder-class="input-placeholder" /></view>
+        <view class="field"><text class="label">按钮点击后前往</text><picker mode="selector" range="{{linkLabels}}" value="{{panelBlock.linkIndex}}" bindchange="onPanelLink"><view class="input picker-value"><text>{{panelBlock.linkLabel}}</text><text class="picker-arrow">▾</text></view></picker></view>
+        <view class="field hp-img-field"><text class="label">图片</text><view class="hp-img-row"><image wx:if="{{panelBlock.imagePath}}" class="hp-thumb" src="{{panelBlock.imagePath}}" mode="aspectFill"></image><view wx:else class="hp-thumb hp-thumb-empty"><text>无图</text><text>占位</text></view><view class="hp-img-actions"><button hover-class="press-down" class="btn btn-soft btn-sm" data-target="{{activePanel}}" bindtap="pickPanelImage">{{panelBlock.imagePath ? '更换图片' : '选择图片'}}</button><button hover-class="press-down" wx:if="{{panelBlock.imagePath}}" class="btn btn-secondary btn-sm" data-target="{{activePanel}}" bindtap="clearPanelImage">清除图片</button></view></view></view>
+      </block>
+
+      <block wx:elif="{{activePanel === 'highlights'}}">
+        <view class="hp-desc">三个并排的小标签，可改图标和短文字；允许重复，建议每项不超过 12 字。</view>
+        <view wx:for="{{panelHighlights}}" wx:key="key" class="hp-highlight-row">
+          <picker mode="selector" range="{{iconLabels}}" value="{{item.iconIndex}}" data-index="{{index}}" bindchange="onHighlightIcon"><view class="hp-icon-pick"><text class="hp-icon-mark">{{item.mark}}</text><text class="hp-icon-arrow">▾</text></view></picker>
+          <input class="input" value="{{item.label}}" data-index="{{index}}" bindinput="onHighlightInput" maxlength="12" placeholder="文化标签" placeholder-class="input-placeholder" />
+        </view>
+      </block>
+
+      <block wx:elif="{{activePanel === 'smallCards'}}">
+        <view class="hp-desc">双列小卡，每张可单独改文字、图片和跳转。</view>
+        <view wx:for="{{panelCards}}" wx:key="key" class="hp-card-edit">
+          <text class="hp-subtitle">小卡 {{index + 1}}</text>
+          <view class="hp-img-row"><image wx:if="{{item.imagePath}}" class="hp-thumb" src="{{item.imagePath}}" mode="aspectFill"></image><view wx:else class="hp-thumb hp-thumb-empty"><text>无图</text><text>占位</text></view><view class="hp-img-actions"><button hover-class="press-down" class="btn btn-soft btn-sm" data-target="card" data-index="{{index}}" bindtap="pickPanelImage">{{item.imagePath ? '更换图片' : '选择图片'}}</button><button hover-class="press-down" wx:if="{{item.imagePath}}" class="btn btn-secondary btn-sm" data-target="card" data-index="{{index}}" bindtap="clearPanelImage">清除图片</button></view></view>
+          <view class="field"><text class="label">标题 <text class="hint">1–24 字</text></text><input class="input" value="{{item.title}}" data-index="{{index}}" data-field="title" bindinput="onCardInput" maxlength="24" /></view>
+          <view class="field"><text class="label">说明 <text class="hint">0–60 字</text></text><input class="input" value="{{item.subtitle}}" data-index="{{index}}" data-field="subtitle" bindinput="onCardInput" maxlength="60" /></view>
+          <view class="field"><text class="label">小按钮文字（可选，0–12 字）</text><input class="input" value="{{item.buttonText}}" data-index="{{index}}" data-field="buttonText" bindinput="onCardInput" maxlength="12" placeholder="可留空" placeholder-class="input-placeholder" /></view>
+          <view class="field"><text class="label">点击后前往</text><picker mode="selector" range="{{linkLabels}}" value="{{item.linkIndex}}" data-index="{{index}}" bindchange="onCardLink"><view class="input picker-value"><text>{{item.linkLabel}}</text><text class="picker-arrow">▾</text></view></picker></view>
+        </view>
+      </block>
+    </view>
+  </fluid-panel>
+</app-shell>

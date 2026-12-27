@@ -1,0 +1,24 @@
+<view class="page narrow-page">
+  <view class="page-head"><view><view class="page-kicker">CUSTOMER</view><view class="page-title">{{editingId ? '编辑客户' : '新建客户'}}</view><view class="page-sub">{{editingId ? '修改后会立即保存在本机。' : '把已经知道的先记下来，不清楚的可以留空。'}}</view></view></view>
+  <view class="card card-pad">
+    <view class="form-grid cols-2">
+      <view class="field"><text class="label">登记日期 *</text><picker mode="date" value="{{form.regDate}}" bindchange="onDate"><view class="input picker-value"><text>{{form.regDate || '请选择日期'}}</text><text class="picker-arrow">▾</text></view></picker></view>
+      <view class="field"><text class="label">客户来源</text><input class="input" placeholder="选择或输入" placeholder-class="input-placeholder" value="{{form.source}}" data-field="source" bindinput="onInput" /><view class="quick-picks"><text wx:for="{{sources}}" wx:key="*this" class="quick-pick" data-field="source" data-value="{{item}}" bindtap="pick">{{item}}</text></view></view>
+      <view class="field span-all"><text class="label">客户名称 *</text><input class="input" placeholder="客户或公司名称" placeholder-class="input-placeholder" value="{{form.name}}" data-field="name" bindinput="onInput" maxlength="80" /></view>
+      <view class="field"><text class="label">联系方式</text><input class="input" placeholder="电话、微信等" placeholder-class="input-placeholder" value="{{form.contact}}" data-field="contact" bindinput="onInput" maxlength="80" /></view>
+      <view class="field"><text class="label">咨询品类</text><input class="input" placeholder="选择或输入" placeholder-class="input-placeholder" value="{{form.category}}" data-field="category" bindinput="onInput" /><view class="quick-picks"><text wx:for="{{categories}}" wx:key="*this" class="quick-pick" data-field="category" data-value="{{item}}" bindtap="pick">{{item}}</text></view></view>
+      <view class="field span-all"><text class="label">客户地址</text><input class="input" value="{{form.address}}" data-field="address" bindinput="onInput" maxlength="160" /></view>
+      <view class="field span-all"><text class="label">跟进情况</text><textarea class="input" placeholder="聊了什么、进行到哪一步…" placeholder-class="input-placeholder" value="{{form.followUp}}" data-field="followUp" bindinput="onInput" maxlength="2000" auto-height></textarea></view>
+      <view class="field"><text class="label">是否成交</text><view class="radio-pills"><view class="radio-pill {{form.deal !== '是' ? 'active' : ''}}" data-value="否" bindtap="setDeal">否</view><view class="radio-pill {{form.deal === '是' ? 'active' : ''}}" data-value="是" bindtap="setDeal">是</view></view></view>
+      <view class="field"><text class="label">对接人1</text><input class="input" value="{{form.contactPerson1}}" data-field="contactPerson1" bindinput="onInput" /><view class="quick-picks"><text wx:for="{{employees}}" wx:key="*this" class="quick-pick" data-field="contactPerson1" data-value="{{item}}" bindtap="pick">{{item}}</text></view></view>
+      <view class="field"><text class="label">对接人2</text><input class="input" value="{{form.contactPerson2}}" data-field="contactPerson2" bindinput="onInput" /></view>
+      <view class="field"><text class="label">对接人3</text><input class="input" value="{{form.contactPerson3}}" data-field="contactPerson3" bindinput="onInput" /></view>
+      <view class="field span-all"><text class="label">备注</text><textarea class="input" value="{{form.note}}" data-field="note" bindinput="onInput" maxlength="1000" auto-height></textarea></view>
+      <text wx:if="{{error}}" class="form-error span-all">{{error}}</text>
+    </view>
+    <view class="form-actions">
+      <button hover-class="press-down" wx:if="{{editingId}}" class="btn btn-outline-danger btn-sm" bindtap="remove">删除客户</button><text class="spacer"></text>
+      <button hover-class="press-down" class="btn btn-secondary" bindtap="cancel">取消</button><button hover-class="press-down" class="btn btn-primary" bindtap="save">保存客户</button>
+    </view>
+  </view>
+</view>

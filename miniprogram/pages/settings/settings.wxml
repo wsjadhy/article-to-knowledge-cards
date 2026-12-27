@@ -1,0 +1,67 @@
+  <view class="page settings-page">
+    <view class="page-head"><view><view class="page-kicker">DATA · SETTINGS</view><view class="page-title">数据与设置</view><view class="page-sub">团队信息、选项、备份与恢复，全部放在这里。数据仅保存在本机，小程序之间不自动同步。</view></view></view>
+    <view class="settings-grid">
+      <view class="settings-col">
+        <view class="card settings-card">
+          <view class="card-title">基本设置</view>
+          <view class="card-sub">公司名称显示在左上角；团队名称用于现场照片水印；公告显示在产品资料库顶部。</view>
+          <view class="form-grid cols-2" style="margin-top:12px">
+            <view class="field"><text class="label">公司名称</text><input class="input" value="{{basic.companyName}}" data-field="companyName" bindinput="onBasicInput" maxlength="24" /></view>
+            <view class="field"><text class="label">团队名称（拍照水印）</text><input class="input" value="{{basic.teamName}}" data-field="teamName" bindinput="onBasicInput" maxlength="24" /></view>
+            <view class="field span-all"><text class="label">产品资料库公告</text><textarea class="input" value="{{basic.announcement}}" data-field="announcement" bindinput="onBasicInput" maxlength="200" auto-height></textarea></view>
+            <view class="field"><text class="label">标准上班时间</text><picker mode="time" value="{{basic.workStart}}" data-field="workStart" bindchange="onTimeChange"><view class="input picker-value"><text>{{basic.workStart}}</text><text class="picker-arrow">▾</text></view></picker></view>
+            <view class="field"><text class="label">标准下班时间</text><picker mode="time" value="{{basic.workEnd}}" data-field="workEnd" bindchange="onTimeChange"><view class="input picker-value"><text>{{basic.workEnd}}</text><text class="picker-arrow">▾</text></view></picker></view>
+            <text wx:if="{{basicError}}" class="form-error span-all">{{basicError}}</text>
+          </view>
+          <view class="form-actions"><text class="spacer"></text><button hover-class="press-down" class="btn btn-primary" bindtap="saveBasic">保存基本设置</button></view>
+        </view>
+
+        <view class="card settings-card">
+          <view class="card-title">选项管理</view>
+          <view class="card-sub">每行一个。项目和客户表单里的建议值、知识库分类会使用这些选项；已有记录不会被改动。</view>
+          <view class="form-grid cols-2" style="margin-top:12px">
+            <view class="field"><text class="label">产品类型</text><textarea class="input option-area" value="{{options.productTypes}}" data-field="productTypes" bindinput="onOptionInput"></textarea></view>
+            <view class="field"><text class="label">客户来源</text><textarea class="input option-area" value="{{options.customerSources}}" data-field="customerSources" bindinput="onOptionInput"></textarea></view>
+            <view class="field"><text class="label">排产状态</text><textarea class="input option-area" value="{{options.productionStatuses}}" data-field="productionStatuses" bindinput="onOptionInput"></textarea></view>
+            <view class="field"><text class="label">项目状态</text><textarea class="input option-area" value="{{options.projectStatuses}}" data-field="projectStatuses" bindinput="onOptionInput"></textarea></view>
+            <view class="field span-all"><text class="label">产品资料库分类</text><textarea class="input option-area" value="{{options.knowledgeCategories}}" data-field="knowledgeCategories" bindinput="onOptionInput"></textarea></view>
+            <text wx:if="{{optionsError}}" class="form-error span-all">{{optionsError}}</text>
+          </view>
+          <view class="form-actions"><text class="spacer"></text><button hover-class="press-down" class="btn btn-primary" bindtap="saveOptions">保存选项</button></view>
+        </view>
+      </view>
+
+      <view class="settings-col">
+        <view class="card settings-card">
+          <view class="card-title">数据与备份</view>
+          <view class="card-sub">全部数据保存在本微信账号、本设备的小程序本地存储中；卸载微信、清理小程序数据或更换手机前，请先导出完整备份。</view>
+          <view class="storage-line"><text>本机存储占用（估算）</text><text>{{storage.usedText}} / {{storage.limitText}}</text></view>
+          <view class="storage-meter"><view class="storage-fill" style="width:{{storage.percent}}%"></view></view>
+          <view class="storage-line"><text>数据摘要</text><text>项目 {{counts.projects}} · 客户 {{counts.customers}} · 员工 {{counts.employees}} · 汇报 {{counts.reports}}</text></view>
+          <view class="storage-line"><text>知识资料 {{counts.knowledge}} 条 · 照片 {{counts.photos}} 张 · 模板 {{counts.templates}} 个</text><text>文件 {{counts.files}} 个（{{counts.filesSizeText}}）</text></view>
+          <view class="storage-line"><text>上次导出备份：{{lastBackupText}}</text></view>
+          <view class="data-actions"><button hover-class="press-down" class="btn btn-primary btn-sm" bindtap="exportBackup">导出完整备份</button><button hover-class="press-down" class="btn btn-secondary btn-sm" bindtap="importBackup">从备份恢复</button><button hover-class="press-down" class="btn btn-secondary btn-sm" bindtap="seedSample">载入示例数据</button><button hover-class="press-down" class="btn btn-outline-danger btn-sm" bindtap="clearAll">清空所有数据</button></view>
+          <view class="hint" style="margin-top:9px">完整备份包含所有模块的数据、照片、视频、签名、模板背景和附件。旧网页版备份可以恢复，其中阅读模块的数据会忽略；小程序当前版本不含阅读模块。</view>
+        </view>
+
+        <view class="card settings-card">
+          <view class="card-title">模板导入服务</view>
+          <view class="card-sub">上传 Word / PDF 当模板底图时使用。小程序不能在本机解析原版式，需要按《小程序迁移说明》部署工程里的模板转换服务。</view>
+          <view class="field" style="margin-top:10px"><text class="label">模板导入服务地址（可选）</text><input class="input" placeholder="例如：https://your-domain.example/template-service" placeholder-class="input-placeholder" value="{{templateServiceUrl}}" bindinput="onServiceInput" /></view>
+          <view class="form-actions"><text class="hint">开发工具有时可使用 http://127.0.0.1:18766；正式版请使用已在小程序后台配置的 HTTPS 合法域名。</text><text class="spacer"></text><button hover-class="press-down" class="btn btn-secondary btn-sm" bindtap="saveServiceUrl">保存服务地址</button></view>
+        </view>
+
+        <view class="card settings-card">
+          <view class="card-title">电脑端全屏与使用说明</view>
+          <view class="hint-banner" style="margin-top:9px"><text class="hint-mark">i</text><text>{{wideTip}}</text></view>
+          <view class="tips-list">
+            <view>· 数据只保存在本设备，本版本不提供账号、云同步或多人协作。</view>
+            <view>· 清理小程序数据或卸载微信前，请先导出完整备份并保存到电脑。</view>
+            <view>· 现场拍照第一次使用时，请按微信提示允许相机、相册权限；地址在拍摄前手动填写确认。</view>
+            <view>· 施工汇报导出 PDF 后，可在微信内预览、保存或转发给好友；也可在电脑端“另存为”。</view>
+            <view>· 已取消阅读模块；其余模块、字段和操作按原应用迁入微信小程序。</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>

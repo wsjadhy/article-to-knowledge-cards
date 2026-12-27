@@ -1,0 +1,20 @@
+/* M4：新首页结构/编辑器静态验收 */
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const assert = require('assert');
+const ROOT = path.resolve(__dirname, '..');
+const MP = path.join(ROOT, 'miniprogram');
+const wxml = fs.readFileSync(path.join(MP, 'pages/home/home.wxml'), 'utf8');
+const js = fs.readFileSync(path.join(MP, 'pages/home/home.js'), 'utf8');
+const json = JSON.parse(fs.readFileSync(path.join(MP, 'pages/home/home.json'), 'utf8'));
+assert.ok(json.usingComponents['fluid-panel'] && json.usingComponents['app-shell']);
+for (const marker of ['brandName', 'active="home"', 'hero-block', 'highlights-block', 'feature-block', 'smallcards-row', '编辑首页', '恢复默认首页内容', 'fluid-panel', 'panelHighlights', 'panelCards', 'panelBrandName', 'onBlockDragStart', 'moveBlockTap', 'toggleBlock']) assert.ok(wxml.includes(marker) || js.includes(marker), '新首页缺少结构/编辑能力：' + marker);
+for (const field of ['title', 'subtitle', 'buttonText', 'onPanelLink', 'onCardInput', 'onCardLink', 'pickPanelImage', 'clearPanelImage', 'resetHome']) assert.ok(js.includes(field) || wxml.includes(field), '首页编辑器缺少操作：' + field);
+for (const old of ['homeCounts', 'todayPhotos', '快捷入口', '今日关注', '本月施工汇报', '进行中的项目', '最近施工汇报', '今日考勤']) assert.ok(!wxml.includes(old) && !js.includes(old), '首页仍含旧首页总览内容：' + old);
+for (const needed of ['createDefaultHomeConfig', 'nav.openLink', 'store.saveSoon', 'store.flushSave', 'motion.queryRect', 'stagger.playStagger']) assert.ok(js.includes(needed), '首页逻辑缺少：' + needed);
+assert.ok(wxml.includes('wx:if="{{editing || block.visible}}"'), '隐藏区块在编辑态仍应出现');
+assert.ok(wxml.includes('data-type="smallCards"') && wxml.includes('data-type="highlights"'), '各区块应可进入编辑器');
+assert.ok(wxml.includes('stagger-on') && wxml.includes('animation-delay:{{block.delay}}ms'), '首页应接入交错入场');
+assert.ok(!/<br\b/.test(wxml), 'WXML 不得包含非法<br>标签');
+console.log('M4 静态测试通过：新首页五区块、无旧首页总览、编辑器入口/排序/显隐/链接/图片与恢复默认均已落位。');

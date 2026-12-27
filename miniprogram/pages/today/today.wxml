@@ -1,0 +1,34 @@
+  <view class="page">
+    <view class="page-head">
+      <view><view class="page-kicker">ON SITE</view><view class="page-title">今日施工</view><view class="page-sub">今日施工就是今天的现场照片：拍完立即出现在这里，不用再手填施工计划。</view></view>
+      <view class="page-actions"><button hover-class="press-down" class="btn btn-primary" bindtap="openCamera">现场拍照</button></view>
+    </view>
+    <view class="today-hero">
+      <view><view class="today-date">{{todayCN}}</view><view class="today-title">把今天现场的样子留下来</view><view class="today-sub">相机拍完立即同步到下面，团队、地址、时间水印已经印在照片上。</view></view>
+      <view class="hero-btn primary" bindtap="openCamera">拍第一张</view>
+    </view>
+    <view class="stat-grid">
+      <view class="stat-card"><view class="stat-top"><text class="stat-ico">◉</text>今日照片</view><view class="stat-value">{{stats.photoCount}}</view></view>
+      <view class="stat-card"><view class="stat-top"><text class="stat-ico blue">▤</text>覆盖项目</view><view class="stat-value">{{stats.projectCovered}}</view></view>
+      <view class="stat-card"><view class="stat-top"><text class="stat-ico amber">▦</text>今日施工汇报</view><view class="stat-value">{{stats.reportCount}}</view></view>
+    </view>
+    <view class="toolbar">
+      <picker mode="selector" range="{{filterNames}}" value="{{filterIndex}}" bindchange="onFilter"><view class="input picker-value today-filter"><text>{{filterNames[filterIndex]}}</text><text class="picker-arrow">▾</text></view></picker>
+      <text class="spacer"></text><text class="table-summary">显示 <text class="summary-strong">{{shownCount}}</text> 张</text>
+    </view>
+
+    <view wx:if="{{photos.length}}" class="photo-grid">
+      <view wx:for="{{photos}}" wx:key="id" class="photo-card">
+        <image class="photo-thumb" src="{{item.path}}" mode="aspectFill" data-index="{{index}}" bindtap="previewPhoto"></image>
+        <view class="photo-body">
+          <view class="photo-project"><text class="ellipsis">{{item.projectName}}</text><text class="spacer"></text><text class="chip chip-{{item.source === 'camera' ? 'green' : 'blue'}}">{{item.sourceLabel}}</text></view>
+          <view class="photo-meta">时间：{{item.date}} {{item.timeText}}</view>
+          <view wx:if="{{item.address}}" class="photo-meta">地址：{{item.address}}</view>
+          <view wx:if="{{item.stepName}}" class="photo-meta">工序：{{item.stepName}}</view>
+          <view class="photo-actions"><button hover-class="press-down" class="btn btn-ghost btn-sm" data-id="{{item.id}}" bindtap="viewPhoto">详情</button><button hover-class="press-down" class="btn btn-ghost btn-sm" data-id="{{item.id}}" bindtap="downloadPhoto">下载原图</button><button hover-class="press-down" class="btn btn-ghost btn-sm danger" data-id="{{item.id}}" bindtap="deletePhoto">删除</button></view>
+        </view>
+      </view>
+    </view>
+    <view wx:elif="{{allCount}}" class="card"><view class="empty"><text class="empty-mark">⌕</text><text class="empty-title">没有符合筛选的今日照片</text><text class="empty-desc">切换项目筛选查看其它照片。</text></view></view>
+    <view wx:else class="card"><view class="empty"><text class="empty-mark">◉</text><text class="empty-title">今天还没有现场照片</text><text class="empty-desc">点“现场拍照”，地址确认后拍摄；保存后照片会立刻出现在这里，并计入对应项目的现场照片。</text><button hover-class="press-down" class="btn btn-primary btn-sm" bindtap="openCamera">现场拍照</button></view></view>
+  </view>

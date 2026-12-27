@@ -1,0 +1,7 @@
+.narrow-page { max-width: 860px; }
+.shot-wrap { position: relative; margin-top: 14px; border-radius: 13px; overflow: hidden; background: var(--surface-3); min-height: 220px; display: flex; align-items: center; justify-content: center; }
+.shot-image { width: 100%; display: block; max-height: 66vh; object-fit: contain; }
+.shot-empty { padding: 35px 16px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 5px; color: var(--muted); }
+.watermark-preview { position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 12px 10px; color: #fff; font-size: 12.5px; line-height: 1.55; white-space: pre-wrap; text-shadow: 0 1px 2px rgba(0,0,0,.7); background: linear-gradient(180deg, rgba(6,18,14,0), rgba(6,18,14,.78)); }
+.camera-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+.work-canvas { position: fixed; left: -9999px; top: 0; width: 10px; height: 10px; }

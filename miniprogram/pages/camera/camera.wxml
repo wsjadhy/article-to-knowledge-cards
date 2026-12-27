@@ -1,0 +1,28 @@
+<view class="page narrow-page">
+  <view class="page-head"><view><view class="page-kicker">CAMERA</view><view class="page-title">现场拍照</view><view class="page-sub">拍照时生成带团队、地址、时间水印的照片。第一次调用相机或相册时请按微信提示授权。</view></view></view>
+  <view class="hint-banner" wx:if="{{reportHint}}"><text class="hint-mark">i</text><text>{{reportHint}}</text></view>
+  <view class="card card-pad">
+    <view class="form-grid cols-2">
+      <view class="field"><text class="label">所属项目（可选）</text><picker mode="selector" range="{{projectNames}}" value="{{projectIndex}}" bindchange="onProject"><view class="input picker-value"><text>{{projectNames[projectIndex]}}</text><text class="picker-arrow">▾</text></view></picker></view>
+      <view class="field"><text class="label">拍摄地址 *</text><input class="input" placeholder="例如：锦江上院 15-3-102" placeholder-class="input-placeholder" value="{{address}}" bindinput="onAddress" maxlength="120" /></view>
+    </view>
+
+    <view class="shot-wrap">
+      <image wx:if="{{hasShot}}" class="shot-image" src="{{shotPath}}" mode="widthFix"></image>
+      <view wx:else class="shot-empty"><text class="empty-mark">◉</text><text class="empty-title">还没有待保存的照片</text><text class="empty-desc">点“拍摄 / 选择照片”，确认地址后在这里预览；保存时水印会实际写入图片。</text></view>
+      <view wx:if="{{hasShot}}" class="watermark-preview">{{watermarkPreview}}</view>
+    </view>
+    <view wx:if="{{hasShot}}" class="hint" style="margin-top:7px">以上为水印文字预览；点“保存带水印照片”后会写入图片并保存到本机。</view>
+
+    <view class="camera-controls">
+      <button hover-class="press-down" wx:if="{{!hasShot}}" class="btn btn-primary" bindtap="takePhoto">拍摄 / 选择照片</button>
+      <button hover-class="press-down" wx:if="{{!hasShot}}" class="btn btn-secondary" bindtap="chooseExisting">已有照片直接保存（不加水印）</button>
+      <block wx:else>
+        <button hover-class="press-down" class="btn btn-secondary" bindtap="retake">重拍 / 重新选择</button>
+        <button hover-class="press-down" class="btn btn-primary" bindtap="saveShot" loading="{{saving}}" disabled="{{saving}}">保存带水印照片</button>
+      </block>
+    </view>
+    <view class="hint" style="margin-top:9px">也可在任意步骤点“选择已有照片”批量添加相册图片，该入口与原网页版“从电脑选择照片”一致，不添加水印，来源记为“上传”。本页已保存 {{savedCount}} 张。</view>
+  </view>
+  <canvas type="2d" id="workCanvas" class="work-canvas"></canvas>
+</view>

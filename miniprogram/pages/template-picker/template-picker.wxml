@@ -1,0 +1,13 @@
+<view class="page picker-page">
+  <view class="page-head"><view><view class="page-kicker">REPORT</view><view class="page-title">选择模板</view><view class="page-sub">选一份模板，填写今天的施工内容；系统会生成草稿。</view></view></view>
+  <view wx:if="{{templates.length}}" class="tpl-grid">
+    <view wx:for="{{templates}}" wx:key="id" class="card tpl-card" data-id="{{item.id}}" bindtap="choose">
+      <view class="tpl-kind"><text class="tpl-mark">{{item.mark}}</text>{{item.kindLabel}}</view>
+      <view class="tpl-name">{{item.name}}</view>
+      <view class="tpl-desc">{{item.desc}}</view>
+      <view class="text-link">使用此模板 →</view>
+    </view>
+  </view>
+  <view wx:else class="card"><view class="empty"><text class="empty-mark">▦</text><text class="empty-title">还没有模板</text><text class="empty-desc">先到模板库创建或上传一个模板。</text></view></view>
+  <view class="picker-foot"><button hover-class="press-down" class="btn btn-secondary" bindtap="goTemplates">模板库</button></view>
+</view>

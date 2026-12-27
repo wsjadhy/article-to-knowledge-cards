@@ -1,0 +1,21 @@
+<view class="page templates-page">
+  <view class="page-head">
+    <view><view class="page-kicker">REPORT TEMPLATES</view><view class="page-title">施工汇报模板</view><view class="page-sub">内置一份可编辑的《家用电梯施工日志》。也可以从空白开始自由排版，或上传自己的 Word / PDF 作为底图。</view></view>
+    <view class="page-actions"><button hover-class="press-down" class="btn btn-secondary" bindtap="uploadTemplate">上传 Word / PDF</button><button hover-class="press-down" class="btn btn-primary" bindtap="newBlank">＋ 新建空白模板</button></view>
+  </view>
+  <view class="hint-banner" style="margin-bottom:14px"><text class="hint-mark">i</text><text>固定模板可改品牌、标题、项目信息栏名称、工序、作业内容、注意事项和签字栏；自由模板可在 A4 画布上拖动文字、填写项、照片位和签名位。修改模板不会影响已经保存的旧汇报。</text></view>
+  <view class="tpl-grid">
+    <view wx:for="{{templates}}" wx:key="id" class="card tpl-card">
+      <view class="tpl-kind"><text class="tpl-mark">{{item.mark}}</text>{{item.kindLabel}}<text wx:if="{{item.builtin}}" class="tpl-builtin">内置</text></view>
+      <view class="tpl-name">{{item.name}}</view>
+      <view class="tpl-desc">{{item.desc}}</view>
+      <view class="tpl-actions">
+        <button hover-class="press-down" class="btn btn-primary btn-sm" data-id="{{item.id}}" bindtap="useTemplate">使用此模板</button>
+        <button hover-class="press-down" class="btn btn-secondary btn-sm" data-id="{{item.id}}" bindtap="editTemplate">编辑</button>
+        <button hover-class="press-down" class="btn btn-ghost btn-sm" data-id="{{item.id}}" bindtap="cloneTemplate">复制</button>
+        <button hover-class="press-down" wx:if="{{!item.builtin}}" class="btn btn-ghost btn-sm danger" data-id="{{item.id}}" bindtap="deleteTemplate">删除</button>
+      </view>
+    </view>
+    <view class="tpl-add" bindtap="newBlank"><text class="tpl-add-mark">＋</text><text class="tpl-add-title">新建空白模板</text><text class="hint">从 A4 空白页开始自由设计</text></view>
+  </view>
+</view>

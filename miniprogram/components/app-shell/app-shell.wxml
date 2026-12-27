@@ -1,0 +1,27 @@
+<view class="shell">
+  <view class="side-rail">
+    <view class="rail-brand" bindtap="brandTap">
+      <view class="rail-mark">{{initial}}</view>
+      <view class="rail-brand-text">
+        <text class="rail-name">{{companyName}}</text>
+        <text class="rail-sub">公司工作台</text>
+      </view>
+    </view>
+    <view class="rail-caption">工作空间</view>
+    <view class="rail-nav">
+      <view wx:for="{{nav}}" wx:key="id" class="rail-item {{active === item.id ? 'active' : ''}}" data-id="{{item.id}}" bindtap="go">
+        <text class="rail-icon">{{item.mark}}</text><text>{{item.label}}</text>
+      </view>
+    </view>
+    <view class="rail-foot"><text class="rail-foot-line">数据保存在本机</text><text class="rail-foot-line">清理小程序数据前请先导出备份</text></view>
+  </view>
+
+  <view class="shell-main"><slot></slot></view>
+
+  <view class="tabbar">
+    <view wx:for="{{nav}}" wx:key="id" class="tab-item {{active === item.id ? 'active' : ''}}" data-id="{{item.id}}" bindtap="go" hover-class="tab-pressed">
+      <text class="tab-icon">{{item.mark}}</text>
+      <text class="tab-label">{{item.label}}</text>
+    </view>
+  </view>
+</view>
