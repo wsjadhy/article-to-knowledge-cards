@@ -2,7 +2,7 @@ const store = require('../../utils/store');
 const core = require('../../utils/core');
 const ui = require('../../utils/ui');
 
-Page({
+Page(require('../../utils/themed-page')({
   data: { editingId: '', form: { name: '', role: '', active: true }, error: '' },
   onLoad(options) {
     const state = store.getState(); const id = options.id || ''; const e = id ? state.employees.find((x) => x.id === id) : null;
@@ -25,4 +25,4 @@ Page({
     }
     store.flushSave(); ui.toast(this.data.editingId ? '员工信息已更新' : '员工已添加'); setTimeout(() => wx.navigateBack(), 450);
   },
-});
+}));

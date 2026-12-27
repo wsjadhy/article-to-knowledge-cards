@@ -15,4 +15,57 @@
   .settings-card { padding: 20px; }
 }
 
+/* 外观风格选择器（设置页） */
+.theme-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.theme-option { flex: 1 1 calc(50% - 5px); min-width: 0; display: flex; flex-direction: column; gap: 7px; padding: 9px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface-2); transition: transform .22s cubic-bezier(.34,1.56,.64,1), border-color .2s, box-shadow .2s; }
+.theme-option.active { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary), 0 12px 26px -22px rgba(0,0,0,.35); }
+.theme-preview { height: 94px; padding: 9px; border-radius: 13px; overflow: hidden; display: flex; flex-direction: column; gap: 6px; border: 1px solid transparent; }
+.tp-top { display: flex; justify-content: space-between; align-items: center; }
+.tp-dot { width: 12px; height: 12px; border-radius: 50%; }
+.tp-pill { width: 36px; height: 9px; border-radius: 99px; }
+.tp-line { display: block; height: 5px; width: 68%; border-radius: 99px; }
+.tp-line.short { width: 40%; }
+.tp-line.tp-line-strong { width: 55%; height: 8px; }
+.tp-panel { margin-top: auto; display: flex; align-items: center; gap: 6px; padding: 7px; border-radius: 9px; }
+.tp-panel-dot { width: 18px; height: 18px; border-radius: 50%; flex-shrink: 0; }
+.tp-panel-lines { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.theme-preview-warm { background: linear-gradient(135deg,#F7EFE1,#EAD9C2); border-color: #E6D5BE; }
+.theme-preview-warm .tp-dot { background: #4B3728; }
+.theme-preview-warm .tp-pill { background: #33261E; }
+.theme-preview-warm .tp-line { background: rgba(51,38,30,.24); }
+.theme-preview-warm .tp-line.tp-line-strong { background: #33261E; }
+.theme-preview-warm .tp-panel { background: rgba(255,253,249,.78); }
+.theme-preview-warm .tp-panel-dot { background: #9A6A3F; }
+.theme-preview-warm .tp-line-light { background: rgba(51,38,30,.20); }
+.theme-preview-minimal { background: #FAF9F6; border-color: #E5DFD5; }
+.theme-preview-minimal .tp-dot { background: #111111; }
+.theme-preview-minimal .tp-pill { background: #111111; }
+.theme-preview-minimal .tp-line { background: #CFC7BA; }
+.theme-preview-minimal .tp-line.tp-line-strong { background: #111111; }
+.theme-preview-minimal .tp-panel { background: #EFEAE1; }
+.theme-preview-minimal .tp-panel-dot { background: #C6A271; }
+.theme-preview-minimal .tp-line-light { background: #BEB4A4; }
+.theme-preview-neon { background: radial-gradient(120px 80px at 90% 0%, rgba(43,227,160,.24), transparent 75%), linear-gradient(150deg,#0E1913,#070B09); border-color: #243A2E; }
+.theme-preview-neon .tp-dot { background: #2BE3A0; }
+.theme-preview-neon .tp-pill { background: #2BE3A0; }
+.theme-preview-neon .tp-line { background: #2B4A3A; }
+.theme-preview-neon .tp-line.tp-line-strong { background: #DDF4E8; }
+.theme-preview-neon .tp-panel { background: #14271D; }
+.theme-preview-neon .tp-panel-dot { background: #2BE3A0; }
+.theme-preview-neon .tp-line-light { background: #3F7D60; }
+.theme-preview-amber { background: radial-gradient(120px 80px at 92% 0%, rgba(255,173,91,.50), transparent 75%), linear-gradient(145deg,#70401F,#2B160B); border-color: rgba(255,218,170,.26); }
+.theme-preview-amber .tp-dot { background: #FFC37B; }
+.theme-preview-amber .tp-pill { background: rgba(255,211,161,.42); }
+.theme-preview-amber .tp-line { background: rgba(255,229,196,.32); }
+.theme-preview-amber .tp-line.tp-line-strong { background: #FFF2DE; }
+.theme-preview-amber .tp-panel { background: rgba(255,211,160,.16); }
+.theme-preview-amber .tp-panel-dot { background: #FFB866; }
+.theme-preview-amber .tp-line-light { background: rgba(255,227,190,.38); }
+.theme-option-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.theme-option-name { font-size: 13px; font-weight: 700; color: var(--ink); }
+.theme-option-desc { font-size: 10px; line-height: 1.45; color: var(--muted); }
+.theme-option-check { font-size: 10.5px; font-weight: 600; color: var(--primary); }
+.theme-note { margin-top: 10px; font-size: 11px; line-height: 1.7; color: var(--muted); }
+@media (min-width: 760px) { .theme-preview { height: 108px; } }
+
 .zoom-page-content { min-height: 100%; }

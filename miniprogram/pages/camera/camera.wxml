@@ -1,3 +1,4 @@
+<view class="theme-root theme-{{theme}}">
 <view class="page narrow-page">
   <view class="page-head"><view><view class="page-kicker">CAMERA</view><view class="page-title">现场拍照</view><view class="page-sub">拍照时生成带团队、地址、时间水印的照片。第一次调用相机或相册时请按微信提示授权。</view></view></view>
   <view class="hint-banner" wx:if="{{reportHint}}"><text class="hint-mark">i</text><text>{{reportHint}}</text></view>
@@ -25,4 +26,6 @@
     <view class="hint" style="margin-top:9px">也可在任意步骤点“选择已有照片”批量添加相册图片，该入口与原网页版“从电脑选择照片”一致，不添加水印，来源记为“上传”。本页已保存 {{savedCount}} 张。</view>
   </view>
   <canvas type="2d" id="workCanvas" class="work-canvas"></canvas>
+</view>
+
 </view>

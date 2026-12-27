@@ -18,14 +18,14 @@ const shellWxml = fs.readFileSync(path.join(MP, 'components/app-shell/app-shell.
 assert.ok(shellWxml.includes('class="side-rail"') && !shellWxml.includes('class="tabbar"'), '手机导航应只在 custom-tab-bar 渲染，避免重复出现');
 const customWxml = fs.readFileSync(path.join(MP, 'custom-tab-bar/index.wxml'), 'utf8');
 const customWxss = fs.readFileSync(path.join(MP, 'custom-tab-bar/index.wxss'), 'utf8');
-assert.ok(customWxml.includes('class="tabbar"') && customWxml.includes('hover-class="tab-pressed"') && customWxml.includes("selected === index ? 'active'"), '自定义 tabBar 模板缺少选中态/按压态');
+assert.ok(customWxml.includes('class="tabbar theme-tab-{{theme}}"') && customWxml.includes('hover-class="tab-pressed"') && customWxml.includes("selected === index ? 'active'"), '自定义 tabBar 模板缺少选中态/按压态/主题类');
 assert.ok(customWxss.includes('position: fixed') && customWxss.includes('@media (min-width: 960px)'), '自定义 tabBar 应固定底部并在宽屏隐藏（交给侧栏）');
 for (const [page, index] of [['home', 0], ['projects', 1], ['knowledge', 2], ['customers', 3], ['my', 4]]) {
   assert.ok(fs.readFileSync(path.join(MP, `pages/${page}/${page}.js`), 'utf8').includes(`tabBar.setSelected(${index})`), `${page} onShow 必须显式同步 custom-tab-bar 选中项 ${index}`);
 }
 // 模拟 custom-tab-bar 按当前路由选中，并通过 switchTab 切换
 let cfg = null; let switched = ''; let calls = 0;
-global.Component = (c) => { cfg = c; }; global.wx = { switchTab(o) { switched = o.url; calls++; } }; global.getCurrentPages = () => [{ route: 'pages/knowledge/knowledge' }];
+global.Component = (c) => { cfg = c; }; global.wx = { env: { USER_DATA_PATH: path.join(os.tmpdir(), 'r1-userdata') }, switchTab(o) { switched = o.url; calls++; } }; global.getCurrentPages = () => [{ route: 'pages/knowledge/knowledge' }];
 delete require.cache[require.resolve(path.join(MP, 'custom-tab-bar/index.js'))];
 require(path.join(MP, 'custom-tab-bar/index.js'));
 assert.deepStrictEqual(cfg.data.nav.map((n) => n.label), ['首页', '项目', '产品', '客户', '我的']);

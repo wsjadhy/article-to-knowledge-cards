@@ -223,12 +223,13 @@ function makeBuiltinTemplate() {
     createdAt: t, updatedAt: t,
   };
 }
+const APPEARANCE_STYLES = ['warm', 'minimal', 'neon', 'amber'];
 function newState() {
   const t = nowISO();
   const s = {
     version: APP_VERSION, createdAt: t, updatedAt: t,
     settings: {
-      companyName: '公司工作台', teamName: '施工团队',
+      companyName: '公司工作台', teamName: '施工团队', appearanceStyle: 'warm',
       announcement: '欢迎使用企业资料库，随时查阅产品与施工资料。',
       workStart: '08:30', workEnd: '18:00',
       productTypes: ['家用电梯', '商用电梯', '天窗', '遮阳', '其他'],
@@ -262,6 +263,7 @@ function normalizeState(raw) {
   for (const key of ['productTypes', 'productionStatuses', 'projectStatuses', 'customerSources', 'knowledgeCategories']) {
     if (!Array.isArray(s.settings[key])) s.settings[key] = [...base.settings[key]];
   }
+  if (!APPEARANCE_STYLES.includes(s.settings.appearanceStyle)) s.settings.appearanceStyle = 'warm';
   if (!s.templates.length) s.templates.push(makeBuiltinTemplate());
   s.homeConfig = normalizeHomeConfig(raw.homeConfig, s.settings);
   s.profile = normalizeProfile(raw.profile);
@@ -503,7 +505,7 @@ function cloneTemplateWithName(state, t) {
 }
 
 module.exports = {
-  APP_VERSION, DEFAULT_KNOWLEDGE_CATEGORIES, LEAVE_OPTIONS, HOME_BLOCK_TYPES, HOME_LINK_VALUES, HOME_ICON_OPTIONS,
+  APP_VERSION, DEFAULT_KNOWLEDGE_CATEGORIES, LEAVE_OPTIONS, APPEARANCE_STYLES, HOME_BLOCK_TYPES, HOME_LINK_VALUES, HOME_ICON_OPTIONS,
   MY_ICON_OPTIONS, MY_COLOR_OPTIONS, MY_CARD_DEFAULTS, homeIconMark, iconMark, colorValue,
   createDefaultHomeConfig, normalizeHomeConfig, createDefaultProfile, normalizeProfile, createDefaultMyCards, normalizeMyCards,
   uid, deepClone, safeArray, clamp, pad2, dateStr, todayStr, nowISO, currentMonth, parseDate, shiftDate, weekdayCN,

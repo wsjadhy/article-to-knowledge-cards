@@ -1,3 +1,4 @@
+<view class="theme-root theme-{{theme}}">
 <view class="page detail-page">
   <view class="page-head">
     <view class="detail-head-main"><view class="page-kicker">资料详情</view><view class="page-title">{{title}}</view><view class="page-sub">{{category}} · 更新于 {{updatedText}}</view></view>
@@ -32,4 +33,6 @@
     </view>
     <view class="detail-footer"><button hover-class="press-down" class="btn btn-outline-danger btn-sm" bindtap="removeKnowledge">删除资料</button></view>
   </view>
+</view>
+
 </view>

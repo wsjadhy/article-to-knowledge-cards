@@ -22,7 +22,7 @@ function makeProps(el) {
   };
 }
 
-Page({
+Page(require('../../utils/themed-page')({
   data: {
     id: '', templateName: '', wide: false, pageIndex: 0, pagesView: [], pageCount: 1, canDeletePage: false,
     elements: [], selectedId: '', selected: null, bgPath: '', kindLabel: '自由设计', stageW: 340, stageH: 481,
@@ -164,4 +164,4 @@ Page({
     this.refresh({ pageIndex: this.data.pageIndex, selectedId: '' });
   },
   finish() { store.flushSave(); const pages = getCurrentPages(); if (pages.length > 1) wx.navigateBack(); else wx.redirectTo({ url: '/pages/templates/templates' }); },
-});
+}));

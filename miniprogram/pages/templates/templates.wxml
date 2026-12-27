@@ -1,3 +1,4 @@
+<view class="theme-root theme-{{theme}}">
 <view class="page templates-page">
   <view class="page-head">
     <view><view class="page-kicker">REPORT TEMPLATES</view><view class="page-title">施工汇报模板</view><view class="page-sub">内置一份可编辑的《家用电梯施工日志》。也可以从空白开始自由排版，或上传自己的 Word / PDF 作为底图。</view></view>
@@ -18,4 +19,6 @@
     </view>
     <view class="tpl-add" bindtap="newBlank"><text class="tpl-add-mark">＋</text><text class="tpl-add-title">新建空白模板</text><text class="hint">从 A4 空白页开始自由设计</text></view>
   </view>
+</view>
+
 </view>

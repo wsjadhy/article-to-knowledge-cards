@@ -1,3 +1,4 @@
+<view class="theme-root theme-{{theme}}">
 <app-shell id="shell" active="my">
   <view class="my-page">
     <view id="myProfile" class="profile-card" bindtap="openProfileEditor" hover-class="press-down">
@@ -52,3 +53,5 @@
 <reports-zoom wx:if="{{zoomVisible && zoomKind === 'reports'}}" show="{{zoomShow}}" source="{{zoomSource}}" load-options="{{zoomLoadOptions}}" bind:closerequest="closeZoom" bind:closed="onZoomClosed"></reports-zoom>
 <today-zoom wx:if="{{zoomVisible && zoomKind === 'today'}}" show="{{zoomShow}}" source="{{zoomSource}}" load-options="{{zoomLoadOptions}}" bind:closerequest="closeZoom" bind:closed="onZoomClosed"></today-zoom>
 <attendance-zoom wx:if="{{zoomVisible && zoomKind === 'attendance'}}" show="{{zoomShow}}" source="{{zoomSource}}" load-options="{{zoomLoadOptions}}" bind:closerequest="closeZoom" bind:closed="onZoomClosed"></attendance-zoom>
+
+</view>

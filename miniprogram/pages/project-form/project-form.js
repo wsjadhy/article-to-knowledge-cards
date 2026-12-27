@@ -1,1 +1,1 @@
-Page(require('./project-form.config.js'));
+Page(require('../../utils/themed-page')(require('./project-form.config.js')));

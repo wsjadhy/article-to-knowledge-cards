@@ -2,7 +2,7 @@ const store = require('../../utils/store');
 const core = require('../../utils/core');
 const ui = require('../../utils/ui');
 
-Page({
+Page(require('../../utils/themed-page')({
   data: { id: '', title: '', category: '', updatedText: '', coverPath: '', tags: [], pinned: false, favorite: false, applicable: '', body: '', media: [], attachments: [] },
   onLoad(options) { this.setData({ id: options.id || '' }); },
   onShow() { this.refresh(); },
@@ -53,4 +53,4 @@ Page({
     for (const fid of fileIds) store.deleteFile(fid);
     store.flushSave(); ui.toast('资料已删除'); setTimeout(() => wx.navigateBack(), 450);
   },
-});
+}));

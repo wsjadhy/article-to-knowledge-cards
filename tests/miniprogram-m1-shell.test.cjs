@@ -27,7 +27,7 @@ const shellWxml = read('components/app-shell/app-shell.wxml');
 assert.ok(shellWxml.includes('class="side-rail"') && !shellWxml.includes('class="tabbar"'), 'app-shell 只保留电脑侧栏；手机 tabbar 由 custom-tab-bar 负责');
 assert.ok(!/menuOpen|topbar|drawer|首页总览|阅读/.test(shellWxml), '旧 8 项菜单/抽屉/旧导航残留不得存在');
 const customWxml = read('custom-tab-bar/index.wxml');
-assert.ok(customWxml.includes('class="tabbar"') && customWxml.includes('wx:for="{{nav}}"'), 'custom-tab-bar 必须渲染五项手机导航');
+assert.ok(customWxml.includes('class="tabbar theme-tab-{{theme}}"') && customWxml.includes('wx:for="{{nav}}"'), 'custom-tab-bar 必须渲染五项手机导航并带主题类');
 const mainActives = { home: 'home', projects: 'projects', knowledge: 'knowledge', customers: 'customers', my: 'my' };
 for (const [page, active] of Object.entries(mainActives)) {
   const src = read(`pages/${page}/${page}.wxml`);

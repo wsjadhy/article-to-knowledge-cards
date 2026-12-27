@@ -1,3 +1,4 @@
+<view class="theme-root theme-{{theme}}">
 <view class="page narrow-page">
   <view class="page-head"><view><view class="page-kicker">EMPLOYEE</view><view class="page-title">{{editingId ? '编辑员工' : '添加员工'}}</view><view class="page-sub">员工资料只保存在本机。</view></view></view>
   <view class="card card-pad">
@@ -9,4 +10,6 @@
     </view>
     <view class="form-actions"><text class="spacer"></text><button hover-class="press-down" class="btn btn-secondary" bindtap="cancel">取消</button><button hover-class="press-down" class="btn btn-primary" bindtap="save">保存员工</button></view>
   </view>
+</view>
+
 </view>

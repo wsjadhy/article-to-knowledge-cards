@@ -5,3 +5,14 @@
 .tab-label { font-size: 10.5px; line-height: 1.2; }
 .tab-pressed { transform: scale(.94); }
 @media (min-width: 960px) { .tabbar { display: none; } }
+
+/* 自定义 tabBar 主题（位于页面外，需独立配色） */
+.tabbar.theme-tab-minimal { background: rgba(255,255,255,.98); border-color: #E6E1D8; box-shadow: 0 14px 34px -18px rgba(0,0,0,.25); border-radius: 30px; }
+.theme-tab-minimal .tab-item { color: #817970; }
+.theme-tab-minimal .tab-item.active { color: #111111; background: #F2EEE7; }
+.tabbar.theme-tab-neon { background: rgba(14,22,17,.95); border-color: #263A2E; box-shadow: 0 14px 36px -16px rgba(0,0,0,.85); }
+.theme-tab-neon .tab-item { color: #71877B; }
+.theme-tab-neon .tab-item.active { color: #56EDB9; background: #172F24; }
+.tabbar.theme-tab-amber { background: rgba(44,23,12,.60); border-color: rgba(255,216,170,.24); box-shadow: 0 16px 38px -18px rgba(0,0,0,.7); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+.theme-tab-amber .tab-item { color: rgba(255,225,192,.62); }
+.theme-tab-amber .tab-item.active { color: #FFF1DD; background: rgba(255,180,95,.20); }

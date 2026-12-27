@@ -1,1 +1,1 @@
-Page(require('./settings.config.js'));
+Page(require('../../utils/themed-page')(require('./settings.config.js')));

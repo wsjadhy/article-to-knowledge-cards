@@ -2,7 +2,7 @@ const store = require('../../utils/store');
 const core = require('../../utils/core');
 const ui = require('../../utils/ui');
 
-Page({
+Page(require('../../utils/themed-page')({
   data: { templates: [] },
   onShow() {
     const state = store.getState();
@@ -14,4 +14,4 @@ Page({
     store.flushSave(); wx.redirectTo({ url: `/pages/report-edit/report-edit?id=${r.id}` });
   },
   goTemplates() { wx.navigateTo({ url: '/pages/templates/templates' }); },
-});
+}));

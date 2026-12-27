@@ -1,3 +1,4 @@
+<view class="theme-root theme-{{theme}}">
 <view class="page report-page">
   <view class="report-topbar">
     <button hover-class="press-down" class="btn btn-ghost btn-sm" bindtap="goBack">← 返回</button>
@@ -157,4 +158,6 @@
       </view>
     </view>
   </block>
+</view>
+
 </view>

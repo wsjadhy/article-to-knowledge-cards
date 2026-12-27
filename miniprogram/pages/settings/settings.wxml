@@ -1,7 +1,25 @@
+<view class="theme-root theme-{{theme}}">
   <view class="page settings-page">
     <view class="page-head"><view><view class="page-kicker">DATA · SETTINGS</view><view class="page-title">数据与设置</view><view class="page-sub">团队信息、选项、备份与恢复，全部放在这里。数据仅保存在本机，小程序之间不自动同步。</view></view></view>
     <view class="settings-grid">
       <view class="settings-col">
+        <view class="card settings-card appearance-card">
+          <view class="card-title">外观风格</view>
+          <view class="card-sub">只改变颜色、圆角、字体与质感，不影响任何数据与操作。当前默认：{{appearanceCurrent}}（下次打开仍沿用）</view>
+          <view class="theme-grid">
+            <view wx:for="{{themes}}" wx:key="key" class="theme-option {{appearanceStyle === item.key ? 'active' : ''}}" data-key="{{item.key}}" bindtap="selectAppearance" hover-class="press-down">
+              <view class="theme-preview theme-preview-{{item.key}}">
+                <view class="tp-top"><view class="tp-dot"></view><view class="tp-pill"></view></view>
+                <view class="tp-line tp-line-strong"></view><view class="tp-line"></view>
+                <view class="tp-panel"><view class="tp-panel-dot"></view><view class="tp-panel-lines"><view class="tp-line tp-line-light"></view><view class="tp-line tp-line-light short"></view></view></view>
+              </view>
+              <view class="theme-option-copy"><text class="theme-option-name">{{item.label}}</text><text class="theme-option-desc">{{item.desc}}</text></view>
+              <view class="theme-option-check">{{appearanceStyle === item.key ? '✓ 使用中' : '切换'}}</view>
+            </view>
+          </view>
+          <view class="theme-note">风格只影响外观，不会修改任何项目、客户、汇报、产品、考勤或照片数据；外观设置会随完整备份保存和恢复。</view>
+        </view>
+
         <view class="card settings-card">
           <view class="card-title">基本设置</view>
           <view class="card-sub">公司名称显示在左上角；团队名称用于现场照片水印；公告显示在产品资料库顶部。</view>
@@ -65,3 +83,5 @@
       </view>
     </view>
   </view>
+
+</view>

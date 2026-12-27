@@ -4,7 +4,7 @@ const ui = require('../../utils/ui');
 
 const INFO_FIELDS = [['projectName', '项目名称'], ['room', '房号 / 楼号'], ['model', '安装机型'], ['team', '安装班组'], ['recorder', '记录人'], ['date', '施工日期']];
 
-Page({
+Page(require('../../utils/themed-page')({
   data: {
     id: '', name: '', brandName: '', brandPinyin: '', reportTitle: '', headerNote: '', footerUrl: '', versionLabel: '',
     infoFields: [], steps: [], sigLabels: ['安装班组（签字）', '安装班组（签字）'], error: '',
@@ -52,4 +52,4 @@ Page({
     });
     store.flushSave(); ui.toast('模板已保存，之后新建的汇报会使用新内容'); setTimeout(() => wx.navigateBack(), 500);
   },
-});
+}));

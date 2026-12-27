@@ -5,7 +5,7 @@ const ui = require('../../utils/ui');
 function metaView(file) {
   return { ...file, sizeText: core.fmtFileSize(file.size), kindName: core.kindName(core.fileKind(file.type, file.name)), path: store.filePath(file.id) };
 }
-Page({
+Page(require('../../utils/themed-page')({
   data: {
     editingId: '', categories: [], categoryIndex: 0, form: { title: '', category: '', applicable: '', tagsText: '', body: '', pinned: false },
     existingAttachments: [], newAttachments: [], coverDraft: null, error: '',
@@ -59,4 +59,4 @@ Page({
     if (!item) state.knowledge.push(target);
     store.flushSave(); ui.toast(item ? '资料已更新' : '资料已上传'); setTimeout(() => wx.navigateBack(), 450);
   },
-});
+}));

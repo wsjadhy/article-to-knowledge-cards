@@ -1,3 +1,4 @@
+<view class="theme-root theme-{{theme}}">
 <view class="page narrow-page">
   <view class="page-head"><view><view class="page-kicker">CUSTOMER</view><view class="page-title">{{editingId ? '编辑客户' : '新建客户'}}</view><view class="page-sub">{{editingId ? '修改后会立即保存在本机。' : '把已经知道的先记下来，不清楚的可以留空。'}}</view></view></view>
   <view class="card card-pad">
@@ -21,4 +22,6 @@
       <button hover-class="press-down" class="btn btn-secondary" bindtap="cancel">取消</button><button hover-class="press-down" class="btn btn-primary" bindtap="save">保存客户</button>
     </view>
   </view>
+</view>
+
 </view>

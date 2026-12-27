@@ -4,7 +4,7 @@ const ui = require('../../utils/ui');
 const photos = require('../../utils/photos');
 const canvasUtil = require('../../utils/canvas');
 
-Page({
+Page(require('../../utils/themed-page')({
   data: {
     projectNames: ['未关联项目'], projectIndex: 0, projectId: '', address: '', team: '',
     shotPath: '', shotSize: 0, shotTakenAt: '', shotTakenText: '', hasShot: false, watermarkPreview: '',
@@ -70,4 +70,4 @@ Page({
       if (added > 0) { ui.toast(`已添加 ${added} 张照片`); setTimeout(() => wx.navigateBack(), 450); }
     } catch (err) { ui.hideLoading(); console.error(err); ui.toast('添加照片失败：' + ((err && err.message) || '未知错误')); }
   },
-});
+}));

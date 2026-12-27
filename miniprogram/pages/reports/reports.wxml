@@ -1,3 +1,4 @@
+<view class="theme-root theme-{{theme}}">
   <view class="pull-refresh {{refreshing ? 'refreshing' : ''}}" style="opacity:{{pullDistance > 0 || refreshing ? 1 : 0}};"><text class="pull-icon" style="transform: rotate({{pullRotate}}deg);">↻</text><text class="pull-label">{{refreshing ? '正在刷新…' : (pullRotate >= 180 ? '松开刷新' : '下拉刷新')}}</text></view>
   <view class="page reports-page {{pullSpring ? 'pull-spring' : ''}}" style="transform: translateY({{pullDistance}}px);" bindtouchstart="onPullStart" bindtouchmove="onPullMove" bindtouchend="onPullEnd" bindtouchcancel="onPullEnd">
     <view class="page-head">
@@ -33,3 +34,5 @@
     </view>
   </view>
   <report-zoom wx:if="{{zoomVisible}}" show="{{zoomShow}}" source="{{zoomSource}}" load-options="{{zoomLoadOptions}}" bind:closerequest="closeZoom" bind:closed="onZoomClosed"></report-zoom>
+
+</view>

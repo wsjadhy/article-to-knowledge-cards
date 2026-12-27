@@ -1,1 +1,1 @@
-Page(require('./report-edit.config.js'));
+Page(require('../../utils/themed-page')(require('./report-edit.config.js')));

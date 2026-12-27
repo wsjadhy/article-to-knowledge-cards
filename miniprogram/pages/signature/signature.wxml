@@ -1,3 +1,4 @@
+<view class="theme-root theme-{{theme}}">
 <view class="page sig-page">
   <view class="page-head"><view><view class="page-kicker">SIGNATURE</view><view class="page-title">{{isDesign ? '手写签名' : '手写签名'}}</view><view class="page-sub">在下面的白色区域按住拖动书写。手机上用手指，电脑端请按住鼠标拖动。</view></view></view>
   <view class="card card-pad">
@@ -5,4 +6,6 @@
     <view class="hint" style="margin-top:7px">笔迹只保存在本机，随施工汇报一起保存。</view>
     <view class="sig-actions"><button hover-class="press-down" class="btn btn-secondary" bindtap="clear">清除重写</button><text class="spacer"></text><button hover-class="press-down" class="btn btn-primary" bindtap="save" loading="{{saving}}" disabled="{{saving}}">保存签名</button></view>
   </view>
+</view>
+
 </view>

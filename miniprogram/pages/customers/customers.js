@@ -6,7 +6,7 @@ const stagger = require('../../utils/stagger');
 const motion = require('../../utils/motion');
 const tabbar = require('../../utils/tabbar');
 
-Page({
+Page(require('../../utils/themed-page')({
   data: { wide: false, search: '', dealIndex: 0, dealOptions: ['全部', '已成交', '未成交'], customers: [], total: 0, dealCount: 0, staggerOn: false, zoomVisible: false, zoomShow: false, zoomSource: null, zoomLoadOptions: {}, ...pull.data },
   ...pull.methods,
   onShow() { const tabBar = typeof this.getTabBar === 'function' ? this.getTabBar() : null; if (tabBar && tabBar.setSelected) tabBar.setSelected(3); store.flushSave(); this.setData({ wide: ui.isWide() }); this.refresh(); const shell = this.selectComponent('#shell'); if (shell) shell.refresh(); this.playStagger(); },
@@ -41,4 +41,4 @@ Page({
     if (!ok) return;
     state.customers = state.customers.filter((x) => x.id !== id); store.flushSave(); this.refresh(); ui.toast('客户已删除');
   },
-});
+}));

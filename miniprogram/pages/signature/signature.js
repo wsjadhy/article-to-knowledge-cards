@@ -3,7 +3,7 @@ const core = require('../../utils/core');
 const ui = require('../../utils/ui');
 const canvasUtil = require('../../utils/canvas');
 
-Page({
+Page(require('../../utils/themed-page')({
   data: { reportId: '', index: 0, elId: '', isDesign: false, hint: '', hasInk: false, saving: false },
   onLoad(options) {
     const elId = options.elId || '';
@@ -56,4 +56,4 @@ Page({
       r.updatedAt = core.nowISO(); store.flushSave(); ui.hideLoading(); this.setData({ saving: false }); ui.toast('签名已保存'); setTimeout(() => wx.navigateBack(), 400);
     } catch (err) { ui.hideLoading(); this.setData({ saving: false }); console.error(err); ui.toast('签名保存失败：' + ((err && err.message) || '未知错误')); }
   },
-});
+}));

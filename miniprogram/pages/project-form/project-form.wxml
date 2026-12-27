@@ -1,3 +1,4 @@
+<view class="theme-root theme-{{theme}}">
 <view class="page narrow-page">
   <view class="page-head">
     <view>
@@ -60,4 +61,6 @@
       <button hover-class="press-down" class="btn btn-primary" bindtap="save">保存项目</button>
     </view>
   </view>
+</view>
+
 </view>

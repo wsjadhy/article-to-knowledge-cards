@@ -2,7 +2,7 @@ const store = require('../../utils/store');
 const core = require('../../utils/core');
 const ui = require('../../utils/ui');
 
-Page({
+Page(require('../../utils/themed-page')({
   data: { templates: [] },
   onShow() { store.flushSave(); this.refresh(); },
   refresh() {
@@ -33,4 +33,4 @@ Page({
     wx.navigateTo({ url: `/pages/designer/designer?id=${t.id}` });
   },
   uploadTemplate() { wx.navigateTo({ url: '/pages/template-import/template-import' }); },
-});
+}));

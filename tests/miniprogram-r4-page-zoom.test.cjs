@@ -1,16 +1,22 @@
 /* R4：卡片→页面缩放转场：项目/客户/汇报卡片在原页内展开为整屏，返回反向缩回卡片；共用 morph 缩放补偿 */
 'use strict';
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const assert = require('assert');
 const ROOT = path.resolve(__dirname, '..'); const MP = path.join(ROOT, 'miniprogram');
 const read = (p) => fs.readFileSync(path.join(MP, p), 'utf8');
+// page-component/theme 依赖 store；为纯 Node 测试提供临时文件系统。
+const themeTmp = fs.mkdtempSync(path.join(os.tmpdir(), 'gongzuotai-r4-theme-'));
+function toBuffer(data, encoding) { if (typeof data === 'string') { if (encoding === 'base64') return Buffer.from(data, 'base64'); return Buffer.from(data, 'utf8'); } if (data instanceof ArrayBuffer) return Buffer.from(new Uint8Array(data)); if (ArrayBuffer.isView(data)) return Buffer.from(data.buffer, data.byteOffset, data.byteLength); return Buffer.from(String(data), 'utf8'); }
+const fm = { accessSync(p) { fs.accessSync(p); }, mkdirSync(p, recursive) { fs.mkdirSync(p, { recursive: recursive !== false }); }, readFileSync(p, enc) { const b = fs.readFileSync(p); if (enc === 'utf8' || enc === 'utf-8') return b.toString('utf8'); if (enc === 'base64') return b.toString('base64'); return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength); }, writeFileSync(p, data, enc) { fs.writeFileSync(p, toBuffer(data, enc)); }, unlinkSync(p) { fs.unlinkSync(p); }, readdirSync(p) { return fs.readdirSync(p); }, statSync(p) { const s = fs.statSync(p); return { size: s.size, isFile: () => s.isFile(), isDirectory: () => s.isDirectory() }; } };
+global.wx = { env: { USER_DATA_PATH: themeTmp }, getFileSystemManager: () => fm };
 const wrap = require(path.join(MP, 'utils/page-component.js'));
 
 // 1) 页面逻辑拆为可复用 config；Page 包装仍保持原页面行为
 for (const name of ['project-form', 'customer-form', 'report-edit']) {
   assert.ok(fs.existsSync(path.join(MP, `pages/${name}/${name}.config.js`)), name + ' 缺少可复用 config');
-  assert.ok(read(`pages/${name}/${name}.js`).includes(`Page(require('./${name}.config.js'))`), name + ' 页面应仍通过 Page 注册同一配置');
+  const pj = read(`pages/${name}/${name}.js`); assert.ok(pj.includes("Page(require('../../utils/themed-page')(") && pj.includes(`require('./${name}.config.js')`), name + ' 页面应仍通过 Page 注册同一配置（带主题包装）');
 }
 for (const name of ['project', 'customer', 'report']) {
   for (const f of ['index.js', 'index.json', 'index.wxml', 'index.wxss']) assert.ok(fs.existsSync(path.join(MP, `components/${name}-zoom`, f)), `缺少 ${name}-zoom/${f}`);
@@ -20,7 +26,7 @@ for (const name of ['project', 'customer', 'report']) {
 // 我的四张工具卡片：同样以卡片矩形为起点原地展开（不向右侧滑入）
 for (const name of ['settings', 'reports', 'today', 'attendance']) {
   for (const f of ['index.js', 'index.json', 'index.wxml', 'index.wxss']) assert.ok(fs.existsSync(path.join(MP, `components/${name}-zoom`, f)), `缺少 ${name}-zoom/${f}`);
-  assert.ok(read(`components/${name}-zoom/index.wxml`).includes(`<include src="../../pages/${name}/${name}.wxml"`) && read(`pages/${name}/${name}.js`).includes(`Page(require('./${name}.config.js'))`), `${name}-zoom 需要复用页面 config/WXML`);
+  assert.ok(read(`components/${name}-zoom/index.wxml`).includes(`<include src="../../pages/${name}/${name}.wxml"`) && read(`pages/${name}/${name}.js`).includes(`require('./${name}.config.js')`), `${name}-zoom 需要复用页面 config/WXML`);
 }
 const myW = read('pages/my/my.wxml'); const myJ = read('pages/my/my.js'); const myJson = JSON.parse(read('pages/my/my.json'));
 for (const name of ['settings', 'reports', 'today', 'attendance']) {

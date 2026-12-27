@@ -1,3 +1,4 @@
+<view class="theme-root theme-{{theme}}">
 <view class="page tpl-form-page">
   <view class="page-head"><view><view class="page-kicker">TEMPLATE</view><view class="page-title">编辑固定施工日志模板</view><view class="page-sub">修改后只影响之后新建的汇报，已有汇报保留旧模板快照。</view></view></view>
   <view class="card card-pad">
@@ -31,4 +32,6 @@
     <text wx:if="{{error}}" class="form-error">{{error}}</text>
     <view class="form-actions"><text class="spacer"></text><button hover-class="press-down" class="btn btn-secondary" bindtap="cancel">取消</button><button hover-class="press-down" class="btn btn-primary" bindtap="save">保存模板</button></view>
   </view>
+</view>
+
 </view>

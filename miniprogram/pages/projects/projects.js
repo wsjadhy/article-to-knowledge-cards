@@ -6,7 +6,7 @@ const stagger = require('../../utils/stagger');
 const motion = require('../../utils/motion');
 const tabbar = require('../../utils/tabbar');
 
-Page({
+Page(require('../../utils/themed-page')({
   data: {
     wide: false, search: '', statusIndex: 0, prodIndex: 0, statusOptions: ['全部状态'], prodOptions: ['全部排产状态'],
     projects: [], total: 0, filteredCount: 0, status: '', production: '', staggerOn: false, zoomVisible: false, zoomShow: false, zoomSource: null, zoomLoadOptions: {}, ...pull.data,
@@ -79,4 +79,4 @@ Page({
     state.photos.forEach((ph) => { if (ph.projectId === id) ph.projectId = null; });
     store.flushSave(); this.refresh(); ui.toast('项目已删除');
   },
-});
+}));

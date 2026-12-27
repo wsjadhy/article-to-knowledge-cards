@@ -3,7 +3,7 @@ const core = require('../../utils/core');
 const ui = require('../../utils/ui');
 const photos = require('../../utils/photos');
 
-Page({
+Page(require('../../utils/themed-page')({
   data: { id: '', path: '', projectName: '', sourceLabel: '', when: '', team: '', address: '', stepName: '', fileName: '', date: '' },
   onLoad(options) { this.setData({ id: options.id || '' }); },
   onShow() { this.refresh(); },
@@ -23,4 +23,4 @@ Page({
     const ok = await ui.confirm('确认删除这张现场照片吗？\n\n删除后，它也会从今日施工、项目现场照片和所属施工汇报的工序照片中移除。', { title: '删除照片', confirmText: '删除照片', danger: true }); if (!ok) return;
     await photos.deletePhotoRecord(this.data.id); ui.toast('照片已删除'); setTimeout(() => wx.navigateBack(), 400);
   },
-});
+}));

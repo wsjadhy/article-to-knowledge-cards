@@ -3,6 +3,7 @@ const core = require('../../utils/core');
 const ui = require('../../utils/ui');
 const backup = require('../../utils/backup');
 const sample = require('../../utils/sample');
+const theme = require('../../utils/theme');
 
 module.exports = {
   data: {
@@ -10,6 +11,7 @@ module.exports = {
     options: { productTypes: '', customerSources: '', productionStatuses: '', projectStatuses: '', knowledgeCategories: '' },
     basicError: '', optionsError: '', templateServiceUrl: '',
     storage: {}, counts: {}, lastBackupText: '从未导出', wideTip: '',
+    themes: theme.THEMES, appearanceStyle: 'warm', appearanceCurrent: '暖纸',
   },
   onShow() { store.flushSave(); this.refresh(); const shell = this.selectComponent('#shell'); if (shell) shell.refresh(); },
   onResize() { this.updateWideTip(); },
@@ -23,10 +25,18 @@ module.exports = {
       storage: { usedText: core.fmtFileSize(info.used), limitText: core.fmtFileSize(info.limit), fileText: core.fmtFileSize(info.fileBytes), stateText: core.fmtFileSize(info.stateBytes), percent: info.percent },
       counts: { ...counts, filesSizeText: core.fmtFileSize(counts.filesSize) },
       lastBackupText: state.meta.lastBackupAt ? core.fmtDateTimeCN(state.meta.lastBackupAt) : '从未导出',
+      appearanceStyle: theme.currentKey(), appearanceCurrent: theme.meta(theme.currentKey()).label,
     });
     this.updateWideTip();
   },
   onBasicInput(e) { this.setData({ [`basic.${e.currentTarget.dataset.field}`]: e.detail.value }); },
+  selectAppearance(e) {
+    const key = e.currentTarget.dataset.key; if (!key || !theme.KEYS.includes(key)) return;
+    if (key === theme.currentKey()) return;
+    const k = theme.setTheme(key); const m = theme.meta(k);
+    this.setData({ appearanceStyle: k, appearanceCurrent: m.label });
+    ui.toast(`已切换为「${m.label}」`);
+  },
   onTimeChange(e) { this.setData({ [`basic.${e.currentTarget.dataset.field}`]: e.detail.value }); },
   onOptionInput(e) { this.setData({ [`options.${e.currentTarget.dataset.field}`]: e.detail.value }); },
   onServiceInput(e) { this.setData({ templateServiceUrl: e.detail.value }); },

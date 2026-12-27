@@ -1,3 +1,4 @@
+<view class="theme-root theme-{{theme}}">
 <view class="page import-page">
   <view class="page-head"><view><view class="page-kicker">IMPORT TEMPLATE</view><view class="page-title">上传 Word / PDF 当模板</view><view class="page-sub">读取文件并尽量保持原版式作为底图，然后拖入填写项、照片位、签名位。</view></view></view>
 
@@ -16,4 +17,6 @@
   </view>
 
   <view class="card card-pad" style="margin-top:13px"><view class="card-title">部署提示</view><view class="muted small side-tip">工程根目录的 tools/template-service 提供了配套转换服务：Node.js 启动，使用本机 Edge/Chromium 渲染 PDF 与 Word 页面。部署后把 HTTPS 地址填入「数据与设置 → 模板导入服务」，并在微信公众平台把该域名加入 uploadFile 合法域名。详细步骤见根目录《小程序迁移说明.md》。</view></view>
+</view>
+
 </view>

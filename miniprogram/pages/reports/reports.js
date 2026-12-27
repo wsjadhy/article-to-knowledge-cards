@@ -1,1 +1,1 @@
-Page(require('./reports.config.js'));
+Page(require('../../utils/themed-page')(require('./reports.config.js')));

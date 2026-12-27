@@ -14,7 +14,7 @@ const BLOCK_NAMES = { hero: '主视觉', highlights: '三文化标签', feature:
 const PANEL_TITLES = { brand: '编辑品牌区', hero: '编辑主视觉', highlights: '编辑三文化标签', feature: '编辑主推文化卡', smallCards: '编辑双列小卡' };
 function linkIndex(link) { const i = LINK_VALUES.indexOf(link); return i < 0 ? 0 : i; }
 
-Page({
+Page(require('../../utils/themed-page')({
   data: {
     editing: false, brandName: '', brandMark: '工', logoPath: '', blocks: [], staggerOn: false, dragType: '',
     panelOpen: false, panelSource: null, activePanel: '', panelTitle: '', panelBlock: null, panelHighlights: [], panelCards: [],
@@ -151,4 +151,4 @@ Page({
     const state = store.getState(); state.homeConfig = core.createDefaultHomeConfig(state.settings); store.flushSave(); this.refresh(); ui.toast('已恢复默认首页内容');
   },
   noop() {},
-});
+}));

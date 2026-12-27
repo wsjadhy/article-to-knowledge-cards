@@ -1,3 +1,4 @@
+<view class="theme-root theme-{{theme}}">
   <view class="page">
     <view class="page-head">
       <view><view class="page-kicker">ATTENDANCE</view><view class="page-title">考勤打卡</view><view class="page-sub">一页录入所有员工的上下班，月底自动汇总。标准时间：{{workStart}} – {{workEnd}}（可在数据与设置修改）。</view></view>
@@ -97,3 +98,5 @@
       <view wx:else class="empty"><text class="empty-mark">◉</text><text class="empty-title">还没有员工</text><text class="empty-desc">添加公司员工名单后，就能在每日打卡里一页记录所有人的上下班。</text><button hover-class="press-down" class="btn btn-primary btn-sm" bindtap="newEmployee">＋ 添加第一个员工</button></view>
     </view>
   </view>
+
+</view>

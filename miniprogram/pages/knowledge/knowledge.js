@@ -6,7 +6,7 @@ const pull = require('../../utils/pull-refresh');
 const stagger = require('../../utils/stagger');
 const tabbar = require('../../utils/tabbar');
 
-Page({
+Page(require('../../utils/themed-page')({
   data: {
     search: '', categories: ['全部'], activeCategory: '全部', favOnly: false, managing: false, staggerOn: false,
     cards: [], count: 0, total: 0, announcement: '', announcementEditing: false, announcementDraft: '',
@@ -117,4 +117,4 @@ Page({
     this.setData({ announcementEditing: false }); this.refresh(); ui.toast('公告已更新');
   },
   noop() {},
-});
+}));

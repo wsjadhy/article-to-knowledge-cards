@@ -2,7 +2,7 @@ const store = require('../../utils/store');
 const core = require('../../utils/core');
 const ui = require('../../utils/ui');
 
-Page({
+Page(require('../../utils/themed-page')({
   data: { projectId: '', projectName: '', photos: [] },
   onLoad(options) { this.setData({ projectId: options.id || '' }); },
   onShow() { this.refresh(); },
@@ -15,4 +15,4 @@ Page({
   },
   preview(e) { const i = Number(e.currentTarget.dataset.index) || 0; ui.previewImages(this.data.photos.map((p) => p.path), this.data.photos[i] && this.data.photos[i].path); },
   goCamera() { wx.navigateTo({ url: `/pages/camera/camera?projectId=${this.data.projectId}` }); },
-});
+}));

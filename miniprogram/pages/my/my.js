@@ -21,7 +21,7 @@ function summaryOf(state, moduleKey) {
   return '';
 }
 
-Page({
+Page(require('../../utils/themed-page')({
   data: {
     editing: false, profileName: '管理员', profileInitial: '管', avatarPath: '', companyLine: '', staggerOn: false, dragKey: '',
     cards: [], hiddenCards: [], panelOpen: false, panelSource: null, panelMode: '', panelTitle: '', profileDraftName: '', profileDraftAvatar: '',
@@ -126,4 +126,4 @@ Page({
     store.getState().myCards = core.createDefaultMyCards(); store.flushSave(); this.refresh(); ui.toast('已恢复默认卡片');
   },
   noop() {},
-});
+}));

@@ -1,3 +1,4 @@
+<view class="theme-root theme-{{theme}}">
 <app-shell id="shell" active="home">
   <view class="home-page">
     <view class="home-topbar">
@@ -106,3 +107,5 @@
     </view>
   </fluid-panel>
 </app-shell>
+
+</view>

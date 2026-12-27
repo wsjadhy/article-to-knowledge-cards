@@ -1,3 +1,4 @@
+<view class="theme-root theme-{{theme}}">
 <app-shell id="shell" active="knowledge">
   <view class="pull-refresh {{refreshing ? 'refreshing' : ''}}" style="opacity:{{pullDistance > 0 || refreshing ? 1 : 0}};">
     <text class="pull-icon" style="transform: rotate({{pullRotate}}deg);">↻</text>
@@ -72,3 +73,5 @@
     </view>
   </view>
 </app-shell>
+
+</view>
