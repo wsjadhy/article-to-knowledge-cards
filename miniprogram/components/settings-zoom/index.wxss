@@ -1,0 +1,18 @@
+.settings-page { max-width: 1320px; }
+.settings-grid { display: flex; flex-direction: column; gap: 15px; }
+.settings-col { display: flex; flex-direction: column; gap: 15px; min-width: 0; }
+.settings-card { padding: 16px; }
+.option-area { min-height: 124px; }
+.form-actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; margin-top: 12px; padding-top: 11px; border-top: 1px solid var(--line); }
+.storage-line { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; font-size: 12px; color: var(--muted); padding: 6px 0; line-height: 1.65; }
+.storage-meter { height: 8px; border-radius: 99px; background: var(--surface-3); overflow: hidden; margin: 3px 0 8px; }
+.storage-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #D0A36F, var(--primary)); min-width: 3px; }
+.data-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 11px; }
+.tips-list { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; color: var(--ink-2); font-size: 12px; line-height: 1.75; }
+@media (min-width: 1040px) {
+  .settings-grid { flex-direction: row; align-items: flex-start; gap: 18px; }
+  .settings-col { flex: 1; gap: 18px; }
+  .settings-card { padding: 20px; }
+}
+
+.zoom-page-content { min-height: 100%; }

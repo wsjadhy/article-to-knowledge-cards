@@ -2,6 +2,10 @@
   "navigationBarTitleText": "我的",
   "usingComponents": {
     "app-shell": "/components/app-shell/app-shell",
-    "fluid-panel": "/components/fluid-panel/fluid-panel"
+    "fluid-panel": "/components/fluid-panel/fluid-panel",
+    "settings-zoom": "/components/settings-zoom/index",
+    "reports-zoom": "/components/reports-zoom/index",
+    "today-zoom": "/components/today-zoom/index",
+    "attendance-zoom": "/components/attendance-zoom/index"
   }
 }

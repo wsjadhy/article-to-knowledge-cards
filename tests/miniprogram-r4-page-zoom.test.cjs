@@ -17,6 +17,18 @@ for (const name of ['project', 'customer', 'report']) {
   const w = read(`components/${name}-zoom/index.wxml`); assert.ok(w.includes('<page-surface') && w.includes('<include src=') && w.includes('bind:closerequest="onSurfaceCloseRequested"') && w.includes('bind:closed="onSurfaceClosed"'), name + '-zoom 必须用 page-surface 包裹原页面模板');
   assert.ok(read(`components/${name}-zoom/index.js`).includes('wrapPageAsComponent') && read(`components/${name}-zoom/index.json`).includes('page-surface'));
 }
+// 我的四张工具卡片：同样以卡片矩形为起点原地展开（不向右侧滑入）
+for (const name of ['settings', 'reports', 'today', 'attendance']) {
+  for (const f of ['index.js', 'index.json', 'index.wxml', 'index.wxss']) assert.ok(fs.existsSync(path.join(MP, `components/${name}-zoom`, f)), `缺少 ${name}-zoom/${f}`);
+  assert.ok(read(`components/${name}-zoom/index.wxml`).includes(`<include src="../../pages/${name}/${name}.wxml"`) && read(`pages/${name}/${name}.js`).includes(`Page(require('./${name}.config.js'))`), `${name}-zoom 需要复用页面 config/WXML`);
+}
+const myW = read('pages/my/my.wxml'); const myJ = read('pages/my/my.js'); const myJson = JSON.parse(read('pages/my/my.json'));
+for (const name of ['settings', 'reports', 'today', 'attendance']) {
+  assert.ok(myW.includes(`<${name}-zoom wx:if="{{zoomVisible && zoomKind === '${name}'}}" show="{{zoomShow}}" source="{{zoomSource}}" load-options="{{zoomLoadOptions}}" bind:closerequest="closeZoom" bind:closed="onZoomClosed"`), '我的页面缺少 ' + name + ' 缩放 overlay');
+  assert.ok(myJson.usingComponents[`${name}-zoom`], '我的页面未注册 ' + name + '-zoom');
+}
+assert.ok(myJ.includes("motion.queryRect(this, '#myCard-' + key)") && myJ.includes('zoomKind: key') && myJ.includes('tabbar.setHidden(this, true)') && myJ.includes('tabbar.setHidden(this, false)'), '我的工具卡片需量测卡片矩形、隐藏 tabBar 并反向收回');
+assert.ok(!/openModule\(e\)[\s\S]{0,400}wx\.navigateTo/.test(myJ), '我的工具卡片点击不应再直接 navigateTo 滑入');
 // 2) 三个主列表的卡片 id、overlay 宿主、量测来源矩形与关闭事件
 const checks = [
   ['projects', 'projCard-', 'project-zoom', 'zoomLoadOptions: { id }', 'editProject'],
@@ -24,7 +36,7 @@ const checks = [
   ['reports', 'reportRow-', 'report-zoom', 'zoomLoadOptions: { id }', 'openReport'],
 ];
 for (const [page, idPrefix, tag, load, method] of checks) {
-  const w = read(`pages/${page}/${page}.wxml`); const j = read(`pages/${page}/${page}.js`); const jj = JSON.parse(read(`pages/${page}/${page}.json`));
+  const w = read(`pages/${page}/${page}.wxml`); const cfgPath = `pages/${page}/${page}.config.js`; const j = read(`pages/${page}/${page}.js`) + (fs.existsSync(path.join(MP, cfgPath)) ? '\n' + read(cfgPath) : ''); const jj = JSON.parse(read(`pages/${page}/${page}.json`));
   assert.ok(w.includes(`id="${idPrefix}{{item.id}}"`), page + ' 卡片缺少可量测 id');
   assert.ok(w.includes(`<${tag} wx:if="{{zoomVisible}}" show="{{zoomShow}}" source="{{zoomSource}}" load-options="{{zoomLoadOptions}}" bind:closerequest="closeZoom" bind:closed="onZoomClosed"`), page + ' 缺少按需挂载的全屏缩放 overlay');
   assert.ok(jj.usingComponents[tag], page + ' 未注册 ' + tag);
@@ -33,7 +45,7 @@ for (const [page, idPrefix, tag, load, method] of checks) {
   assert.ok(j.includes('zoomVisible: true') && j.includes('zoomVisible: false'), page + ' overlay 应按需挂载并在关闭完成后卸载');
   assert.ok(!new RegExp(method + '\\(e\\)\\s*\\{\\s*wx\\.navigateTo').test(j), page + ' 卡片点击不应再直接 navigateTo 滑入');
 }
-for (const page of ['projects', 'customers', 'reports']) assert.ok(read(`pages/${page}/${page}.js`).includes('wx.setNavigationBarTitle({ title:'), page + ' 关闭 overlay 后应恢复列表页标题');
+for (const page of ['projects', 'customers', 'reports']) { const cfgPath = `pages/${page}/${page}.config.js`; const j = read(`pages/${page}/${page}.js`) + (fs.existsSync(path.join(MP, cfgPath)) ? '\n' + read(cfgPath) : ''); assert.ok(j.includes('wx.setNavigationBarTitle({ title:'), page + ' 关闭 overlay 后应恢复列表页标题'); }
 // 3) page-surface 用统一 morph 参数；打开/关闭都使用带椭圆补偿的起点
 const psJs = read('components/page-surface/page-surface.js'); const psWxss = read('components/page-surface/page-surface.wxss');
 assert.ok(psJs.includes('motion.morphMetrics(s, { left: 0, top: 0, width: info.windowWidth, height: info.windowHeight, radius: 0 })'), '全屏路径必须按卡片矩形+窗口尺寸计算缩放');
@@ -51,7 +63,8 @@ assert.ok(kCss.includes('.sd-ghost') && kCss.includes('will-change: transform, b
 const tabJs = read('custom-tab-bar/index.js'); const tabW = read('custom-tab-bar/index.wxml');
 assert.ok(tabJs.includes('hidden: false') && tabJs.includes('setHidden(hidden)') && tabW.includes('wx:if="{{!hidden}}"'), 'custom-tab-bar 必须支持面板期间隐藏');
 for (const page of ['home', 'my', 'knowledge', 'projects', 'customers', 'reports']) {
-  const j = read(`pages/${page}/${page}.js`);
+  const cfgPath = `pages/${page}/${page}.config.js`;
+  const j = read(`pages/${page}/${page}.js`) + (fs.existsSync(path.join(MP, cfgPath)) ? '\n' + read(cfgPath) : '');
   assert.ok(j.includes('utils/tabbar') && j.includes('tabbar.setHidden(this, true)') && j.includes('tabbar.setHidden(this, false)'), page + ' 在模态/全屏转场期间应隐藏并在结束后恢复 tabBar');
 }
 for (const name of ['project-form', 'customer-form']) {

@@ -26,6 +26,7 @@ Page({
     editing: false, profileName: '管理员', profileInitial: '管', avatarPath: '', companyLine: '', staggerOn: false, dragKey: '',
     cards: [], hiddenCards: [], panelOpen: false, panelSource: null, panelMode: '', panelTitle: '', profileDraftName: '', profileDraftAvatar: '',
     editCard: null, iconLabels: ICON_LABELS, colorOptions: core.MY_COLOR_OPTIONS, iconOptions: core.MY_ICON_OPTIONS,
+    zoomVisible: false, zoomShow: false, zoomKind: '', zoomSource: null, zoomLoadOptions: {},
   },
   onShow() {
     const tabBar = typeof this.getTabBar === 'function' ? this.getTabBar() : null; if (tabBar && tabBar.setSelected) tabBar.setSelected(4);
@@ -55,11 +56,16 @@ Page({
     try { store.flushSave(); } catch (e) {}
     this.setData({ editing: false, dragKey: '' }); this.refresh();
   },
-  openModule(e) {
+  async openModule(e) {
     const key = e.currentTarget.dataset.key;
     if (this.data.editing) { this.openCardEditor(key); return; }
-    const url = MODULE_ROUTES[key]; if (url) wx.navigateTo({ url });
+    if (!MODULE_ROUTES[key]) return;
+    let rect = null; try { rect = await motion.queryRect(this, '#myCard-' + key); } catch (err) { rect = null; }
+    const info = ui.windowInfo(); const source = rect ? { left: rect.left, top: rect.top, width: rect.width, height: rect.height, radius: 22 } : { left: info.windowWidth / 2 - 80, top: info.windowHeight / 2 - 60, width: 160, height: 120, radius: 22 };
+    tabbar.setHidden(this, true); this.setData({ zoomVisible: true, zoomKind: key, zoomSource: source, zoomLoadOptions: {}, zoomShow: true });
   },
+  closeZoom() { this.setData({ zoomShow: false }); },
+  onZoomClosed() { tabbar.setHidden(this, false); this.setData({ zoomVisible: false, zoomShow: false, zoomKind: '', zoomSource: null, zoomLoadOptions: {} }); try { wx.setNavigationBarTitle({ title: '我的' }); } catch (e) {} this.refresh(); },
   async openProfileEditor() {
     if (this.data.panelOpen || this._opening) return; this._opening = true;
     const rect = await motion.queryRect(this, '#myProfile'); this._opening = false;

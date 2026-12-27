@@ -48,3 +48,7 @@
     </view>
   </fluid-panel>
 </app-shell>
+<settings-zoom wx:if="{{zoomVisible && zoomKind === 'settings'}}" show="{{zoomShow}}" source="{{zoomSource}}" load-options="{{zoomLoadOptions}}" bind:closerequest="closeZoom" bind:closed="onZoomClosed"></settings-zoom>
+<reports-zoom wx:if="{{zoomVisible && zoomKind === 'reports'}}" show="{{zoomShow}}" source="{{zoomSource}}" load-options="{{zoomLoadOptions}}" bind:closerequest="closeZoom" bind:closed="onZoomClosed"></reports-zoom>
+<today-zoom wx:if="{{zoomVisible && zoomKind === 'today'}}" show="{{zoomShow}}" source="{{zoomSource}}" load-options="{{zoomLoadOptions}}" bind:closerequest="closeZoom" bind:closed="onZoomClosed"></today-zoom>
+<attendance-zoom wx:if="{{zoomVisible && zoomKind === 'attendance'}}" show="{{zoomShow}}" source="{{zoomSource}}" load-options="{{zoomLoadOptions}}" bind:closerequest="closeZoom" bind:closed="onZoomClosed"></attendance-zoom>

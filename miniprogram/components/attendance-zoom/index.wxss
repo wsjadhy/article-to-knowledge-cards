@@ -1,0 +1,32 @@
+.att-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 13px; }
+.att-datebar { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-bottom: 12px; }
+.date-picker { width: 146px; min-height: 36px; padding: 5px 10px; font-size: 12.5px; }
+.att-stats { margin-top: 2px; }
+.table-scroll { width: 100%; }
+.att-table { min-width: 930px; }
+.monthly-table { min-width: 760px; }
+.att-who { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.att-name { font-size: 13px; font-weight: 600; }
+.att-role { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.att-inline { display: flex; align-items: center; gap: 5px; }
+.time-mini { width: 96px; min-height: 32px; padding: 4px 7px; font-size: 11.5px; }
+.att-hint { margin-top: 13px; }
+.att-cards { display: flex; flex-direction: column; gap: 10px; }
+.att-card { border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: var(--surface); }
+.att-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.att-card-grid { display: flex; flex-wrap: wrap; gap: 9px 10px; }
+.att-field { width: calc(50% - 5px); min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.mini-k { font-size: 10.5px; color: var(--muted); }
+.att-card-actions { display: flex; gap: 7px; margin-top: 11px; }
+.att-card-actions .btn { flex: 1; }
+.mcol-name { width: 150px; } .mcol-num { width: 102px; justify-content: center; text-align: center; }
+.month-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.month-cell { width: calc(33.333% - 6px); background: var(--surface-2); border-radius: 9px; padding: 8px 4px; text-align: center; display: flex; flex-direction: column; gap: 2px; }
+.month-cell .n { font-family: "Bahnschrift", "Segoe UI", sans-serif; font-size: 19px; font-weight: 600; }
+.month-cell .l { font-size: 10.5px; color: var(--muted); }
+.emp-row { display: flex; align-items: center; gap: 8px; padding: 11px 0; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.emp-row:last-child { border-bottom: 0; }
+.emp-name { font-size: 13px; font-weight: 600; }
+@media (max-width: 759px) { .att-field { width: 100%; } }
+
+.zoom-page-content { min-height: 100%; }

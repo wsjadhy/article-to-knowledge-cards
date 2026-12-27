@@ -11,7 +11,7 @@ for (const sub of ['reports', 'attendance', 'today', 'settings']) {
   assert.ok(/<view class="page[^>]*>/.test(wxml) || wxml.includes('class="page'), sub + ' 缺少暖色页面根容器');
   assert.ok(wxml.includes('<button') && wxml.includes('hover-class="press-down"'), sub + ' 主要按钮缺少按压反馈');
 }
-const reportsJs = fs.readFileSync(path.join(MP, 'pages/reports/reports.js'), 'utf8'); const reportsW = fs.readFileSync(path.join(MP, 'pages/reports/reports.wxml'), 'utf8');
+const reportsJs = fs.readFileSync(path.join(MP, 'pages/reports/reports.js'), 'utf8') + '\n' + fs.readFileSync(path.join(MP, 'pages/reports/reports.config.js'), 'utf8'); const reportsW = fs.readFileSync(path.join(MP, 'pages/reports/reports.wxml'), 'utf8');
 assert.ok(reportsW.includes('pull-refresh') && reportsW.includes('stagger-item') && reportsJs.includes('...pull.methods') && reportsJs.includes('stagger.playStagger(this)'));
 assert.ok(reportsJs.includes('reportExport') && reportsW.includes('导出 PDF') && reportsW.includes('模板库') && reportsW.includes('新建施工汇报'));
 for (const f of ['pages/reports/reports.js', 'pages/reports/reports.wxml', 'pages/report-edit/report-edit.js', 'pages/report-edit/report-edit.wxml', 'pages/template-picker/template-picker.wxml', 'pages/templates/templates.wxml', 'pages/template-daily-form/template-daily-form.wxml', 'pages/template-import/template-import.wxml', 'pages/designer/designer.wxml', 'pages/attendance/attendance.wxml', 'pages/employee-form/employee-form.wxml', 'pages/today/today.wxml', 'pages/photo-detail/photo-detail.wxml', 'pages/camera/camera.wxml', 'pages/signature/signature.wxml', 'pages/settings/settings.wxml']) assert.ok(fs.existsSync(path.join(MP, f)), '业务子页缺失：' + f);

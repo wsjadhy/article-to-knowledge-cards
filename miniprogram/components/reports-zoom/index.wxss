@@ -1,0 +1,19 @@
+.report-list { display: flex; flex-direction: column; }
+.report-row { display: flex; align-items: flex-start; gap: 11px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+.report-row:last-child { border-bottom: 0; }
+.rep-date { width: 54px; flex-shrink: 0; padding-top: 2px; text-align: center; }
+.rep-day { display: block; font-family: "Bahnschrift", "Segoe UI", sans-serif; font-size: 27px; font-weight: 600; line-height: 1.15; color: var(--primary); }
+.rep-md { display: block; margin-top: 2px; font-size: 10.5px; color: var(--muted); white-space: nowrap; }
+.rep-main { flex: 1; min-width: 0; }
+.rep-title-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.rep-title { font-size: 14px; line-height: 1.5; word-break: break-word; }
+.rep-actions { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.danger { color: var(--danger); }
+@media (min-width: 760px) {
+  .report-row { padding: 15px 2px; gap: 15px; }
+  .rep-date { width: 66px; }
+  .rep-actions { margin-top: 6px; justify-content: flex-end; }
+  .rep-main { position: relative; }
+}
+
+.zoom-page-content { min-height: 100%; }

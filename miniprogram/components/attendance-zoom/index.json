@@ -1,0 +1,6 @@
+{
+  "component": true,
+  "usingComponents": {
+    "page-surface": "/components/page-surface/page-surface"
+  }
+}
