@@ -34,4 +34,15 @@ function queryRect(page, selector) {
     wx.createSelectorQuery().in(page).select(selector).boundingClientRect((rect) => resolve(rect || null)).exec();
   });
 }
-module.exports = { clamp, rubberBand, pullMetrics, staggerDelay, chooseAnchor, velocityFromSamples, queryRect };
+/** 由来源矩形和目标面板矩形计算流体面板起点：位移、缩放、以及反缩放补偿的椭圆圆角。 */
+function morphMetrics(source, target) {
+  const s = source || {}; const t = target || {};
+  const sw = Math.max(1, Number(s.width) || 1); const sh = Math.max(1, Number(s.height) || 1);
+  const tw = Math.max(1, Number(t.width) || 1); const th = Math.max(1, Number(t.height) || 1);
+  const sx = Math.max(0.02, sw / tw); const sy = Math.max(0.02, sh / th);
+  const dx = (Number(s.left) || 0) - (Number(t.left) || 0); const dy = (Number(s.top) || 0) - (Number(t.top) || 0);
+  const r = Math.max(0, s.radius == null ? 18 : Number(s.radius));
+  const radiusX = r / sx; const radiusY = r / sy;
+  return { dx, dy, sx, sy, radiusX, radiusY, fromTransform: `translate3d(${dx}px, ${dy}px, 0) scale(${sx}, ${sy})`, fromRadius: `${radiusX}px / ${radiusY}px` };
+}
+module.exports = { clamp, rubberBand, pullMetrics, staggerDelay, chooseAnchor, velocityFromSamples, queryRect, morphMetrics };
