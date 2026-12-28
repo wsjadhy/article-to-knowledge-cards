@@ -2,11 +2,11 @@
 
 一个在微信里本机运行的**施工业务 + 公司文化工作台**。项目、客户、施工汇报、产品知识库、员工考勤和现场照片集中保存在当前微信账号、当前设备的本地空间中，不接入云数据库，也不依赖账号体系。
 
-当前主版本是原生小程序工程 **`miniprogram/`**（2026-12-27 页面升级 V1.0）：底部五个主入口为 **首页、项目、产品、客户、我的**，使用暖色体系并支持四套外观主题。根目录的 `index.html` / `assets/` 等仍是迁移前的旧浏览器版（包含阅读模块，使用 IndexedDB），只作对照和回退保留，数据与小程序版互不相通。
+**当前发布版本：v0.2.0（2026-12-28）**。当前主版本是原生小程序工程 **`miniprogram/`**（页面升级 V1.0）：底部五个主入口为 **首页、项目、产品、客户、我的**，使用暖色体系并支持四套外观主题。根目录的 `index.html` / `assets/` 等仍是迁移前的旧浏览器版（包含阅读模块，使用 IndexedDB），只作对照和回退保留，数据与小程序版互不相通。
 
 - 需求：[PRD.md](./PRD.md)；开发计划：[开发计划.md](./开发计划.md)
 - 小程序说明：[miniprogram/README.md](./miniprogram/README.md) · [小程序迁移说明](./小程序迁移说明.md)
-- 验收记录：[docs/acceptance-ui-v1.md](./docs/acceptance-ui-v1.md) · 截图：[docs/acceptance-evidence/](./docs/acceptance-evidence/)
+- 验收记录：[docs/acceptance-ui-v1.md](./docs/acceptance-ui-v1.md) · 截图：[docs/acceptance-evidence/](./docs/acceptance-evidence/) · 发布说明：[docs/release-notes-v0.2.0.md](./docs/release-notes-v0.2.0.md)
 - 变更记录：[CHANGELOG.md](./CHANGELOG.md) · 许可证：[MIT](./LICENSE)
 
 ---
